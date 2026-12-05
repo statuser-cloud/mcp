@@ -1060,6 +1060,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/notification-phones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NotificationPhonesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notification-phones/{id}/test-notify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["NotificationPhonesController_testNotify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notification-phones/{id}/test-calls/{callId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NotificationPhonesController_testCallStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notification-phones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["NotificationPhonesController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/voice-calls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ProjectVoiceCallsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["ProjectVoiceCallsController_update"];
+        trace?: never;
+    };
     "/v1/servers/{serverId}/incidents": {
         parameters: {
             query?: never;
@@ -1252,86 +1332,6 @@ export interface paths {
         patch: operations["IncidentCommentController_update"];
         trace?: never;
     };
-    "/v1/notification-phones": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["NotificationPhonesController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/notification-phones/{id}/test-notify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["NotificationPhonesController_testNotify"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/notification-phones/{id}/test-calls/{callId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["NotificationPhonesController_testCallStatus"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/notification-phones/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["NotificationPhonesController_remove"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/projects/{projectId}/voice-calls": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ProjectVoiceCallsController_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["ProjectVoiceCallsController_update"];
-        trace?: never;
-    };
     "/v1/activity-log": {
         parameters: {
             query?: never;
@@ -1399,7 +1399,7 @@ export interface components {
             avatar_url: string | null;
             message_thread_id: number | null;
             available_topics: components["schemas"]["TelegramTopic"][] | null;
-            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"];
+            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
         };
         AccountResponseDto: {
             id: number;
@@ -1475,7 +1475,7 @@ export interface components {
             features: components["schemas"]["PlanFeaturesResponseDto"];
             valid_until: string | null;
             current_billing_period: "month" | "year" | null;
-            pending_plan: components["schemas"]["PlanResponseDto"] | null;
+            pending_plan: components["schemas"]["PlanResponseDto"] | (null);
             pending_plan_effective_at: string | null;
         };
         CallPackOfferResponseDto: {
@@ -1488,7 +1488,7 @@ export interface components {
             calls_left: number;
             calls_total: number;
             purchased_calls_left: number;
-            expires_at: Record<string, never> | null;
+            expires_at: string | null;
             is_trial_available: boolean;
         };
         ServerHeader: {
@@ -1560,7 +1560,7 @@ export interface components {
         };
         DnsRecord: {
             record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV";
-            records: string[];
+            records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[];
         };
         ServerResponseDto: {
             id: number;
@@ -1592,11 +1592,11 @@ export interface components {
             last_available_at: string | null;
             last_checked_at: string | null;
             is_ssl_check: boolean;
-            ssl: components["schemas"]["SslInfo"] | null;
+            ssl: components["schemas"]["SslInfo"] | (null);
             is_domain_check: boolean;
-            domain: components["schemas"]["DomainInfo"] | null;
+            domain: components["schemas"]["DomainInfo"] | (null);
             is_blocklist_check: boolean;
-            blocklist: components["schemas"]["BlocklistInfo"] | null;
+            blocklist: components["schemas"]["BlocklistInfo"] | (null);
             is_latency_alert_enabled: boolean;
             latency_trigger_ms: number;
             locations: string[];
@@ -1648,7 +1648,17 @@ export interface components {
                 [key: string]: string | null;
             };
         };
-        ServerCheckResponseDto: Record<string, never>;
+        ServerCheckLocationDto: {
+            location: string;
+            status: "online" | "offline" | "pending" | "paused" | "failed";
+            latency: number;
+            checked_at: string;
+        };
+        ServerCheckResponseDto: {
+            group_id: string;
+            group_checked_at: string;
+            locations: components["schemas"]["ServerCheckLocationDto"][];
+        };
         ServerHeartbeatAggregatedResponseDto: {
             occurred_at: string;
             status: "online" | "offline" | "pending" | "paused" | "failed";
@@ -1658,12 +1668,8 @@ export interface components {
             id: number;
             domain: string;
             record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV";
-            added_records: {
-                [key: string]: unknown;
-            }[] | null;
-            removed_records: {
-                [key: string]: unknown;
-            }[] | null;
+            added_records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[] | null;
+            removed_records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[] | null;
             change_type: "added" | "modified" | "removed";
             changed_at: string;
         };
@@ -1701,7 +1707,7 @@ export interface components {
             state: "none" | "running" | "done";
             started_at: string | null;
             finished_at: string | null;
-            result: components["schemas"]["ScenarioRunResponseDto"] | null;
+            result: components["schemas"]["ScenarioRunResponseDto"] | (null);
         };
         ScenarioPreviewDto: {
             scenario_script: string;
@@ -1734,7 +1740,7 @@ export interface components {
             title: string;
             is_enabled: boolean;
             is_disabled_by_plan: boolean;
-            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"];
+            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
         };
         UpdateProjectChannelDto: {
             type: "email" | "telegram" | "max" | "chat_webhook" | "phone";
@@ -1748,7 +1754,7 @@ export interface components {
             title: string;
             project_ids: number[];
             is_disabled_by_plan: boolean;
-            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"];
+            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
         };
         ChatWebhookResponseDto: {
             id: number;
@@ -1837,7 +1843,7 @@ export interface components {
             type: "user" | "chat";
             created_at: string;
             is_2fa_account: boolean;
-            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"];
+            disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
         };
         UpdateMaxDto: {
             max_id: string;
@@ -1875,6 +1881,18 @@ export interface components {
             domain: string;
             status: "active" | "pending" | "failed" | "disabled_by_plan";
         };
+        DowntimeInterval: {
+            start: string;
+            end: string;
+            status: "operational" | "downtime" | "not_monitored" | "degraded" | "under_maintenance";
+        };
+        ReportStatusPageAvailability: {
+            date: string;
+            status: "operational" | "downtime" | "not_monitored" | "degraded" | "under_maintenance";
+            uptime: number;
+            downtime: number;
+            intervals: components["schemas"]["DowntimeInterval"][];
+        };
         ReportServerStatusPage: {
             name: string;
             description: string | null;
@@ -1883,7 +1901,7 @@ export interface components {
             order: number;
             group_id: number;
             server_id: number;
-            availability: unknown[][];
+            availability: components["schemas"]["ReportStatusPageAvailability"][];
             ssl_expires_at: string | null;
             domain_expires_at: string | null;
         };
@@ -2144,6 +2162,40 @@ export interface components {
             subscribers: components["schemas"]["StatusPageSubscriberResponseDto"][];
             stats: components["schemas"]["StatusPageSubscribersStatsResponseDto"];
         };
+        NotificationPhoneConfirmationDto: {
+            call_to: string[];
+            expires_at: string;
+        };
+        NotificationPhoneResponseDto: {
+            id: number;
+            phone: string;
+            status: "pending" | "confirmed";
+            created_at: string;
+            confirmation: components["schemas"]["NotificationPhoneConfirmationDto"] | (null);
+        };
+        TestCallResponseDto: {
+            call_id: number;
+        };
+        TestCallStatusResponseDto: {
+            status: "calling" | "answered" | "no_answer" | "failed";
+        };
+        ProjectVoiceSettingResponseDto: {
+            is_enabled: boolean;
+            delay: 0 | 120 | 300 | 600;
+            server_scope: "all" | "selected";
+            server_ids: number[];
+        };
+        UpdateProjectVoiceSettingDto: {
+            is_enabled?: boolean;
+            delay?: 0 | 120 | 300 | 600;
+            server_scope?: "all" | "selected";
+            server_ids?: number[];
+        };
+        PortProbeItemDto: {
+            port: number;
+            result: "service_responded" | "reset" | "silent" | "no_connection";
+            detail: string | null;
+        };
         TimingDetails: {
             effective_url: string;
             redirect_count: number;
@@ -2166,8 +2218,9 @@ export interface components {
             traceroute: string[];
             ping: string[];
             nmap: string[];
+            port_probe?: components["schemas"]["PortProbeItemDto"][] | null;
             resolved_ips: string[];
-            timing: components["schemas"]["TimingDetails"] | null;
+            timing: components["schemas"]["TimingDetails"] | (null);
             location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
         };
         IncidentResponseDto: {
@@ -2178,7 +2231,7 @@ export interface components {
             status: "ongoing" | "resolved" | "dismissed" | "auto_closed_changed" | "auto_closed_timeout";
             root_error: string;
             keyword: string | null;
-            llm_model: Record<string, never> | null;
+            llm_model: string | null;
             screenshot: string | null;
             replay: string | null;
             details: components["schemas"]["ServerCheckDetailsResponseDto"][] | null;
@@ -2217,7 +2270,7 @@ export interface components {
         IncidentEventResponseDto: {
             created_at: string;
             type: "error" | "resolved" | "notification" | "comment" | "start" | "end" | "screenshot" | "diagnostics" | "voice_call";
-            meta: (components["schemas"]["ErrorMeta"] | components["schemas"]["ResolvedMeta"] | components["schemas"]["NotificationMeta"] | components["schemas"]["CommentMeta"] | components["schemas"]["ScreenshotMeta"] | components["schemas"]["DiagnosticsMeta"] | components["schemas"]["VoiceCallMeta"]) | null;
+            meta: (components["schemas"]["ErrorMeta"] | components["schemas"]["ResolvedMeta"] | components["schemas"]["NotificationMeta"] | components["schemas"]["CommentMeta"] | components["schemas"]["ScreenshotMeta"] | components["schemas"]["DiagnosticsMeta"] | components["schemas"]["VoiceCallMeta"]) | (null);
         };
         IncidentSummaryResponseDto: {
             summary: string | null;
@@ -2254,34 +2307,40 @@ export interface components {
             comment_text?: string;
             attached_files?: components["schemas"]["IncidentCommentAttachmentDto"][];
         };
-        NotificationPhoneConfirmationDto: {
-            call_to: string[];
-            expires_at: string;
+        GeoipLocationCodeNameDto: {
+            code: string | null;
+            name: string | null;
         };
-        NotificationPhoneResponseDto: {
-            id: number;
-            phone: string;
-            status: "pending" | "confirmed";
-            created_at: string;
-            confirmation: components["schemas"]["NotificationPhoneConfirmationDto"] | null;
+        GeoipLocationNameDto: {
+            name: string | null;
         };
-        TestCallResponseDto: {
-            call_id: number;
+        GeoipLocationCoordinatesDto: {
+            latitude: number | null;
+            longitude: number | null;
+            accuracy_radius: number | null;
+            time_zone: string | null;
         };
-        TestCallStatusResponseDto: {
-            status: "calling" | "answered" | "no_answer" | "failed";
+        GeoipLocationPostalDto: {
+            code: string | null;
         };
-        ProjectVoiceSettingResponseDto: {
-            is_enabled: boolean;
-            delay: 0 | 120 | 300 | 600;
-            server_scope: "all" | "selected";
-            server_ids: number[];
+        GeoipLocationTraitsDto: {
+            is_anonymous_proxy: boolean;
+            is_satellite_provider: boolean;
         };
-        UpdateProjectVoiceSettingDto: {
-            is_enabled?: boolean;
-            delay?: 0 | 120 | 300 | 600;
-            server_scope?: "all" | "selected";
-            server_ids?: number[];
+        GeoipLocationAsnDto: {
+            autonomous_system_number: number | null;
+            autonomous_system_organization: string | null;
+        };
+        GeoipLocationResponseDto: {
+            ip: string;
+            country: components["schemas"]["GeoipLocationCodeNameDto"];
+            city: components["schemas"]["GeoipLocationNameDto"];
+            continent: components["schemas"]["GeoipLocationCodeNameDto"];
+            registered_country: components["schemas"]["GeoipLocationCodeNameDto"];
+            coordinates: components["schemas"]["GeoipLocationCoordinatesDto"];
+            postal: components["schemas"]["GeoipLocationPostalDto"];
+            traits: components["schemas"]["GeoipLocationTraitsDto"];
+            asn?: components["schemas"]["GeoipLocationAsnDto"];
         };
         ActivityLogEntryResponseDto: {
             id: string;
@@ -2304,7 +2363,7 @@ export interface components {
             } | null;
             ip: string | null;
             user_agent: string | null;
-            location: Record<string, never> | null;
+            location: components["schemas"]["GeoipLocationResponseDto"] | (null);
         };
         ActivityLogListResponseDto: {
             items: components["schemas"]["ActivityLogEntryResponseDto"][];
@@ -2316,6 +2375,28 @@ export interface components {
         Info2faResponseDto: {
             preferred_method: "telegram" | "max" | "email" | "totp" | null;
             allowed_methods: ("telegram" | "max" | "email" | "totp")[];
+        };
+        DnsValueRecordDto: {
+            value: string;
+        };
+        DnsMxRecordDto: {
+            priority: number;
+            exchange: string;
+        };
+        DnsSoaRecordDto: {
+            nsname: string;
+            hostmaster: string;
+            serial: number;
+            refresh: number;
+            retry: number;
+            expire: number;
+            minttl: number;
+        };
+        DnsSrvRecordDto: {
+            priority: number;
+            weight: number;
+            port: number;
+            target: string;
         };
     };
     responses: never;
@@ -2718,7 +2799,7 @@ export interface operations {
             header?: never;
             path: {
                 id: number;
-                action: string;
+                action: "pause" | "unpause";
             };
             cookie?: never;
         };
@@ -2728,7 +2809,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ServerResponseDto"];
+                };
             };
             404: {
                 headers: {
@@ -3766,7 +3849,7 @@ export interface operations {
             };
         };
         responses: {
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4136,7 +4219,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["StatusPageResponseDto"];
+                };
             };
             400: {
                 headers: {
@@ -4158,7 +4243,7 @@ export interface operations {
             header?: never;
             path: {
                 id: number;
-                action: string;
+                action: "published" | "unpublished";
             };
             cookie?: never;
         };
@@ -4168,7 +4253,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["StatusPageResponseDto"];
+                };
             };
             404: {
                 headers: {
@@ -4662,6 +4749,199 @@ export interface operations {
             };
         };
     };
+    NotificationPhonesController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPhoneResponseDto"][];
+                };
+            };
+        };
+    };
+    NotificationPhonesController_testNotify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestCallResponseDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationPhonesController_testCallStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                callId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestCallStatusResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationPhonesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProjectVoiceCallsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectVoiceSettingResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProjectVoiceCallsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProjectVoiceSettingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectVoiceSettingResponseDto"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     IncidentsController_getIncidentsByServer: {
         parameters: {
             query?: never;
@@ -4893,7 +5173,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4930,7 +5210,7 @@ export interface operations {
             };
         };
         responses: {
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5066,199 +5346,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CommentResponseDto"];
                 };
-            };
-        };
-    };
-    NotificationPhonesController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationPhoneResponseDto"][];
-                };
-            };
-        };
-    };
-    NotificationPhonesController_testNotify: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TestCallResponseDto"];
-                };
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotificationPhonesController_testCallStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                callId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TestCallStatusResponseDto"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotificationPhonesController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectVoiceCallsController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                projectId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProjectVoiceSettingResponseDto"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectVoiceCallsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                projectId: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateProjectVoiceSettingDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProjectVoiceSettingResponseDto"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
