@@ -1,277 +1,6 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/v1/telegram/linked": {
-      "get": {
-        "operationId": "TelegramClientController_getLinkedAccounts",
-        "summary": "Получить список привязанных Телеграм аккаунтов",
-        "description": "Возвращает все Telegram-аккаунты и групповые чаты, привязанные к аккаунту Statuser, вместе с настройками: id чата, тип (личный/группа), username, аватар, флаг 2FA, выбранный топик и список доступных топиков для групп с supergroup-форумом. Используется в правилах уведомлений как канал доставки.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Возвращает список привязанных аккаунтов Телеграм",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/TelegramResponseDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Аккаунт"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/telegram/linked/{id}/test-notify": {
-      "post": {
-        "operationId": "TelegramClientController_sendTest",
-        "summary": "Отправить тестовое сообщение в привязанный чат",
-        "description": "Отправляет в привязанный Телеграм-аккаунт или группу тестовое сообщение — в выбранный топик, если он задан. `id` — поле `id` из ответа `GET /v1/telegram/linked`. Правила уведомлений и настройки проектов на тест не влияют — проверяется сам чат. Тест уходит и в чат с непустым `disabled_reason`: удачная отправка очищает это поле, и уведомления снова уходят в чат. Если Телеграм отказал в доставке, возвращается его код ошибки (`telegram_bot_blocked_by_user`, `telegram_bot_kicked`, `telegram_bot_no_rights`, `telegram_chat_not_found`, `telegram_user_not_found`, `telegram_user_is_deactivated`); прочие неудачи доставки — 502.",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Тестовое сообщение отправлено"
-          },
-          "404": {
-            "description": "Телеграм-аккаунт не найден"
-          },
-          "502": {
-            "description": "Сообщение не доставлено"
-          }
-        },
-        "tags": [
-          "Аккаунт"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/telegram/set-topic": {
-      "patch": {
-        "operationId": "TelegramClientController_setTopic",
-        "summary": "Установить топик для уведомлений",
-        "description": "Привязывает уведомления Statuser к конкретному топику (`message_thread_id`) в Telegram-чате — обычно это нужно для групп с включёнными форум-топиками. Передайте `telegram_id` и `message_thread_id`; чтобы снять привязку и отправлять в общий чат, передайте `message_thread_id: null`. Доступные топики для конкретного чата можно увидеть в поле `available_topics` ответа `GET /v1/telegram/linked`.",
-        "parameters": [],
-        "responses": {
-          "204": {
-            "description": "Топик для уведомлений успешно установлен"
-          }
-        },
-        "tags": [
-          "Аккаунт"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/account": {
-      "get": {
-        "operationId": "AccountsController_getAccount",
-        "summary": "Получить информацию об аккаунте",
-        "description": "Возвращает профиль текущего аккаунта: `id`, email, имя, статус, аватар, дату создания, дату последней смены пароля, часовой пояс и флаг отображения AI-ассистента. Информация о тарифе и лимитах здесь не возвращается — для этого используйте `GET /v1/billing/current-plan`.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Информация об аккаунте успешно получена",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Аккаунт не найден"
-          }
-        },
-        "tags": [
-          "Аккаунт"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "operationId": "AccountsController_updateAccount",
-        "summary": "Обновить информацию об аккаунте",
-        "description": "Частичное обновление профиля аккаунта. Изменяемые поля: `name` (имя пользователя), `timezone` (часовой пояс для отображения времени в уведомлениях и PDF-отчётах по инцидентам) и `is_ai_assistant_enabled` (показывать ли чат с AI-ассистентом в панели). Передавайте только те поля, которые действительно меняются — остальные останутся как есть.",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateAccountDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Информация об аккаунте успешно обновлена",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Аккаунт не найден"
-          }
-        },
-        "tags": [
-          "Аккаунт"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/billing/current-plan": {
-      "get": {
-        "operationId": "BillingController_getCurrentPlan",
-        "summary": "Получить информацию о текущем тарифе аккаунта",
-        "description": "Возвращает текущий тариф и его параметры: цена в месяц/год, объект `features` со всеми лимитами (`servers_limit`, `status_pages_limit`, `incident_retention_days`, `dns_history_retention_days`, `min_check_interval_seconds`, помесячные лимиты на инцидент-отчёты и плановые работы) и флагами доступности (мониторинг SSL/домена/DNS/keyword/heartbeat, latency-alerts, сетевая диагностика, скриншоты, комментарии и PDF-отчёт по инциденту, вебхуки, кастомный домен/пароль/индексация/white-label для страниц статуса). Дополнительно: `valid_until` — окончание текущего платного периода, `current_billing_period` (`month`/`year`), `pending_plan` и `pending_plan_effective_at` — запланированный даунгрейд, если он есть. Перед вызовом «фичевых» эндпоинтов имеет смысл свериться с этими полями, чтобы не получить 403.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Информация о тарифе успешно получена",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CurrentPlanResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Биллинг"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/billing/plans": {
-      "get": {
-        "operationId": "BillingController_getPublicPlans",
-        "summary": "Получить список публичных тарифов",
-        "description": "Возвращает каталог публичных тарифов Statuser с ценами, лимитами и доступными фичами. Используется на страницах с тарифной сеткой и для интеграций, которые подбирают подходящий план по потребностям клиента. Не требует авторизации.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Публичные тарифы успешно получены",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PlanResponseDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Биллинг"
-        ]
-      }
-    },
-    "/v1/billing/call-packs": {
-      "get": {
-        "operationId": "CallPacksController_getCallPacks",
-        "summary": "Получить пакеты звонков в продаже",
-        "description": "Пакеты звонков при сбоях: сколько звонков, цена и срок действия. Купить пакет можно в панели, на тарифах Pro и Team.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Пакеты звонков",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CallPackOfferResponseDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Биллинг"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/billing/call-balance": {
-      "get": {
-        "operationId": "CallPacksController_getCallBalance",
-        "summary": "Получить остаток звонков",
-        "description": "Сколько звонков при сбоях осталось у аккаунта и до какого числа они действуют. Звонки кончатся — при сбоях звонить перестанем, остальные уведомления продолжат приходить.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Остаток звонков",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CallBalanceResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Биллинг"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/v1/servers": {
       "post": {
         "operationId": "ServersController_addServer",
@@ -1088,6 +817,287 @@
         ]
       }
     },
+    "/v1/telegram/linked": {
+      "get": {
+        "operationId": "TelegramClientController_getLinkedAccounts",
+        "summary": "Получить список привязанных Телеграм аккаунтов",
+        "description": "Возвращает все Telegram-аккаунты и групповые чаты, привязанные к аккаунту Statuser, вместе с настройками: id чата, тип (личный/группа), username, аватар, флаг 2FA, выбранный топик и список доступных топиков для групп с supergroup-форумом. Используется в правилах уведомлений как канал доставки.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Возвращает список привязанных аккаунтов Телеграм",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TelegramResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Аккаунт"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/telegram/linked/{id}/test-notify": {
+      "post": {
+        "operationId": "TelegramClientController_sendTest",
+        "summary": "Отправить тестовое сообщение в привязанный чат",
+        "description": "Отправляет в привязанный Телеграм-аккаунт или группу тестовое сообщение — в выбранный топик, если он задан. `id` — поле `id` из ответа `GET /v1/telegram/linked`. Правила уведомлений и настройки проектов на тест не влияют — проверяется сам чат. Тест уходит и в чат с непустым `disabled_reason`: удачная отправка очищает это поле, и уведомления снова уходят в чат. Если Телеграм отказал в доставке, возвращается его код ошибки (`telegram_bot_blocked_by_user`, `telegram_bot_kicked`, `telegram_bot_no_rights`, `telegram_chat_not_found`, `telegram_user_not_found`, `telegram_user_is_deactivated`); прочие неудачи доставки — 502.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Тестовое сообщение отправлено"
+          },
+          "404": {
+            "description": "Телеграм-аккаунт не найден"
+          },
+          "502": {
+            "description": "Сообщение не доставлено"
+          }
+        },
+        "tags": [
+          "Аккаунт"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/telegram/set-topic": {
+      "patch": {
+        "operationId": "TelegramClientController_setTopic",
+        "summary": "Установить топик для уведомлений",
+        "description": "Привязывает уведомления Statuser к конкретному топику (`message_thread_id`) в Telegram-чате — обычно это нужно для групп с включёнными форум-топиками. Передайте `telegram_id` и `message_thread_id`; чтобы снять привязку и отправлять в общий чат, передайте `message_thread_id: null`. Доступные топики для конкретного чата можно увидеть в поле `available_topics` ответа `GET /v1/telegram/linked`.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelegramSetTopicDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Топик для уведомлений успешно установлен"
+          }
+        },
+        "tags": [
+          "Аккаунт"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account": {
+      "get": {
+        "operationId": "AccountsController_getAccount",
+        "summary": "Получить информацию об аккаунте",
+        "description": "Возвращает профиль текущего аккаунта: `id`, email, имя, статус, аватар, дату создания, дату последней смены пароля, часовой пояс и флаг отображения AI-ассистента. Информация о тарифе и лимитах здесь не возвращается — для этого используйте `GET /v1/billing/current-plan`.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Информация об аккаунте успешно получена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Аккаунт не найден"
+          }
+        },
+        "tags": [
+          "Аккаунт"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "AccountsController_updateAccount",
+        "summary": "Обновить информацию об аккаунте",
+        "description": "Частичное обновление профиля аккаунта. Изменяемые поля: `name` (имя пользователя), `timezone` (часовой пояс для отображения времени в уведомлениях и PDF-отчётах по инцидентам) и `is_ai_assistant_enabled` (показывать ли чат с AI-ассистентом в панели). Передавайте только те поля, которые действительно меняются — остальные останутся как есть.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Информация об аккаунте успешно обновлена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Аккаунт не найден"
+          }
+        },
+        "tags": [
+          "Аккаунт"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/billing/current-plan": {
+      "get": {
+        "operationId": "BillingController_getCurrentPlan",
+        "summary": "Получить информацию о текущем тарифе аккаунта",
+        "description": "Возвращает текущий тариф и его параметры: цена в месяц/год, объект `features` со всеми лимитами (`servers_limit`, `status_pages_limit`, `incident_retention_days`, `dns_history_retention_days`, `min_check_interval_seconds`, помесячные лимиты на инцидент-отчёты и плановые работы) и флагами доступности (мониторинг SSL/домена/DNS/keyword/heartbeat, latency-alerts, сетевая диагностика, скриншоты, комментарии и PDF-отчёт по инциденту, вебхуки, кастомный домен/пароль/индексация/white-label для страниц статуса). Дополнительно: `valid_until` — окончание текущего платного периода, `current_billing_period` (`month`/`year`), `pending_plan` и `pending_plan_effective_at` — запланированный даунгрейд, если он есть. Перед вызовом «фичевых» эндпоинтов имеет смысл свериться с этими полями, чтобы не получить 403.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Информация о тарифе успешно получена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentPlanResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Биллинг"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/billing/plans": {
+      "get": {
+        "operationId": "BillingController_getPublicPlans",
+        "summary": "Получить список публичных тарифов",
+        "description": "Возвращает каталог публичных тарифов Statuser с ценами, лимитами и доступными фичами. Используется на страницах с тарифной сеткой и для интеграций, которые подбирают подходящий план по потребностям клиента. Не требует авторизации.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Публичные тарифы успешно получены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Биллинг"
+        ]
+      }
+    },
+    "/v1/billing/call-packs": {
+      "get": {
+        "operationId": "CallPacksController_getCallPacks",
+        "summary": "Получить пакеты звонков в продаже",
+        "description": "Пакеты звонков при сбоях: сколько звонков, цена и срок действия. Купить пакет можно в панели, на тарифах Pro и Team.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Пакеты звонков",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CallPackOfferResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Биллинг"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/billing/call-balance": {
+      "get": {
+        "operationId": "CallPacksController_getCallBalance",
+        "summary": "Получить остаток звонков",
+        "description": "Сколько звонков при сбоях осталось у аккаунта и до какого числа они действуют. Звонки кончатся — при сбоях звонить перестанем, остальные уведомления продолжат приходить.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Остаток звонков",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallBalanceResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Биллинг"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/v1/projects": {
       "get": {
         "operationId": "ProjectsController_getProjects",
@@ -1272,6 +1282,243 @@
         },
         "tags": [
           "Проекты"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/maintenance-windows": {
+      "get": {
+        "operationId": "MaintenanceWindowsController_list",
+        "summary": "Получить окна обслуживания",
+        "description": "Окно обслуживания — время, когда о сбоях выбранных серверов не приходят уведомления: плановые работы, ночной бэкап, выкатка. Если к концу окна сервер всё ещё недоступен, уведомление придёт сразу после него.",
+        "parameters": [
+          {
+            "name": "project_id",
+            "required": false,
+            "in": "query",
+            "description": "Только окна этого проекта. Без параметра — все окна аккаунта",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "state",
+            "required": false,
+            "in": "query",
+            "description": "Только идущие, предстоящие или прошедшие окна",
+            "schema": {
+              "enum": [
+                "active",
+                "upcoming",
+                "past"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MaintenanceWindowResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Окна обслуживания"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "MaintenanceWindowsController_create",
+        "summary": "Создать окно обслуживания",
+        "description": "Разовое окно или повторяющееся (`recurrence`): каждый день, по дням недели или каждый месяц. Повторы считаются в поясе `timezone`. Серверы окна — серверы его проекта.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMaintenanceWindowDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaintenanceWindowResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Окна обслуживания"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/maintenance-windows/{id}": {
+      "get": {
+        "operationId": "MaintenanceWindowsController_get",
+        "summary": "Получить окно обслуживания",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaintenanceWindowResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Окна обслуживания"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "MaintenanceWindowsController_update",
+        "summary": "Изменить окно обслуживания",
+        "description": "Непереданное поле не меняется. Новое расписание действует со следующего окна, идущее не прерывается; у идущего разового окна можно сдвинуть конец. Состав серверов меняется сразу.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMaintenanceWindowDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaintenanceWindowResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Окна обслуживания"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "MaintenanceWindowsController_remove",
+        "summary": "Удалить окно обслуживания",
+        "description": "Удаляет окно со всеми повторами. По серверу окна, который в этот момент недоступен, уведомление о сбое придёт сразу.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Окна обслуживания"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/maintenance-windows/{id}/end-now": {
+      "post": {
+        "operationId": "MaintenanceWindowsController_endNow",
+        "summary": "Завершить идущее окно обслуживания",
+        "description": "Завершает окно, идущее сейчас; следующие повторы остаются. По серверу, который в этот момент недоступен, уведомление о сбое придёт сразу.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaintenanceWindowResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Окна обслуживания"
         ],
         "security": [
           {
@@ -2470,10 +2717,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "example": {
-                    "uploadUrl": "https://s3.timeweb.cloud/...",
-                    "fileUrl": "https://s3.statuser.cloud/status-pages/..."
-                  }
+                  "$ref": "#/components/schemas/PresignedUploadUrlResponseDto"
                 }
               }
             }
@@ -4864,6 +5108,7 @@
               "example": "server",
               "enum": [
                 "project",
+                "maintenance_window",
                 "server",
                 "notification_rule",
                 "notification_email",
@@ -4961,6 +5206,10 @@
                   "chat_webhook.test",
                   "holiday_mode.enable",
                   "holiday_mode.disable",
+                  "maintenance_window.create",
+                  "maintenance_window.update",
+                  "maintenance_window.end",
+                  "maintenance_window.delete",
                   "status_page.create",
                   "status_page.update",
                   "status_page.delete",
@@ -5196,6 +5445,7 @@
               "example": "server",
               "enum": [
                 "project",
+                "maintenance_window",
                 "server",
                 "notification_rule",
                 "notification_email",
@@ -5293,6 +5543,10 @@
                   "chat_webhook.test",
                   "holiday_mode.enable",
                   "holiday_mode.disable",
+                  "maintenance_window.create",
+                  "maintenance_window.update",
+                  "maintenance_window.end",
+                  "maintenance_window.delete",
                   "status_page.create",
                   "status_page.update",
                   "status_page.delete",
@@ -5518,674 +5772,6 @@
       }
     },
     "schemas": {
-      "TelegramTopic": {
-        "type": "object",
-        "properties": {
-          "message_thread_id": {
-            "type": "number",
-            "description": "ID топика (message thread ID)",
-            "example": 123
-          },
-          "name": {
-            "type": "string",
-            "description": "Название топика",
-            "example": "Уведомления о серверах"
-          }
-        },
-        "required": [
-          "message_thread_id",
-          "name"
-        ],
-        "title": "TelegramTopic"
-      },
-      "MessengerDeliveryBlockReason": {
-        "type": "string",
-        "description": "Почему сообщения в чат не доставляются, или null — чат принимает сообщения. `bot_blocked` — бот заблокирован или в нём не нажата кнопка «Начать», `user_deactivated` — аккаунт удалён, `chat_not_found` — чат не найден, `bot_kicked` — бота удалили из группы, `no_rights` — боту запрещено писать в группу. Пока поле не пустое, уведомления в чат не уходят; после того как причина устранена, отправьте тест — удачная отправка очищает поле.",
-        "enum": [
-          "bot_blocked",
-          "user_deactivated",
-          "chat_not_found",
-          "bot_kicked",
-          "no_rights"
-        ],
-        "title": "MessengerDeliveryBlockReason"
-      },
-      "TelegramResponseDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "description": "Идентификатор привязки. Им же канал адресуется в настройках проекта (`GET /v1/projects/:id/channels`) — id из Телеграма для этого не годится, он не влезает в число",
-            "example": 12
-          },
-          "telegram_id": {
-            "type": "string",
-            "description": "ID Телеграм аккаунта или чата",
-            "example": "123456789"
-          },
-          "telegram_username": {
-            "type": "string",
-            "description": "Username пользователя или название группы (если есть)",
-            "example": "my_username",
-            "nullable": true
-          },
-          "type": {
-            "type": "string",
-            "description": "Тип Телеграм аккаунта: пользователь или группа",
-            "enum": [
-              "user",
-              "group",
-              "supergroup"
-            ],
-            "example": "user"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Дата привязки Телеграм аккаунта",
-            "example": "2024-11-30T14:48:00.000Z"
-          },
-          "is_2fa_account": {
-            "type": "boolean",
-            "description": "Используется ли аккаунт для двухфакторной аутентификации",
-            "example": true
-          },
-          "avatar_url": {
-            "type": "string",
-            "description": "Прямая ссылка на аватарку пользователя или группы в S3",
-            "example": "https://s3.statuser.cloud/avatars/avatar_a1b2c3d4-e5f6-7890-abcd-ef1234567890.jpg",
-            "nullable": true
-          },
-          "message_thread_id": {
-            "type": "number",
-            "description": "ID топика для форум групп",
-            "example": 123,
-            "nullable": true
-          },
-          "available_topics": {
-            "description": "Список доступных топиков для форум групп",
-            "nullable": true,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TelegramTopic"
-            }
-          },
-          "disabled_reason": {
-            "example": null,
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/MessengerDeliveryBlockReason"
-              },
-              {
-                "type": "string",
-                "nullable": true,
-                "enum": [
-                  null
-                ]
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "telegram_id",
-          "telegram_username",
-          "type",
-          "created_at",
-          "is_2fa_account",
-          "avatar_url",
-          "message_thread_id",
-          "available_topics",
-          "disabled_reason"
-        ],
-        "title": "TelegramResponseDto"
-      },
-      "AccountResponseDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "example": 1,
-            "description": "ID аккаунта"
-          },
-          "email": {
-            "type": "string",
-            "example": "user@example.com",
-            "description": "Электронная почта пользователя"
-          },
-          "name": {
-            "type": "string",
-            "example": "Иван Иванов",
-            "description": "Имя пользователя"
-          },
-          "status": {
-            "type": "string",
-            "example": "active",
-            "description": "Статус аккаунта"
-          },
-          "avatar_url": {
-            "type": "string",
-            "example": "https://example.com/avatar.jpg",
-            "description": "URL аватара пользователя",
-            "nullable": true
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2023-01-01T00:00:00.000Z",
-            "description": "Дата создания аккаунта"
-          },
-          "password_changed_at": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2023-01-05T00:00:00.000Z",
-            "description": "Дата последней смены пароля",
-            "nullable": true
-          },
-          "timezone": {
-            "type": "string",
-            "example": "Europe/Moscow",
-            "description": "Часовой пояс, в котором отображается время в уведомлениях и PDF-отчётах по инцидентам. В панели управления время показывается по часовому поясу устройства"
-          },
-          "is_ai_assistant_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Отображается ли чат с ИИ помощником в панели управления"
-          },
-          "pending_email": {
-            "type": "string",
-            "example": "new@example.com",
-            "description": "Адрес, ожидающий подтверждения смены емейла. Логином остаётся `email`, пока владелец нового ящика не перейдёт по ссылке из письма",
-            "nullable": true
-          }
-        },
-        "required": [
-          "id",
-          "email",
-          "name",
-          "status",
-          "avatar_url",
-          "created_at",
-          "password_changed_at",
-          "timezone",
-          "is_ai_assistant_enabled",
-          "pending_email"
-        ],
-        "title": "AccountResponseDto"
-      },
-      "UpdateAccountDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Иван Иванов",
-            "description": "Имя пользователя"
-          },
-          "timezone": {
-            "type": "string",
-            "example": "Europe/Moscow",
-            "description": "Часовой пояс, в котором отображается время в уведомлениях и PDF-отчётах по инцидентам. В панели управления время показывается по часовому поясу устройства"
-          },
-          "is_ai_assistant_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Отображается ли чат с ИИ помощником в панели управления"
-          }
-        },
-        "title": "UpdateAccountDto"
-      },
-      "PlanFeaturesResponseDto": {
-        "type": "object",
-        "properties": {
-          "projects_limit": {
-            "type": "number",
-            "example": 3,
-            "description": "Максимальное количество проектов. Лимиты серверов и страниц статуса считаются по аккаунту целиком, а не по проекту"
-          },
-          "servers_limit": {
-            "type": "number",
-            "example": 50,
-            "description": "Максимальное количество серверов"
-          },
-          "available_locations": {
-            "example": [
-              "msk-1",
-              "ams-1",
-              "ala-1"
-            ],
-            "description": "Список доступных локаций мониторинга",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "allow_location_selection": {
-            "type": "boolean",
-            "example": true,
-            "description": "Возможность ручного выбора локаций"
-          },
-          "min_check_interval_seconds": {
-            "type": "number",
-            "example": 60,
-            "description": "Минимальный интервал проверок (в секундах)"
-          },
-          "fast_checking_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Учащённый мониторинг после сбоя"
-          },
-          "incident_debounce_enabled": {
-            "type": "boolean",
-            "example": false,
-            "description": "Настраиваемая задержка подтверждения сбоя перед открытием инцидента"
-          },
-          "ssl_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга SSL"
-          },
-          "domain_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга доменов"
-          },
-          "blocklist_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга реестра блокировок"
-          },
-          "dns_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга DNS"
-          },
-          "dns_history_retention_days": {
-            "type": "number",
-            "example": 30,
-            "description": "Срок хранения истории DNS записей (в днях)"
-          },
-          "keyword_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга ключевых слов"
-          },
-          "heartbeat_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга heartbeat"
-          },
-          "ai_monitoring_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка мониторинга ИИ-моделей (protocol = llm)"
-          },
-          "ai_inference_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка проверки ответа модели (режим `inference` у сервера с `protocol = llm` и API-ключом)"
-          },
-          "scenarios_limit": {
-            "type": "number",
-            "example": 5,
-            "description": "Сколько серверов со сценарием (protocol = scenario) можно завести. 0 — тип недоступен"
-          },
-          "scenario_min_check_interval_seconds": {
-            "type": "number",
-            "example": 300,
-            "description": "Минимальный интервал проверки сценария в секундах"
-          },
-          "scenario_max_timeout_seconds": {
-            "type": "number",
-            "example": 60,
-            "description": "Максимальный таймаут сценария в секундах"
-          },
-          "latency_alerts_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка уведомлений о медленном ответе"
-          },
-          "voice_calls_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Доступны звонки при сбоях: телефоны, пакеты звонков и звонки в проектах"
-          },
-          "custom_success_http_codes_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Возможность задавать список HTTP-кодов, считающихся успешными"
-          },
-          "incident_retention_days": {
-            "type": "number",
-            "example": 60,
-            "description": "Срок хранения инцидентов (в днях)"
-          },
-          "network_diagnostics_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Доступность сетевой диагностики"
-          },
-          "screenshots_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка скриншотов при проверках"
-          },
-          "incident_comments_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Возможность комментирования инцидентов"
-          },
-          "incident_report_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Возможность скачивания отчёта по инциденту"
-          },
-          "webhook_notifications_enabled": {
-            "type": "boolean",
-            "example": false,
-            "description": "Доступность вебхук-уведомлений"
-          },
-          "status_pages_limit": {
-            "type": "number",
-            "example": 3,
-            "description": "Максимальное количество страниц статуса"
-          },
-          "custom_domain_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Поддержка подключения собственного домена"
-          },
-          "password_protected_status_page": {
-            "type": "boolean",
-            "example": true,
-            "description": "Защита страниц паролем"
-          },
-          "indexing_control_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Исключение страниц из индексации поисковиками"
-          },
-          "white_label_enabled": {
-            "type": "boolean",
-            "example": false,
-            "description": "Возможность вайтлейбла (удаления логотипа Статусера)"
-          },
-          "status_page_minimum_incident_duration_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Возможность задавать минимальную длительность инцидента для отображения на странице статуса"
-          },
-          "status_page_incident_reports_per_month_limit": {
-            "type": "number",
-            "example": 1,
-            "description": "Лимит количества публичных отчётов по инцидентам для страниц статуса в месяц"
-          },
-          "status_page_planned_maintenances_per_month_limit": {
-            "type": "number",
-            "example": 1,
-            "description": "Лимит количества записей о плановых работах для страниц статуса в месяц"
-          },
-          "status_page_announcements_enabled": {
-            "type": "boolean",
-            "example": true,
-            "description": "Доступность объявлений для страниц статуса"
-          },
-          "status_page_subscribers_limit": {
-            "type": "number",
-            "example": 500,
-            "description": "Лимит активных подписчиков на страницу статуса. 0 — фича недоступна по тарифу"
-          },
-          "activity_log_retention_days": {
-            "type": "number",
-            "nullable": true,
-            "example": 30,
-            "description": "Глубина истории действий в днях. null — без ограничения. Записи старше окна не отдаются панелью и API"
-          },
-          "activity_log_export_enabled": {
-            "type": "boolean",
-            "example": false,
-            "description": "Выгрузка истории действий в CSV"
-          }
-        },
-        "required": [
-          "projects_limit",
-          "servers_limit",
-          "available_locations",
-          "allow_location_selection",
-          "min_check_interval_seconds",
-          "fast_checking_enabled",
-          "incident_debounce_enabled",
-          "ssl_monitoring_enabled",
-          "domain_monitoring_enabled",
-          "blocklist_monitoring_enabled",
-          "dns_monitoring_enabled",
-          "dns_history_retention_days",
-          "keyword_monitoring_enabled",
-          "heartbeat_monitoring_enabled",
-          "ai_monitoring_enabled",
-          "ai_inference_enabled",
-          "scenarios_limit",
-          "scenario_min_check_interval_seconds",
-          "scenario_max_timeout_seconds",
-          "latency_alerts_enabled",
-          "voice_calls_enabled",
-          "custom_success_http_codes_enabled",
-          "incident_retention_days",
-          "network_diagnostics_enabled",
-          "screenshots_enabled",
-          "incident_comments_enabled",
-          "incident_report_enabled",
-          "webhook_notifications_enabled",
-          "status_pages_limit",
-          "custom_domain_enabled",
-          "password_protected_status_page",
-          "indexing_control_enabled",
-          "white_label_enabled",
-          "status_page_minimum_incident_duration_enabled",
-          "status_page_incident_reports_per_month_limit",
-          "status_page_planned_maintenances_per_month_limit",
-          "status_page_announcements_enabled",
-          "status_page_subscribers_limit",
-          "activity_log_retention_days",
-          "activity_log_export_enabled"
-        ],
-        "title": "PlanFeaturesResponseDto"
-      },
-      "PlanResponseDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "example": 2,
-            "description": "ID тарифа"
-          },
-          "name": {
-            "type": "string",
-            "example": "Pro",
-            "description": "Название текущего тарифа"
-          },
-          "price_per_month": {
-            "type": "number",
-            "example": 199,
-            "description": "Стоимость тарифа в месяц (в рублях)"
-          },
-          "price_per_year": {
-            "type": "number",
-            "example": 1990,
-            "description": "Стоимость тарифа в год (в рублях)"
-          },
-          "features": {
-            "description": "Ограничения и возможности тарифа",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PlanFeaturesResponseDto"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "price_per_month",
-          "price_per_year",
-          "features"
-        ],
-        "title": "PlanResponseDto"
-      },
-      "CurrentPlanResponseDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "example": 2,
-            "description": "ID тарифа"
-          },
-          "name": {
-            "type": "string",
-            "example": "Pro",
-            "description": "Название текущего тарифа"
-          },
-          "price_per_month": {
-            "type": "number",
-            "example": 199,
-            "description": "Стоимость тарифа в месяц (в рублях)"
-          },
-          "price_per_year": {
-            "type": "number",
-            "example": 1990,
-            "description": "Стоимость тарифа в год (в рублях)"
-          },
-          "features": {
-            "description": "Ограничения и возможности тарифа",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PlanFeaturesResponseDto"
-              }
-            ]
-          },
-          "valid_until": {
-            "type": "string",
-            "example": "2025-12-31T23:59:59.000Z",
-            "description": "Срок действия текущего тарифа",
-            "nullable": true
-          },
-          "current_billing_period": {
-            "type": "string",
-            "enum": [
-              "month",
-              "year",
-              null
-            ],
-            "example": "month",
-            "description": "Период оплаты текущего тарифа",
-            "nullable": true
-          },
-          "pending_plan": {
-            "description": "Планируемый тариф на который произойдёт даунгрейд",
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/PlanResponseDto"
-              },
-              {
-                "type": "string",
-                "nullable": true,
-                "enum": [
-                  null
-                ]
-              }
-            ]
-          },
-          "pending_plan_effective_at": {
-            "type": "string",
-            "example": "2025-12-31T23:59:59.000Z",
-            "description": "Дата применения запланированного даунгрейда",
-            "nullable": true
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "price_per_month",
-          "price_per_year",
-          "features",
-          "valid_until",
-          "current_billing_period",
-          "pending_plan",
-          "pending_plan_effective_at"
-        ],
-        "title": "CurrentPlanResponseDto"
-      },
-      "CallPackOfferResponseDto": {
-        "type": "object",
-        "properties": {
-          "pack_code": {
-            "type": "string",
-            "example": "calls_100",
-            "description": "Код пакета"
-          },
-          "calls": {
-            "type": "number",
-            "example": 100,
-            "description": "Звонков в пакете"
-          },
-          "price": {
-            "type": "number",
-            "example": 1390,
-            "description": "Цена, ₽"
-          },
-          "validity_months": {
-            "type": "number",
-            "example": 12,
-            "description": "Срок действия пакета, месяцев"
-          }
-        },
-        "required": [
-          "pack_code",
-          "calls",
-          "price",
-          "validity_months"
-        ],
-        "title": "CallPackOfferResponseDto"
-      },
-      "CallBalanceResponseDto": {
-        "type": "object",
-        "properties": {
-          "calls_left": {
-            "type": "number",
-            "example": 87,
-            "description": "Сколько звонков можно потратить сейчас. Купленные звонки работают на любом тарифе, бесплатные — только на тарифе со звонками"
-          },
-          "calls_total": {
-            "type": "number",
-            "example": 100,
-            "description": "Объём действующих пакетов, из которых тратится calls_left: сколько звонков в них было при покупке"
-          },
-          "purchased_calls_left": {
-            "type": "number",
-            "example": 80,
-            "description": "Сколько из остатка куплено"
-          },
-          "expires_at": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2027-10-31T12:00:00.000Z",
-            "nullable": true,
-            "description": "До какого момента действуют звонки. Новая покупка продлевает остаток до своего срока"
-          },
-          "is_trial_available": {
-            "type": "boolean",
-            "example": false,
-            "description": "Бесплатные звонки ещё не выдавались: их зачисляют при подтверждении первого номера"
-          }
-        },
-        "required": [
-          "calls_left",
-          "calls_total",
-          "purchased_calls_left",
-          "expires_at",
-          "is_trial_available"
-        ],
-        "title": "CallBalanceResponseDto"
-      },
       "ServerHeader": {
         "type": "object",
         "properties": {
@@ -6353,11 +5939,13 @@
           },
           "name": {
             "type": "string",
+            "nullable": true,
             "example": "Восхитительный сервер",
             "description": "Название сервиса. Обязательно при `protocol = heartbeat`."
           },
           "description": {
             "type": "string",
+            "nullable": true,
             "example": "Восхитительный сервер для проверки статуса",
             "description": "Описание сервиса"
           },
@@ -6462,7 +6050,8 @@
             },
             "description": "Переменные окружения сценария — пароли, токены, логины. В коде доступны как `process.env.ИМЯ`. Хранятся в зашифрованном виде и не возвращаются в ответах: наружу отдаются только имена (`scenario_env_keys`). Применимо к `protocol = scenario`",
             "additionalProperties": {
-              "type": "string"
+              "type": "string",
+              "nullable": true
             }
           }
         },
@@ -6736,6 +6325,16 @@
           },
           "protocol": {
             "type": "string",
+            "enum": [
+              "ping",
+              "http",
+              "keyword",
+              "tcp",
+              "dns",
+              "heartbeat",
+              "llm",
+              "scenario"
+            ],
             "example": "http",
             "description": "Протокол сервера"
           },
@@ -6988,15 +6587,22 @@
             "description": "Порог в мс для перехода в состояние SLOW"
           },
           "locations": {
+            "type": "array",
             "example": [
               "msk-1",
               "ams-1",
               "ala-1"
             ],
             "description": "Локации, из которых выполняются проверки",
-            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "msk-1",
+                "spb-1",
+                "ala-1",
+                "nyc-1",
+                "ams-1"
+              ]
             }
           },
           "dns_record_types": {
@@ -7308,11 +6914,13 @@
           },
           "name": {
             "type": "string",
+            "nullable": true,
             "example": "Восхитительный сервер",
             "description": "Название сервиса"
           },
           "description": {
             "type": "string",
+            "nullable": true,
             "example": "Восхитительный сервер для проверки статуса",
             "description": "Описание сервиса"
           },
@@ -7428,6 +7036,13 @@
         "properties": {
           "location": {
             "type": "string",
+            "enum": [
+              "msk-1",
+              "spb-1",
+              "ala-1",
+              "nyc-1",
+              "ams-1"
+            ],
             "example": "msk-1",
             "description": "Код локации проверки"
           },
@@ -8112,6 +7727,762 @@
         ],
         "title": "ScenarioPreviewDto"
       },
+      "TelegramTopic": {
+        "type": "object",
+        "properties": {
+          "message_thread_id": {
+            "type": "number",
+            "description": "ID топика (message thread ID)",
+            "example": 123
+          },
+          "name": {
+            "type": "string",
+            "description": "Название топика",
+            "example": "Уведомления о серверах"
+          }
+        },
+        "required": [
+          "message_thread_id",
+          "name"
+        ],
+        "title": "TelegramTopic"
+      },
+      "MessengerDeliveryBlockReason": {
+        "type": "string",
+        "description": "Почему сообщения в чат не доставляются, или null — чат принимает сообщения. `bot_blocked` — бот заблокирован или в нём не нажата кнопка «Начать», `user_deactivated` — аккаунт удалён, `chat_not_found` — чат не найден, `bot_kicked` — бота удалили из группы, `no_rights` — боту запрещено писать в группу. Пока поле не пустое, уведомления в чат не уходят; после того как причина устранена, отправьте тест — удачная отправка очищает поле.",
+        "enum": [
+          "bot_blocked",
+          "user_deactivated",
+          "chat_not_found",
+          "bot_kicked",
+          "no_rights"
+        ],
+        "title": "MessengerDeliveryBlockReason"
+      },
+      "TelegramResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Идентификатор привязки. Им же канал адресуется в настройках проекта (`GET /v1/projects/:id/channels`) — id из Телеграма для этого не годится, он не влезает в число",
+            "example": 12
+          },
+          "telegram_id": {
+            "type": "string",
+            "description": "ID Телеграм аккаунта или чата",
+            "example": "123456789"
+          },
+          "telegram_username": {
+            "type": "string",
+            "description": "Username пользователя или название группы (если есть)",
+            "example": "my_username",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип Телеграм аккаунта: пользователь или группа",
+            "enum": [
+              "user",
+              "group",
+              "supergroup"
+            ],
+            "example": "user"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата привязки Телеграм аккаунта",
+            "example": "2024-11-30T14:48:00.000Z"
+          },
+          "is_2fa_account": {
+            "type": "boolean",
+            "description": "Используется ли аккаунт для двухфакторной аутентификации",
+            "example": true
+          },
+          "avatar_url": {
+            "type": "string",
+            "description": "Прямая ссылка на аватарку пользователя или группы в S3",
+            "example": "https://s3.statuser.cloud/avatars/avatar_a1b2c3d4-e5f6-7890-abcd-ef1234567890.jpg",
+            "nullable": true
+          },
+          "message_thread_id": {
+            "type": "number",
+            "description": "ID топика для форум групп",
+            "example": 123,
+            "nullable": true
+          },
+          "available_topics": {
+            "description": "Список доступных топиков для форум групп",
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TelegramTopic"
+            }
+          },
+          "disabled_reason": {
+            "example": null,
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MessengerDeliveryBlockReason"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "telegram_id",
+          "telegram_username",
+          "type",
+          "created_at",
+          "is_2fa_account",
+          "avatar_url",
+          "message_thread_id",
+          "available_topics",
+          "disabled_reason"
+        ],
+        "title": "TelegramResponseDto"
+      },
+      "TelegramSetTopicDto": {
+        "type": "object",
+        "properties": {
+          "telegram_id": {
+            "type": "string",
+            "description": "ID чата в Telegram",
+            "example": "-1001234567890"
+          },
+          "message_thread_id": {
+            "type": "integer",
+            "description": "ID топика (message_thread_id) или null для отправки в общий чат",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true,
+            "example": 42
+          }
+        },
+        "required": [
+          "telegram_id",
+          "message_thread_id"
+        ],
+        "title": "TelegramSetTopicDto"
+      },
+      "AccountResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1,
+            "description": "ID аккаунта"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Электронная почта пользователя"
+          },
+          "name": {
+            "type": "string",
+            "example": "Иван Иванов",
+            "description": "Имя пользователя"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unconfirmed",
+              "active"
+            ],
+            "example": "active",
+            "description": "Статус аккаунта"
+          },
+          "avatar_url": {
+            "type": "string",
+            "example": "https://example.com/avatar.jpg",
+            "description": "URL аватара пользователя",
+            "nullable": true
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2023-01-01T00:00:00.000Z",
+            "description": "Дата создания аккаунта"
+          },
+          "password_changed_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2023-01-05T00:00:00.000Z",
+            "description": "Дата последней смены пароля",
+            "nullable": true
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Moscow",
+            "description": "Часовой пояс, в котором отображается время в уведомлениях и PDF-отчётах по инцидентам. В панели управления время показывается по часовому поясу устройства"
+          },
+          "is_ai_assistant_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Отображается ли чат с ИИ помощником в панели управления"
+          },
+          "pending_email": {
+            "type": "string",
+            "example": "new@example.com",
+            "description": "Адрес, ожидающий подтверждения смены емейла. Логином остаётся `email`, пока владелец нового ящика не перейдёт по ссылке из письма",
+            "nullable": true
+          },
+          "permissions": {
+            "type": "object",
+            "description": "Права доступа аккаунта по областям (присутствует у аккаунтов с выданными правами)",
+            "properties": {
+              "servers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "admin"
+                  ]
+                }
+              },
+              "incidents": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "admin"
+                  ]
+                }
+              },
+              "status_pages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "admin"
+                  ]
+                }
+              },
+              "finance": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "admin"
+                  ]
+                }
+              },
+              "ideas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "admin"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "status",
+          "avatar_url",
+          "created_at",
+          "password_changed_at",
+          "timezone",
+          "is_ai_assistant_enabled",
+          "pending_email"
+        ],
+        "title": "AccountResponseDto"
+      },
+      "UpdateAccountDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Иван Иванов",
+            "description": "Имя пользователя"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Moscow",
+            "description": "Часовой пояс, в котором отображается время в уведомлениях и PDF-отчётах по инцидентам. В панели управления время показывается по часовому поясу устройства"
+          },
+          "is_ai_assistant_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Отображается ли чат с ИИ помощником в панели управления"
+          }
+        },
+        "title": "UpdateAccountDto"
+      },
+      "PlanFeaturesResponseDto": {
+        "type": "object",
+        "properties": {
+          "projects_limit": {
+            "type": "number",
+            "example": 3,
+            "description": "Максимальное количество проектов. Лимиты серверов и страниц статуса считаются по аккаунту целиком, а не по проекту"
+          },
+          "servers_limit": {
+            "type": "number",
+            "example": 50,
+            "description": "Максимальное количество серверов"
+          },
+          "available_locations": {
+            "example": [
+              "msk-1",
+              "ams-1",
+              "ala-1"
+            ],
+            "description": "Список доступных локаций мониторинга",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allow_location_selection": {
+            "type": "boolean",
+            "example": true,
+            "description": "Возможность ручного выбора локаций"
+          },
+          "min_check_interval_seconds": {
+            "type": "number",
+            "example": 60,
+            "description": "Минимальный интервал проверок (в секундах)"
+          },
+          "fast_checking_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Учащённый мониторинг после сбоя"
+          },
+          "incident_debounce_enabled": {
+            "type": "boolean",
+            "example": false,
+            "description": "Настраиваемая задержка подтверждения сбоя перед открытием инцидента"
+          },
+          "ssl_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга SSL"
+          },
+          "domain_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга доменов"
+          },
+          "blocklist_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга реестра блокировок"
+          },
+          "dns_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга DNS"
+          },
+          "dns_history_retention_days": {
+            "type": "number",
+            "example": 30,
+            "description": "Срок хранения истории DNS записей (в днях)"
+          },
+          "keyword_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга ключевых слов"
+          },
+          "heartbeat_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга heartbeat"
+          },
+          "ai_monitoring_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка мониторинга ИИ-моделей (protocol = llm)"
+          },
+          "ai_inference_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка проверки ответа модели (режим `inference` у сервера с `protocol = llm` и API-ключом)"
+          },
+          "scenarios_limit": {
+            "type": "number",
+            "example": 5,
+            "description": "Сколько серверов со сценарием (protocol = scenario) можно завести. 0 — тип недоступен"
+          },
+          "scenario_min_check_interval_seconds": {
+            "type": "number",
+            "example": 300,
+            "description": "Минимальный интервал проверки сценария в секундах"
+          },
+          "scenario_max_timeout_seconds": {
+            "type": "number",
+            "example": 60,
+            "description": "Максимальный таймаут сценария в секундах"
+          },
+          "latency_alerts_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка уведомлений о медленном ответе"
+          },
+          "voice_calls_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Доступны звонки при сбоях: телефоны, пакеты звонков и звонки в проектах"
+          },
+          "custom_success_http_codes_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Возможность задавать список HTTP-кодов, считающихся успешными"
+          },
+          "incident_retention_days": {
+            "type": "number",
+            "example": 60,
+            "description": "Срок хранения инцидентов (в днях)"
+          },
+          "network_diagnostics_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Доступность сетевой диагностики"
+          },
+          "screenshots_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка скриншотов при проверках"
+          },
+          "incident_comments_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Возможность комментирования инцидентов"
+          },
+          "incident_report_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Возможность скачивания отчёта по инциденту"
+          },
+          "webhook_notifications_enabled": {
+            "type": "boolean",
+            "example": false,
+            "description": "Доступность вебхук-уведомлений"
+          },
+          "status_pages_limit": {
+            "type": "number",
+            "example": 3,
+            "description": "Максимальное количество страниц статуса"
+          },
+          "custom_domain_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Поддержка подключения собственного домена"
+          },
+          "password_protected_status_page": {
+            "type": "boolean",
+            "example": true,
+            "description": "Защита страниц паролем"
+          },
+          "indexing_control_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Исключение страниц из индексации поисковиками"
+          },
+          "white_label_enabled": {
+            "type": "boolean",
+            "example": false,
+            "description": "Возможность вайтлейбла (удаления логотипа Статусера)"
+          },
+          "status_page_minimum_incident_duration_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Возможность задавать минимальную длительность инцидента для отображения на странице статуса"
+          },
+          "status_page_incident_reports_per_month_limit": {
+            "type": "number",
+            "example": 1,
+            "description": "Лимит количества публичных отчётов по инцидентам для страниц статуса в месяц"
+          },
+          "status_page_planned_maintenances_per_month_limit": {
+            "type": "number",
+            "example": 1,
+            "description": "Лимит количества записей о плановых работах для страниц статуса в месяц"
+          },
+          "status_page_announcements_enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Доступность объявлений для страниц статуса"
+          },
+          "status_page_subscribers_limit": {
+            "type": "number",
+            "example": 500,
+            "description": "Лимит активных подписчиков на страницу статуса. 0 — фича недоступна по тарифу"
+          },
+          "activity_log_retention_days": {
+            "type": "number",
+            "nullable": true,
+            "example": 30,
+            "description": "Глубина истории действий в днях. null — без ограничения. Записи старше окна не отдаются панелью и API"
+          },
+          "activity_log_export_enabled": {
+            "type": "boolean",
+            "example": false,
+            "description": "Выгрузка истории действий в CSV"
+          }
+        },
+        "required": [
+          "projects_limit",
+          "servers_limit",
+          "available_locations",
+          "allow_location_selection",
+          "min_check_interval_seconds",
+          "fast_checking_enabled",
+          "incident_debounce_enabled",
+          "ssl_monitoring_enabled",
+          "domain_monitoring_enabled",
+          "blocklist_monitoring_enabled",
+          "dns_monitoring_enabled",
+          "dns_history_retention_days",
+          "keyword_monitoring_enabled",
+          "heartbeat_monitoring_enabled",
+          "ai_monitoring_enabled",
+          "ai_inference_enabled",
+          "scenarios_limit",
+          "scenario_min_check_interval_seconds",
+          "scenario_max_timeout_seconds",
+          "latency_alerts_enabled",
+          "voice_calls_enabled",
+          "custom_success_http_codes_enabled",
+          "incident_retention_days",
+          "network_diagnostics_enabled",
+          "screenshots_enabled",
+          "incident_comments_enabled",
+          "incident_report_enabled",
+          "webhook_notifications_enabled",
+          "status_pages_limit",
+          "custom_domain_enabled",
+          "password_protected_status_page",
+          "indexing_control_enabled",
+          "white_label_enabled",
+          "status_page_minimum_incident_duration_enabled",
+          "status_page_incident_reports_per_month_limit",
+          "status_page_planned_maintenances_per_month_limit",
+          "status_page_announcements_enabled",
+          "status_page_subscribers_limit",
+          "activity_log_retention_days",
+          "activity_log_export_enabled"
+        ],
+        "title": "PlanFeaturesResponseDto"
+      },
+      "PlanResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 2,
+            "description": "ID тарифа"
+          },
+          "name": {
+            "type": "string",
+            "example": "Pro",
+            "description": "Название текущего тарифа"
+          },
+          "price_per_month": {
+            "type": "number",
+            "example": 199,
+            "description": "Стоимость тарифа в месяц (в рублях)"
+          },
+          "price_per_year": {
+            "type": "number",
+            "example": 1990,
+            "description": "Стоимость тарифа в год (в рублях)"
+          },
+          "features": {
+            "description": "Ограничения и возможности тарифа",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlanFeaturesResponseDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "price_per_month",
+          "price_per_year",
+          "features"
+        ],
+        "title": "PlanResponseDto"
+      },
+      "CurrentPlanResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 2,
+            "description": "ID тарифа"
+          },
+          "name": {
+            "type": "string",
+            "example": "Pro",
+            "description": "Название текущего тарифа"
+          },
+          "price_per_month": {
+            "type": "number",
+            "example": 199,
+            "description": "Стоимость тарифа в месяц (в рублях)"
+          },
+          "price_per_year": {
+            "type": "number",
+            "example": 1990,
+            "description": "Стоимость тарифа в год (в рублях)"
+          },
+          "features": {
+            "description": "Ограничения и возможности тарифа",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlanFeaturesResponseDto"
+              }
+            ]
+          },
+          "valid_until": {
+            "type": "string",
+            "example": "2025-12-31T23:59:59.000Z",
+            "description": "Срок действия текущего тарифа",
+            "nullable": true
+          },
+          "current_billing_period": {
+            "type": "string",
+            "enum": [
+              "month",
+              "year",
+              null
+            ],
+            "example": "month",
+            "description": "Период оплаты текущего тарифа",
+            "nullable": true
+          },
+          "pending_plan": {
+            "description": "Планируемый тариф на который произойдёт даунгрейд",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanResponseDto"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "pending_plan_effective_at": {
+            "type": "string",
+            "example": "2025-12-31T23:59:59.000Z",
+            "description": "Дата применения запланированного даунгрейда",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "price_per_month",
+          "price_per_year",
+          "features",
+          "valid_until",
+          "current_billing_period",
+          "pending_plan",
+          "pending_plan_effective_at"
+        ],
+        "title": "CurrentPlanResponseDto"
+      },
+      "CallPackOfferResponseDto": {
+        "type": "object",
+        "properties": {
+          "pack_code": {
+            "type": "string",
+            "example": "calls_100",
+            "description": "Код пакета"
+          },
+          "calls": {
+            "type": "number",
+            "example": 100,
+            "description": "Звонков в пакете"
+          },
+          "price": {
+            "type": "number",
+            "example": 1390,
+            "description": "Цена, ₽"
+          },
+          "validity_months": {
+            "type": "number",
+            "example": 12,
+            "description": "Срок действия пакета, месяцев"
+          }
+        },
+        "required": [
+          "pack_code",
+          "calls",
+          "price",
+          "validity_months"
+        ],
+        "title": "CallPackOfferResponseDto"
+      },
+      "CallBalanceResponseDto": {
+        "type": "object",
+        "properties": {
+          "calls_left": {
+            "type": "number",
+            "example": 87,
+            "description": "Сколько звонков можно потратить сейчас. Купленные звонки работают на любом тарифе, бесплатные — только на тарифе со звонками"
+          },
+          "calls_total": {
+            "type": "number",
+            "example": 100,
+            "description": "Объём действующих пакетов, из которых тратится calls_left: сколько звонков в них было при покупке"
+          },
+          "purchased_calls_left": {
+            "type": "number",
+            "example": 80,
+            "description": "Сколько из остатка куплено"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-10-31T12:00:00.000Z",
+            "nullable": true,
+            "description": "До какого момента действуют звонки. Новая покупка продлевает остаток до своего срока"
+          },
+          "is_trial_available": {
+            "type": "boolean",
+            "example": false,
+            "description": "Бесплатные звонки ещё не выдавались: их зачисляют при подтверждении первого номера"
+          }
+        },
+        "required": [
+          "calls_left",
+          "calls_total",
+          "purchased_calls_left",
+          "expires_at",
+          "is_trial_available"
+        ],
+        "title": "CallBalanceResponseDto"
+      },
       "ProjectResponseDto": {
         "type": "object",
         "properties": {
@@ -8192,6 +8563,338 @@
           }
         },
         "title": "UpdateProjectDto"
+      },
+      "MaintenanceWindowRecurrenceDto": {
+        "type": "object",
+        "properties": {
+          "freq": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ],
+            "example": "weekly",
+            "description": "Как часто повторять окно: каждый день, каждую неделю или каждый месяц. Время и длительность берутся из `starts_at` и `ends_at` первого окна, в поясе `timezone`"
+          },
+          "interval": {
+            "type": "number",
+            "example": 1,
+            "minimum": 1,
+            "description": "Шаг повтора: 1 — каждый день (неделю, месяц), 2 — через один и так далее. Не больше 365 дней, 52 недель или 12 месяцев"
+          },
+          "weekdays": {
+            "example": [
+              2,
+              4
+            ],
+            "description": "Только для `weekly`: дни недели, 1 — понедельник, 7 — воскресенье. День первого окна обязан быть в списке. Без поля — день первого окна",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "until": {
+            "type": "string",
+            "example": "2027-06-30",
+            "description": "Последняя дата повторов включительно, YYYY-MM-DD в поясе окна"
+          },
+          "count": {
+            "type": "number",
+            "example": 10,
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Сколько раз повторить окно, считая первое"
+          }
+        },
+        "required": [
+          "freq",
+          "interval"
+        ],
+        "title": "MaintenanceWindowRecurrenceDto"
+      },
+      "MaintenanceWindowOccurrenceDto": {
+        "type": "object",
+        "properties": {
+          "starts_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T00:00:00.000Z"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T02:00:00.000Z"
+          }
+        },
+        "required": [
+          "starts_at",
+          "ends_at"
+        ],
+        "title": "MaintenanceWindowOccurrenceDto"
+      },
+      "MaintenanceWindowResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 100000,
+            "description": "ID окна обслуживания"
+          },
+          "project_id": {
+            "type": "number",
+            "example": 100000,
+            "description": "ID проекта окна"
+          },
+          "title": {
+            "type": "string",
+            "example": "Ночной бэкап базы",
+            "description": "Название окна"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T00:00:00.000Z",
+            "description": "Начало окна (у повторяющегося — опорного)"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T02:00:00.000Z",
+            "description": "Конец окна (у повторяющегося — опорного)"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Moscow",
+            "description": "Пояс повторов; у разового окна — текущий пояс аккаунта"
+          },
+          "recurrence": {
+            "description": "Правило повтора; `null` — разовое окно",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaintenanceWindowRecurrenceDto"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "server_ids": {
+            "example": [
+              1201,
+              1202
+            ],
+            "description": "Серверы окна",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "upcoming",
+              "past"
+            ],
+            "example": "upcoming",
+            "description": "`active` — окно идёт сейчас, `upcoming` — впереди есть хотя бы одно окно, `past` — окон больше не будет"
+          },
+          "current_occurrence": {
+            "description": "Идущее сейчас окно",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaintenanceWindowOccurrenceDto"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "next_occurrences": {
+            "description": "Ближайшие предстоящие окна, до пяти",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintenanceWindowOccurrenceDto"
+            }
+          },
+          "status_page_maintenance_id": {
+            "type": "number",
+            "nullable": true,
+            "example": null,
+            "description": "Плановые работы на странице статуса, за которыми следует окно. Такое окно меняется только через сами работы"
+          },
+          "status_page_id": {
+            "type": "number",
+            "nullable": true,
+            "example": null,
+            "description": "Страница статуса, которой принадлежат связанные плановые работы"
+          },
+          "status_page_name": {
+            "type": "string",
+            "nullable": true,
+            "example": null,
+            "description": "Название страницы статуса, которой принадлежат связанные плановые работы"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-08T10:00:00.000Z"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-08T10:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "title",
+          "starts_at",
+          "ends_at",
+          "timezone",
+          "recurrence",
+          "server_ids",
+          "state",
+          "current_occurrence",
+          "next_occurrences",
+          "status_page_maintenance_id",
+          "status_page_id",
+          "status_page_name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "MaintenanceWindowResponseDto"
+      },
+      "CreateMaintenanceWindowDto": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "number",
+            "example": 100000,
+            "description": "Проект окна. Без поля окно создаётся в самом старом проекте аккаунта"
+          },
+          "title": {
+            "type": "string",
+            "example": "Ночной бэкап базы",
+            "description": "Название окна — видно только в панели",
+            "maxLength": 255
+          },
+          "starts_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T00:00:00.000Z",
+            "description": "Начало окна (у повторяющегося — первого)"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T02:00:00.000Z",
+            "description": "Конец окна (у повторяющегося — первого). Окно длится не больше 90 дней"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Moscow",
+            "description": "Пояс, в котором считаются повторы: «каждое воскресенье в 03:00» остаётся 03:00 и после перехода на летнее время. Без поля — пояс аккаунта"
+          },
+          "recurrence": {
+            "description": "Правило повтора. `null` или без поля — разовое окно",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaintenanceWindowRecurrenceDto"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "server_ids": {
+            "example": [
+              1201,
+              1202
+            ],
+            "description": "Серверы проекта, о сбоях которых во время окна не приходят уведомления",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "starts_at",
+          "ends_at",
+          "server_ids"
+        ],
+        "title": "CreateMaintenanceWindowDto"
+      },
+      "UpdateMaintenanceWindowDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Ночной бэкап базы",
+            "description": "Название окна",
+            "maxLength": 255
+          },
+          "starts_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T00:00:00.000Z",
+            "description": "Начало окна (у повторяющегося — опорного, от которого считаются повторы). У идущего разового окна не меняется"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T03:00:00.000Z",
+            "description": "Конец окна. У идущего разового окна продлевает или сокращает его, но не раньше текущего момента"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Moscow",
+            "description": "Пояс, в котором считаются повторы"
+          },
+          "recurrence": {
+            "description": "Правило повтора; `null` — сделать окно разовым. Новое правило действует со следующего окна, идущее не прерывается",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaintenanceWindowRecurrenceDto"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "server_ids": {
+            "example": [
+              1201,
+              1202
+            ],
+            "description": "Серверы проекта, о сбоях которых во время окна не приходят уведомления. Действует сразу, в том числе на идущее окно",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "title": "UpdateMaintenanceWindowDto"
       },
       "ProjectChannelResponseDto": {
         "type": "object",
@@ -9151,6 +9854,24 @@
         ],
         "title": "PresignedUploadUrlDto"
       },
+      "PresignedUploadUrlResponseDto": {
+        "type": "object",
+        "properties": {
+          "uploadUrl": {
+            "type": "string",
+            "example": "https://s3.timeweb.cloud/..."
+          },
+          "fileUrl": {
+            "type": "string",
+            "example": "https://s3.statuser.cloud/status-pages/..."
+          }
+        },
+        "required": [
+          "uploadUrl",
+          "fileUrl"
+        ],
+        "title": "PresignedUploadUrlResponseDto"
+      },
       "StatusPageDomain": {
         "type": "object",
         "properties": {
@@ -9368,7 +10089,14 @@
           "status": {
             "type": "string",
             "example": "operational",
-            "description": "Статус группы"
+            "description": "Статус группы",
+            "enum": [
+              "operational",
+              "degraded",
+              "partial_outage",
+              "under_maintenance",
+              "major_outage"
+            ]
           }
         },
         "required": [
@@ -9680,6 +10408,17 @@
             "type": "string",
             "example": "2026-03-18T12:00:00.000Z",
             "description": "Дата создания записи"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-19T09:30:00.000Z",
+            "description": "Дата последнего изменения самих работ: заголовка, описания, времени или состава"
+          },
+          "silence_alerts": {
+            "type": "boolean",
+            "example": false,
+            "description": "Завести в проекте страницы окно обслуживания, которое следует за работами: пока они идут, уведомления о сбоях их серверов не приходят, а простой не учитывается в аптайме страницы. Если к концу работ сервер всё ещё недоступен, уведомление придёт сразу"
           }
         },
         "required": [
@@ -9690,7 +10429,9 @@
           "ended_at",
           "servers",
           "updates",
-          "created_at"
+          "created_at",
+          "updated_at",
+          "silence_alerts"
         ],
         "title": "StatusPagePlannedMaintenanceResponseDto"
       },
@@ -9788,7 +10529,14 @@
           "status": {
             "type": "string",
             "example": "operational",
-            "description": "Общий статус сервисов"
+            "description": "Общий статус сервисов",
+            "enum": [
+              "operational",
+              "degraded",
+              "partial_outage",
+              "under_maintenance",
+              "major_outage"
+            ]
           },
           "slug": {
             "type": "string",
@@ -10581,6 +11329,17 @@
       "CreateStatusPagePlannedMaintenanceDto": {
         "type": "object",
         "properties": {
+          "silence_alerts": {
+            "type": "boolean",
+            "example": true,
+            "default": false,
+            "description": "Завести в проекте страницы окно обслуживания, которое следует за работами: пока они идут, уведомления о сбоях их серверов не приходят, а простой не учитывается в аптайме страницы. Если к концу работ сервер всё ещё недоступен, уведомление придёт сразу"
+          },
+          "maintenance_window_id": {
+            "type": "number",
+            "example": 100012,
+            "description": "Окно обслуживания проекта, которое объявить этими работами: дальше окно следует за их сроками и составом. Только разовое окно, ещё не связанное с другими работами"
+          },
           "title": {
             "type": "string",
             "example": "Плановое обновление API Gateway",
@@ -10648,6 +11407,11 @@
       "UpdateStatusPagePlannedMaintenanceDto": {
         "type": "object",
         "properties": {
+          "silence_alerts": {
+            "type": "boolean",
+            "example": true,
+            "description": "Завести в проекте страницы окно обслуживания, которое следует за работами: пока они идут, уведомления о сбоях их серверов не приходят, а простой не учитывается в аптайме страницы. Если к концу работ сервер всё ещё недоступен, уведомление придёт сразу"
+          },
           "title": {
             "type": "string",
             "example": "Плановое обновление API Gateway",
@@ -10752,18 +11516,21 @@
             "type": "string",
             "format": "date-time",
             "example": "2026-03-20T01:00:00.000Z",
-            "description": "Начало периода показа объявления"
+            "description": "Начало периода показа объявления",
+            "nullable": true
           },
           "ended_at": {
             "type": "string",
             "format": "date-time",
             "example": "2026-03-20T03:00:00.000Z",
-            "description": "Конец периода показа объявления"
+            "description": "Конец периода показа объявления",
+            "nullable": true
           },
           "link": {
             "type": "string",
             "example": "https://example.com/maintenance",
-            "description": "Ссылка с подробной информацией"
+            "description": "Ссылка с подробной информацией",
+            "nullable": true
           }
         },
         "required": [
@@ -11126,6 +11893,47 @@
         },
         "title": "UpdateProjectVoiceSettingDto"
       },
+      "IncidentMaintenanceDto": {
+        "type": "object",
+        "properties": {
+          "window_title": {
+            "type": "string",
+            "example": "Ночной бэкап базы",
+            "description": "Окно обслуживания, во время которого открылся инцидент"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "suppressed",
+              "released",
+              "recovered_in_window",
+              "closed_in_window"
+            ],
+            "example": "released",
+            "description": "`suppressed` — уведомления по инциденту не приходят, окно ещё идёт; `released` — окно кончилось, а сервер всё ещё недоступен, и о сбое сообщили; `recovered_in_window` — сервер заработал до конца окна, уведомлений не было; `closed_in_window` — инцидент закрыт внутри окна без восстановления (смена протокола, автозакрытие)"
+          },
+          "suppressed_from": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-11-15T00:05:00.000Z",
+            "description": "С какого момента уведомления по инциденту не приходили"
+          },
+          "suppressed_to": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "example": "2026-11-15T02:00:00.000Z",
+            "description": "До какого момента уведомления не приходили; `null` — окно ещё идёт"
+          }
+        },
+        "required": [
+          "window_title",
+          "state",
+          "suppressed_from",
+          "suppressed_to"
+        ],
+        "title": "IncidentMaintenanceDto"
+      },
       "PortProbeItemDto": {
         "type": "object",
         "properties": {
@@ -11403,7 +12211,195 @@
           },
           "root_error": {
             "type": "string",
-            "description": "Основная ошибка проверки сервера"
+            "description": "Основная ошибка проверки сервера",
+            "enum": [
+              "host_is_missing",
+              "port_is_missing",
+              "check_function_not_found",
+              "unsupported_protocol",
+              "connection_timeout",
+              "heartbeat_timeout",
+              "heartbeat_failure",
+              "scenario_failed",
+              "scenario_timeout",
+              "unknown_ping_error",
+              "unknown_tcp_error",
+              "unknown_http_error",
+              "status_code_mismatch",
+              "keyword_not_found",
+              "keyword_found",
+              "unknown_error",
+              "host_not_found",
+              "dns_temporary_failure",
+              "address_not_available",
+              "self_signed_cert",
+              "self_signed_cert_chain",
+              "invalid_tls_cert",
+              "unable_to_verify_cert",
+              "cert_expired",
+              "cert_not_yet_valid",
+              "dh_param_size_too_small",
+              "tls_renegotiation_disabled",
+              "connection_refused",
+              "connection_reset",
+              "network_unreachable",
+              "broken_pipe",
+              "access_denied",
+              "host_unreachable",
+              "socket_closed",
+              "connection_timed_out",
+              "multiple_choices",
+              "moved_permanently",
+              "found",
+              "see_other",
+              "not_modified",
+              "use_proxy",
+              "switch_proxy",
+              "temporary_redirect",
+              "permanent_redirect",
+              "bad_request",
+              "unauthorized",
+              "payment_required",
+              "forbidden",
+              "not_found",
+              "method_not_allowed",
+              "not_acceptable",
+              "proxy_auth_required",
+              "request_timeout",
+              "conflict",
+              "gone",
+              "length_required",
+              "precondition_failed",
+              "payload_too_large",
+              "uri_too_long",
+              "unsupported_media_type",
+              "range_not_satisfiable",
+              "expectation_failed",
+              "im_a_teapot",
+              "misdirected_request",
+              "unprocessable_entity",
+              "locked",
+              "failed_dependency",
+              "too_early",
+              "upgrade_required",
+              "precondition_required",
+              "too_many_requests",
+              "header_fields_too_large",
+              "legal_block",
+              "internal_server_error",
+              "not_implemented",
+              "bad_gateway",
+              "service_unavailable",
+              "gateway_timeout",
+              "http_version_not_supported",
+              "variant_negotiates",
+              "insufficient_storage",
+              "loop_detected",
+              "not_extended",
+              "network_auth_required",
+              "overloaded",
+              "llm_insufficient_funds",
+              "nginx_no_response",
+              "nginx_header_too_large",
+              "nginx_ssl_certificate_error",
+              "nginx_ssl_certificate_required",
+              "nginx_http_to_https",
+              "nginx_client_closed_request",
+              "cloudflare_unknown_error",
+              "cloudflare_server_down",
+              "cloudflare_connection_timeout",
+              "cloudflare_origin_unreachable",
+              "cloudflare_timeout_occurred",
+              "cloudflare_ssl_handshake_failed",
+              "cloudflare_invalid_ssl_certificate",
+              "aws_client_timeout",
+              "aws_x_forwarded_too_many_ips",
+              "aws_protocol_mismatch",
+              "aws_unauthorized",
+              "curl_unsupported_protocol",
+              "curl_failed_init",
+              "curl_url_malformed",
+              "curl_not_built_in",
+              "curl_couldnt_resolve_proxy",
+              "curl_couldnt_resolve_host",
+              "curl_couldnt_connect",
+              "curl_weird_server_reply",
+              "curl_ftp_access_denied",
+              "curl_ftp_accept_failed",
+              "curl_ftp_weird_pass_reply",
+              "curl_ftp_accept_timeout",
+              "curl_ftp_weird_pasv_reply",
+              "curl_ftp_weird_227_format",
+              "curl_ftp_cant_get_host",
+              "curl_http2_error",
+              "curl_ftp_couldnt_set_binary",
+              "curl_partial_file",
+              "curl_ftp_couldnt_retr_file",
+              "curl_ftp_quote_error",
+              "curl_http_returned_error",
+              "curl_write_error",
+              "curl_ftp_couldnt_stor_file",
+              "curl_read_error",
+              "curl_out_of_memory",
+              "curl_operation_timedout",
+              "curl_ftp_port_failed",
+              "curl_ftp_couldnt_use_rest",
+              "curl_http_range_error",
+              "curl_http_post_error",
+              "curl_ssl_connect_error",
+              "curl_bad_download_resume",
+              "curl_file_couldnt_read_file",
+              "curl_ldap_cannot_bind",
+              "curl_ldap_search_failed",
+              "curl_function_not_found",
+              "curl_aborted_by_callback",
+              "curl_bad_function_argument",
+              "curl_interface_failed",
+              "curl_too_many_redirects",
+              "curl_unknown_option",
+              "curl_telnet_option_syntax",
+              "curl_peer_failed_verification",
+              "curl_got_nothing",
+              "curl_ssl_engine_notfound",
+              "curl_ssl_engine_setfailed",
+              "curl_send_error",
+              "curl_recv_error",
+              "curl_ssl_certproblem",
+              "curl_ssl_cipher",
+              "curl_ssl_cacert",
+              "curl_bad_content_encoding",
+              "curl_ldap_invalid_url",
+              "curl_filesize_exceeded",
+              "curl_use_ssl_failed",
+              "curl_send_fail_rewind",
+              "curl_ssl_engine_initfailed",
+              "curl_login_denied",
+              "curl_tftp_notfound",
+              "curl_tftp_perm",
+              "curl_remote_disk_full",
+              "curl_tftp_illegal",
+              "curl_tftp_unknownid",
+              "curl_remote_file_exists",
+              "curl_tftp_nosuchuser",
+              "curl_conv_failed",
+              "curl_conv_reqd",
+              "curl_ssl_cacert_badfile",
+              "curl_remote_file_not_found",
+              "curl_ssh",
+              "curl_ssl_shutdown_failed",
+              "curl_again",
+              "curl_ssl_crl_badfile",
+              "curl_ssl_issuer_error",
+              "curl_ftp_pret_failed",
+              "curl_rtsp_cseq_error",
+              "curl_rtsp_session_error",
+              "curl_ftp_bad_file_list",
+              "curl_chunk_failed",
+              "curl_no_connection_available",
+              "curl_ssl_pinnedpubkeynotmatch",
+              "curl_ssl_invalidcertstatus",
+              "curl_http2_stream"
+            ]
           },
           "keyword": {
             "type": "string",
@@ -11416,6 +12412,21 @@
             "example": "deepseek/deepseek-v4-flash",
             "description": "Модель, которую использовала проверка при `protocol = llm`. Снимок на момент создания инцидента; null в режиме проверки доступности и у остальных протоколов",
             "nullable": true
+          },
+          "maintenance": {
+            "description": "Инцидент открылся во время окна обслуживания сервера; `null` — обычный инцидент",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IncidentMaintenanceDto"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
           },
           "screenshot": {
             "type": "string",
@@ -11447,6 +12458,7 @@
           "root_error",
           "keyword",
           "llm_model",
+          "maintenance",
           "screenshot",
           "replay",
           "details"
@@ -11458,11 +12470,206 @@
         "properties": {
           "error": {
             "type": "string",
-            "description": "Ошибка проверки сервера"
+            "description": "Ошибка проверки сервера",
+            "enum": [
+              "host_is_missing",
+              "port_is_missing",
+              "check_function_not_found",
+              "unsupported_protocol",
+              "connection_timeout",
+              "heartbeat_timeout",
+              "heartbeat_failure",
+              "scenario_failed",
+              "scenario_timeout",
+              "unknown_ping_error",
+              "unknown_tcp_error",
+              "unknown_http_error",
+              "status_code_mismatch",
+              "keyword_not_found",
+              "keyword_found",
+              "unknown_error",
+              "host_not_found",
+              "dns_temporary_failure",
+              "address_not_available",
+              "self_signed_cert",
+              "self_signed_cert_chain",
+              "invalid_tls_cert",
+              "unable_to_verify_cert",
+              "cert_expired",
+              "cert_not_yet_valid",
+              "dh_param_size_too_small",
+              "tls_renegotiation_disabled",
+              "connection_refused",
+              "connection_reset",
+              "network_unreachable",
+              "broken_pipe",
+              "access_denied",
+              "host_unreachable",
+              "socket_closed",
+              "connection_timed_out",
+              "multiple_choices",
+              "moved_permanently",
+              "found",
+              "see_other",
+              "not_modified",
+              "use_proxy",
+              "switch_proxy",
+              "temporary_redirect",
+              "permanent_redirect",
+              "bad_request",
+              "unauthorized",
+              "payment_required",
+              "forbidden",
+              "not_found",
+              "method_not_allowed",
+              "not_acceptable",
+              "proxy_auth_required",
+              "request_timeout",
+              "conflict",
+              "gone",
+              "length_required",
+              "precondition_failed",
+              "payload_too_large",
+              "uri_too_long",
+              "unsupported_media_type",
+              "range_not_satisfiable",
+              "expectation_failed",
+              "im_a_teapot",
+              "misdirected_request",
+              "unprocessable_entity",
+              "locked",
+              "failed_dependency",
+              "too_early",
+              "upgrade_required",
+              "precondition_required",
+              "too_many_requests",
+              "header_fields_too_large",
+              "legal_block",
+              "internal_server_error",
+              "not_implemented",
+              "bad_gateway",
+              "service_unavailable",
+              "gateway_timeout",
+              "http_version_not_supported",
+              "variant_negotiates",
+              "insufficient_storage",
+              "loop_detected",
+              "not_extended",
+              "network_auth_required",
+              "overloaded",
+              "llm_insufficient_funds",
+              "nginx_no_response",
+              "nginx_header_too_large",
+              "nginx_ssl_certificate_error",
+              "nginx_ssl_certificate_required",
+              "nginx_http_to_https",
+              "nginx_client_closed_request",
+              "cloudflare_unknown_error",
+              "cloudflare_server_down",
+              "cloudflare_connection_timeout",
+              "cloudflare_origin_unreachable",
+              "cloudflare_timeout_occurred",
+              "cloudflare_ssl_handshake_failed",
+              "cloudflare_invalid_ssl_certificate",
+              "aws_client_timeout",
+              "aws_x_forwarded_too_many_ips",
+              "aws_protocol_mismatch",
+              "aws_unauthorized",
+              "curl_unsupported_protocol",
+              "curl_failed_init",
+              "curl_url_malformed",
+              "curl_not_built_in",
+              "curl_couldnt_resolve_proxy",
+              "curl_couldnt_resolve_host",
+              "curl_couldnt_connect",
+              "curl_weird_server_reply",
+              "curl_ftp_access_denied",
+              "curl_ftp_accept_failed",
+              "curl_ftp_weird_pass_reply",
+              "curl_ftp_accept_timeout",
+              "curl_ftp_weird_pasv_reply",
+              "curl_ftp_weird_227_format",
+              "curl_ftp_cant_get_host",
+              "curl_http2_error",
+              "curl_ftp_couldnt_set_binary",
+              "curl_partial_file",
+              "curl_ftp_couldnt_retr_file",
+              "curl_ftp_quote_error",
+              "curl_http_returned_error",
+              "curl_write_error",
+              "curl_ftp_couldnt_stor_file",
+              "curl_read_error",
+              "curl_out_of_memory",
+              "curl_operation_timedout",
+              "curl_ftp_port_failed",
+              "curl_ftp_couldnt_use_rest",
+              "curl_http_range_error",
+              "curl_http_post_error",
+              "curl_ssl_connect_error",
+              "curl_bad_download_resume",
+              "curl_file_couldnt_read_file",
+              "curl_ldap_cannot_bind",
+              "curl_ldap_search_failed",
+              "curl_function_not_found",
+              "curl_aborted_by_callback",
+              "curl_bad_function_argument",
+              "curl_interface_failed",
+              "curl_too_many_redirects",
+              "curl_unknown_option",
+              "curl_telnet_option_syntax",
+              "curl_peer_failed_verification",
+              "curl_got_nothing",
+              "curl_ssl_engine_notfound",
+              "curl_ssl_engine_setfailed",
+              "curl_send_error",
+              "curl_recv_error",
+              "curl_ssl_certproblem",
+              "curl_ssl_cipher",
+              "curl_ssl_cacert",
+              "curl_bad_content_encoding",
+              "curl_ldap_invalid_url",
+              "curl_filesize_exceeded",
+              "curl_use_ssl_failed",
+              "curl_send_fail_rewind",
+              "curl_ssl_engine_initfailed",
+              "curl_login_denied",
+              "curl_tftp_notfound",
+              "curl_tftp_perm",
+              "curl_remote_disk_full",
+              "curl_tftp_illegal",
+              "curl_tftp_unknownid",
+              "curl_remote_file_exists",
+              "curl_tftp_nosuchuser",
+              "curl_conv_failed",
+              "curl_conv_reqd",
+              "curl_ssl_cacert_badfile",
+              "curl_remote_file_not_found",
+              "curl_ssh",
+              "curl_ssl_shutdown_failed",
+              "curl_again",
+              "curl_ssl_crl_badfile",
+              "curl_ssl_issuer_error",
+              "curl_ftp_pret_failed",
+              "curl_rtsp_cseq_error",
+              "curl_rtsp_session_error",
+              "curl_ftp_bad_file_list",
+              "curl_chunk_failed",
+              "curl_no_connection_available",
+              "curl_ssl_pinnedpubkeynotmatch",
+              "curl_ssl_invalidcertstatus",
+              "curl_http2_stream"
+            ]
           },
           "location": {
             "type": "string",
-            "description": "Регион проверки"
+            "description": "Регион проверки",
+            "enum": [
+              "msk-1",
+              "spb-1",
+              "ala-1",
+              "nyc-1",
+              "ams-1"
+            ]
           }
         },
         "required": [
@@ -11476,7 +12683,14 @@
         "properties": {
           "location": {
             "type": "string",
-            "description": "Регион проверки"
+            "description": "Регион проверки",
+            "enum": [
+              "msk-1",
+              "spb-1",
+              "ala-1",
+              "nyc-1",
+              "ams-1"
+            ]
           }
         },
         "required": [
@@ -11489,7 +12703,18 @@
         "properties": {
           "channel": {
             "type": "string",
-            "description": "Канал уведомления"
+            "description": "Канал уведомления",
+            "enum": [
+              "email",
+              "telegram",
+              "max",
+              "webhook",
+              "mattermost",
+              "rocketchat",
+              "pachca",
+              "discord",
+              "slack"
+            ]
           },
           "recipient": {
             "type": "string",
@@ -11497,11 +12722,43 @@
           },
           "type": {
             "type": "string",
-            "description": "Тип уведомления"
+            "description": "Тип уведомления",
+            "enum": [
+              "service_unavailable",
+              "service_available_now",
+              "heartbeat_unavailable",
+              "heartbeat_available_now",
+              "service_slow_response",
+              "service_response_recovered",
+              "service_test_notification",
+              "heartbeat_test_notification",
+              "dns_test_notification",
+              "dns_records_changed",
+              "ssl_expire_soon_14",
+              "ssl_expire_soon_7",
+              "ssl_expire_soon_3",
+              "ssl_expire_soon_1",
+              "ssl_expired",
+              "ssl_renew",
+              "domain_expire_soon_30",
+              "domain_expire_soon_14",
+              "domain_expire_soon_7",
+              "domain_expire_soon_3",
+              "domain_expire_soon_1",
+              "domain_expired",
+              "domain_renew",
+              "blocklist_added",
+              "blocklist_removed"
+            ]
           },
           "status": {
             "type": "string",
-            "description": "Статус отправки"
+            "description": "Статус отправки",
+            "enum": [
+              "pending",
+              "success",
+              "failure"
+            ]
           }
         },
         "required": [
@@ -11511,6 +12768,26 @@
           "status"
         ],
         "title": "NotificationMeta"
+      },
+      "IncidentCommentAttachmentDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://s3.statuser.cloud/incident-attachments-dev/uuid.png",
+            "description": "URL вложенного файла"
+          },
+          "file_name": {
+            "type": "string",
+            "example": "error-screenshot.png",
+            "description": "Имя вложенного файла"
+          }
+        },
+        "required": [
+          "url",
+          "file_name"
+        ],
+        "title": "IncidentCommentAttachmentDto"
       },
       "CommentMeta": {
         "type": "object",
@@ -11527,7 +12804,7 @@
             "description": "Прикрепленные к комментарию файлы",
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/IncidentCommentAttachmentDto"
             }
           },
           "updated_at": {
@@ -11565,7 +12842,14 @@
         "properties": {
           "location": {
             "type": "string",
-            "description": "Регион, из которого выполнялась диагностика"
+            "description": "Регион, из которого выполнялась диагностика",
+            "enum": [
+              "msk-1",
+              "spb-1",
+              "ala-1",
+              "nyc-1",
+              "ams-1"
+            ]
           },
           "tools": {
             "type": "array",
@@ -11744,26 +13028,6 @@
         },
         "title": "IncidentSummaryRatingDto"
       },
-      "IncidentCommentAttachmentDto": {
-        "type": "object",
-        "properties": {
-          "url": {
-            "type": "string",
-            "example": "https://s3.statuser.cloud/incident-attachments-dev/uuid.png",
-            "description": "URL вложенного файла"
-          },
-          "file_name": {
-            "type": "string",
-            "example": "error-screenshot.png",
-            "description": "Имя вложенного файла"
-          }
-        },
-        "required": [
-          "url",
-          "file_name"
-        ],
-        "title": "IncidentCommentAttachmentDto"
-      },
       "CreateIncidentCommentDto": {
         "type": "object",
         "properties": {
@@ -11851,24 +13115,6 @@
           "file_name"
         ],
         "title": "CreateIncidentCommentUploadUrlDto"
-      },
-      "PresignedUploadUrlResponseDto": {
-        "type": "object",
-        "properties": {
-          "uploadUrl": {
-            "type": "string",
-            "example": "https://s3.timeweb.cloud/..."
-          },
-          "fileUrl": {
-            "type": "string",
-            "example": "https://s3.statuser.cloud/status-pages/..."
-          }
-        },
-        "required": [
-          "uploadUrl",
-          "fileUrl"
-        ],
-        "title": "PresignedUploadUrlResponseDto"
       },
       "UpdateIncidentCommentDto": {
         "type": "object",
@@ -12103,6 +13349,10 @@
               "chat_webhook.test",
               "holiday_mode.enable",
               "holiday_mode.disable",
+              "maintenance_window.create",
+              "maintenance_window.update",
+              "maintenance_window.end",
+              "maintenance_window.delete",
               "status_page.create",
               "status_page.update",
               "status_page.delete",
@@ -12235,6 +13485,7 @@
             "type": "string",
             "enum": [
               "project",
+              "maintenance_window",
               "server",
               "notification_rule",
               "notification_email",

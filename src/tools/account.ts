@@ -52,6 +52,7 @@ const ACTIVITY_LOG_TARGET_TYPES = [
   'status_page_report',
   'status_page_maintenance',
   'status_page_announcement',
+  'maintenance_window',
   'incident',
   'plan',
   'payment_card',
@@ -102,7 +103,7 @@ const activityLogFilterSchema = {
     .array(z.enum(ACTIVITY_LOG_CATEGORIES))
     .optional()
     .describe(
-      'Sections: `monitoring` (servers, notification channels, webhooks, holiday mode), `status_pages` (status pages, reports, maintenances, announcements, incidents), `security` (login, password, sessions, API keys, 2FA, account profile), `billing` (plan, payer, cards).',
+      'Sections: `monitoring` (servers, maintenance windows, notification channels, webhooks, holiday mode), `status_pages` (status pages, reports, maintenances, announcements, incidents), `security` (login, password, sessions, API keys, 2FA, account profile), `billing` (plan, payer, cards).',
     ),
   actor_type: z
     .array(z.enum(ACTIVITY_LOG_ACTOR_TYPES))
