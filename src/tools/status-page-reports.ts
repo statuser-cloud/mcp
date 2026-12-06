@@ -314,7 +314,7 @@ export function registerStatusPageReportTools(
     name: 'status_page_maintenance_schedule',
     title: 'Schedule planned maintenance',
     description:
-      'Announces a planned maintenance window on a status page. All fields are required: `title`, `description`, `started_at`, `ended_at` and the list of `servers` (`{ id }[]`). Monthly quota: `status_page_planned_maintenances_per_month_limit` — 403 on overflow.',
+      'Announces a planned maintenance window on a status page. All fields except `silence_alerts` and `maintenance_window_id` are required: `title`, `description`, `started_at`, `ended_at` and `servers` (`{ id }[]`). Set `silence_alerts: true` to also create a linked project maintenance window that suppresses outage alerts for those servers and excludes the downtime from the status page uptime while the maintenance runs, or pass `maintenance_window_id` to link an existing unlinked one-off maintenance window from the same project. Monthly quota: `status_page_planned_maintenances_per_month_limit` — 403 on overflow.',
     write: true,
     inputSchema: {
       status_page_id: z.number().int().positive(),
@@ -327,9 +327,29 @@ export function registerStatusPageReportTools(
         .describe(
           'Status-page servers affected by the maintenance. Use `status_page_get` to find ids.',
         ),
+      silence_alerts: z
+        .boolean()
+        .optional()
+        .describe(
+          'When true, suppresses outage notifications for the affected servers during the maintenance window and excludes downtime from status page uptime (defaults to false).',
+        ),
+      maintenance_window_id: z
+        .number()
+        .int()
+        .positive()
+        .optional()
+        .describe(
+          'Existing one-off maintenance window id from the same project (not already linked to another maintenance) to announce and bind to this status page entry.',
+        ),
     },
-    handler: async ({ status_page_id, ...rest }, { client }) => {
-      const body: MaintenanceScheduleBody = rest;
+    handler: async (
+      { status_page_id, silence_alerts, ...rest },
+      { client },
+    ) => {
+      const body: MaintenanceScheduleBody = {
+        ...rest,
+        silence_alerts: silence_alerts ?? false,
+      };
       return client.call<MaintenanceScheduleResponse>({
         method: 'POST',
         path: `/v1/status-pages/${status_page_id}/planned-maintenances`,
@@ -342,7 +362,7 @@ export function registerStatusPageReportTools(
     name: 'status_page_maintenance_update',
     title: 'Edit planned maintenance fields',
     description:
-      'Edits the maintenance entry itself: title, description, time window, list of affected servers. This does not append a timeline message — use `status_page_maintenance_update_add` for progress updates.',
+      'Edits the maintenance entry itself: title, description, time window, list of affected servers, or `silence_alerts` (toggles/syncs the linked alert-suppressing maintenance window). This does not append a timeline message — use `status_page_maintenance_update_add` for progress updates.',
     write: true,
     inputSchema: {
       status_page_id: z.number().int().positive(),
@@ -352,6 +372,12 @@ export function registerStatusPageReportTools(
       started_at: z.string().optional(),
       ended_at: z.string().optional(),
       servers: z.array(maintenanceServerSchema).optional(),
+      silence_alerts: z
+        .boolean()
+        .optional()
+        .describe(
+          'Toggle or keep the linked alert-suppressing maintenance window for these servers.',
+        ),
     },
     handler: async (
       { status_page_id, maintenance_id, ...patch },

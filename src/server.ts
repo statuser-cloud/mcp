@@ -4,6 +4,7 @@ import type { ServerConfig } from './config.js';
 import type { TransportKind } from './tool.js';
 import { StatuserClient } from './client.js';
 import { registerMonitorTools } from './tools/monitors.js';
+import { registerMaintenanceWindowTools } from './tools/maintenance-windows.js';
 import { registerIncidentTools } from './tools/incidents.js';
 import { registerIncidentCommentTools } from './tools/incident-comments.js';
 import { registerStatusPageTools } from './tools/status-pages.js';
@@ -38,7 +39,10 @@ export function createServer(
   const { toolsets } = config;
   if (toolsets.has('account')) registerAccountTools(server, ctx);
   if (toolsets.has('projects')) registerProjectTools(server, ctx);
-  if (toolsets.has('monitors')) registerMonitorTools(server, ctx);
+  if (toolsets.has('monitors')) {
+    registerMonitorTools(server, ctx);
+    registerMaintenanceWindowTools(server, ctx);
+  }
   if (toolsets.has('incidents')) registerIncidentTools(server, ctx);
   if (toolsets.has('incident-comments'))
     registerIncidentCommentTools(server, ctx);
