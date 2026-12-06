@@ -4,134 +4,6 @@
  */
 
 export interface paths {
-    "/v1/telegram/linked": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TelegramClientController_getLinkedAccounts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/linked/{id}/test-notify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TelegramClientController_sendTest"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/set-topic": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["TelegramClientController_setTopic"];
-        trace?: never;
-    };
-    "/v1/account": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AccountsController_getAccount"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["AccountsController_updateAccount"];
-        trace?: never;
-    };
-    "/v1/billing/current-plan": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["BillingController_getCurrentPlan"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/billing/plans": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["BillingController_getPublicPlans"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/billing/call-packs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["CallPacksController_getCallPacks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/billing/call-balance": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["CallPacksController_getCallBalance"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/servers": {
         parameters: {
             query?: never;
@@ -334,6 +206,134 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["ScenarioRunsController_preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/telegram/linked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TelegramClientController_getLinkedAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/telegram/linked/{id}/test-notify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TelegramClientController_sendTest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/telegram/set-topic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["TelegramClientController_setTopic"];
+        trace?: never;
+    };
+    "/v1/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AccountsController_getAccount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AccountsController_updateAccount"];
+        trace?: never;
+    };
+    "/v1/billing/current-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BillingController_getCurrentPlan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BillingController_getPublicPlans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/call-packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CallPacksController_getCallPacks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/call-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CallPacksController_getCallBalance"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1384,6 +1384,233 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ServerHeader: {
+            key: string;
+            value: string;
+        };
+        CreateServerDto: {
+            project_id?: number;
+            host: string;
+            protocol: "ping" | "http" | "keyword" | "tcp" | "dns" | "heartbeat" | "llm" | "scenario";
+            port?: number;
+            http_method?: "head" | "get" | "options" | "post" | "put" | "patch";
+            body?: string | null;
+            keyword?: string | null;
+            keyword_mode?: "present" | "absent" | null;
+            headers?: components["schemas"]["ServerHeader"][];
+            http_auth_type?: "none" | "basic" | "bearer";
+            http_auth_username?: string;
+            http_auth_password?: string;
+            http_auth_token?: string;
+            is_follow_redirects: boolean;
+            success_http_codes?: string[];
+            request_timeout: number;
+            check_interval: number;
+            incident_confirm_delay?: number;
+            heartbeat_grace_interval?: number | null;
+            name?: string | null;
+            description?: string | null;
+            is_ssl_check: boolean;
+            is_domain_check: boolean;
+            is_blocklist_check?: boolean;
+            is_latency_alert_enabled?: boolean;
+            latency_trigger_ms?: number;
+            locations?: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
+            dns_record_types?: ("A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV")[];
+            llm_provider?: "openai_compatible" | "anthropic_compatible";
+            llm_model?: string;
+            llm_api_key?: string | null;
+            scenario_script?: string;
+            scenario_env?: {
+                [key: string]: string | null;
+            };
+        };
+        SslInfo: {
+            valid_to: string;
+            valid_from: string;
+            errors: string[];
+            issuer: string;
+            subject: string;
+            san: string[];
+            chain_valid: boolean;
+            last_checked_at: string;
+        };
+        DomainInfo: {
+            register_at: string | null;
+            expire_at: string | null;
+            domain: string;
+            registrar: string;
+            registrant_org: string | null;
+            ns: string[];
+            last_checked_at: string;
+        };
+        BlocklistInfo: {
+            is_blocked: boolean;
+            registry: string;
+            matched_domain: string | null;
+            first_blocked_at: string | null;
+            last_checked_at: string | null;
+        };
+        DnsRecord: {
+            record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV";
+            records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[];
+        };
+        ServerResponseDto: {
+            id: number;
+            project_id: number;
+            host: string;
+            protocol: "ping" | "http" | "keyword" | "tcp" | "dns" | "heartbeat" | "llm" | "scenario";
+            heartbeat_token: string | null;
+            last_heartbeat_at: string | null;
+            heartbeat_grace_interval: number | null;
+            port: number | null;
+            http_method: "head" | "get" | "options" | "post" | "put" | "patch" | null;
+            request_timeout: number;
+            check_interval: number;
+            incident_confirm_delay: number;
+            name: string | null;
+            description: string | null;
+            status: "online" | "offline" | "pending" | "paused" | "failed";
+            is_fast_checking: boolean;
+            body: string | null;
+            keyword: string | null;
+            keyword_mode: "present" | "absent" | null;
+            headers: components["schemas"]["ServerHeader"][];
+            http_auth_type: "none" | "basic" | "bearer";
+            http_auth_username: string | null;
+            http_auth_secret_masked: string | null;
+            is_follow_redirects: boolean;
+            success_http_codes: string[];
+            last_unavailable_at: string | null;
+            last_available_at: string | null;
+            last_checked_at: string | null;
+            is_ssl_check: boolean;
+            ssl: components["schemas"]["SslInfo"] | (null);
+            is_domain_check: boolean;
+            domain: components["schemas"]["DomainInfo"] | (null);
+            is_blocklist_check: boolean;
+            blocklist: components["schemas"]["BlocklistInfo"] | (null);
+            is_latency_alert_enabled: boolean;
+            latency_trigger_ms: number;
+            locations: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
+            dns_record_types: ("A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV")[] | null;
+            dns_records: components["schemas"]["DnsRecord"][] | null;
+            dns_error_code: "NODATA" | "NXDOMAIN" | "SERVFAIL" | "REFUSED" | "FORMERR" | "NOTIMP" | "UNKNOWN" | null;
+            llm_provider: "openai_compatible" | "anthropic_compatible" | null;
+            llm_check_mode: "availability" | "inference" | null;
+            llm_model: string | null;
+            llm_api_key_masked: string | null;
+            scenario_script: string | null;
+            scenario_env_keys: string[] | null;
+            created_at: string;
+        };
+        UpdateServerDto: {
+            project_id?: number;
+            host?: string;
+            protocol?: "ping" | "http" | "keyword" | "tcp" | "dns" | "heartbeat" | "llm" | "scenario";
+            port?: number;
+            http_method?: "head" | "get" | "options" | "post" | "put" | "patch";
+            body?: string | null;
+            keyword?: string | null;
+            keyword_mode?: "present" | "absent" | null;
+            headers?: components["schemas"]["ServerHeader"][];
+            http_auth_type?: "none" | "basic" | "bearer";
+            http_auth_username?: string;
+            http_auth_password?: string;
+            http_auth_token?: string;
+            is_follow_redirects?: boolean;
+            success_http_codes?: string[];
+            request_timeout?: number;
+            check_interval?: number;
+            incident_confirm_delay?: number;
+            heartbeat_grace_interval?: number | null;
+            name?: string | null;
+            description?: string | null;
+            is_ssl_check?: boolean;
+            is_domain_check?: boolean;
+            is_blocklist_check?: boolean;
+            is_latency_alert_enabled?: boolean;
+            latency_trigger_ms?: number;
+            locations?: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
+            dns_record_types?: ("A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV")[];
+            llm_provider?: "openai_compatible" | "anthropic_compatible";
+            llm_model?: string;
+            llm_api_key?: string | null;
+            scenario_script?: string;
+            scenario_env?: {
+                [key: string]: string | null;
+            };
+        };
+        ServerCheckLocationDto: {
+            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
+            status: "online" | "offline" | "pending" | "paused" | "failed";
+            latency: number;
+            checked_at: string;
+        };
+        ServerCheckResponseDto: {
+            group_id: string;
+            group_checked_at: string;
+            locations: components["schemas"]["ServerCheckLocationDto"][];
+        };
+        ServerHeartbeatAggregatedResponseDto: {
+            occurred_at: string;
+            status: "online" | "offline" | "pending" | "paused" | "failed";
+            error: "host_is_missing" | "port_is_missing" | "check_function_not_found" | "unsupported_protocol" | "connection_timeout" | "heartbeat_timeout" | "heartbeat_failure" | "scenario_failed" | "scenario_timeout" | "unknown_ping_error" | "unknown_tcp_error" | "unknown_http_error" | "status_code_mismatch" | "keyword_not_found" | "keyword_found" | "unknown_error" | "host_not_found" | "dns_temporary_failure" | "address_not_available" | "self_signed_cert" | "self_signed_cert_chain" | "invalid_tls_cert" | "unable_to_verify_cert" | "cert_expired" | "cert_not_yet_valid" | "dh_param_size_too_small" | "tls_renegotiation_disabled" | "connection_refused" | "connection_reset" | "network_unreachable" | "broken_pipe" | "access_denied" | "host_unreachable" | "socket_closed" | "connection_timed_out" | "multiple_choices" | "moved_permanently" | "found" | "see_other" | "not_modified" | "use_proxy" | "switch_proxy" | "temporary_redirect" | "permanent_redirect" | "bad_request" | "unauthorized" | "payment_required" | "forbidden" | "not_found" | "method_not_allowed" | "not_acceptable" | "proxy_auth_required" | "request_timeout" | "conflict" | "gone" | "length_required" | "precondition_failed" | "payload_too_large" | "uri_too_long" | "unsupported_media_type" | "range_not_satisfiable" | "expectation_failed" | "im_a_teapot" | "misdirected_request" | "unprocessable_entity" | "locked" | "failed_dependency" | "too_early" | "upgrade_required" | "precondition_required" | "too_many_requests" | "header_fields_too_large" | "legal_block" | "internal_server_error" | "not_implemented" | "bad_gateway" | "service_unavailable" | "gateway_timeout" | "http_version_not_supported" | "variant_negotiates" | "insufficient_storage" | "loop_detected" | "not_extended" | "network_auth_required" | "overloaded" | "llm_insufficient_funds" | "nginx_no_response" | "nginx_header_too_large" | "nginx_ssl_certificate_error" | "nginx_ssl_certificate_required" | "nginx_http_to_https" | "nginx_client_closed_request" | "cloudflare_unknown_error" | "cloudflare_server_down" | "cloudflare_connection_timeout" | "cloudflare_origin_unreachable" | "cloudflare_timeout_occurred" | "cloudflare_ssl_handshake_failed" | "cloudflare_invalid_ssl_certificate" | "aws_client_timeout" | "aws_x_forwarded_too_many_ips" | "aws_protocol_mismatch" | "aws_unauthorized" | "curl_unsupported_protocol" | "curl_failed_init" | "curl_url_malformed" | "curl_not_built_in" | "curl_couldnt_resolve_proxy" | "curl_couldnt_resolve_host" | "curl_couldnt_connect" | "curl_weird_server_reply" | "curl_ftp_access_denied" | "curl_ftp_accept_failed" | "curl_ftp_weird_pass_reply" | "curl_ftp_accept_timeout" | "curl_ftp_weird_pasv_reply" | "curl_ftp_weird_227_format" | "curl_ftp_cant_get_host" | "curl_http2_error" | "curl_ftp_couldnt_set_binary" | "curl_partial_file" | "curl_ftp_couldnt_retr_file" | "curl_ftp_quote_error" | "curl_http_returned_error" | "curl_write_error" | "curl_ftp_couldnt_stor_file" | "curl_read_error" | "curl_out_of_memory" | "curl_operation_timedout" | "curl_ftp_port_failed" | "curl_ftp_couldnt_use_rest" | "curl_http_range_error" | "curl_http_post_error" | "curl_ssl_connect_error" | "curl_bad_download_resume" | "curl_file_couldnt_read_file" | "curl_ldap_cannot_bind" | "curl_ldap_search_failed" | "curl_function_not_found" | "curl_aborted_by_callback" | "curl_bad_function_argument" | "curl_interface_failed" | "curl_too_many_redirects" | "curl_unknown_option" | "curl_telnet_option_syntax" | "curl_peer_failed_verification" | "curl_got_nothing" | "curl_ssl_engine_notfound" | "curl_ssl_engine_setfailed" | "curl_send_error" | "curl_recv_error" | "curl_ssl_certproblem" | "curl_ssl_cipher" | "curl_ssl_cacert" | "curl_bad_content_encoding" | "curl_ldap_invalid_url" | "curl_filesize_exceeded" | "curl_use_ssl_failed" | "curl_send_fail_rewind" | "curl_ssl_engine_initfailed" | "curl_login_denied" | "curl_tftp_notfound" | "curl_tftp_perm" | "curl_remote_disk_full" | "curl_tftp_illegal" | "curl_tftp_unknownid" | "curl_remote_file_exists" | "curl_tftp_nosuchuser" | "curl_conv_failed" | "curl_conv_reqd" | "curl_ssl_cacert_badfile" | "curl_remote_file_not_found" | "curl_ssh" | "curl_ssl_shutdown_failed" | "curl_again" | "curl_ssl_crl_badfile" | "curl_ssl_issuer_error" | "curl_ftp_pret_failed" | "curl_rtsp_cseq_error" | "curl_rtsp_session_error" | "curl_ftp_bad_file_list" | "curl_chunk_failed" | "curl_no_connection_available" | "curl_ssl_pinnedpubkeynotmatch" | "curl_ssl_invalidcertstatus" | "curl_http2_stream" | null;
+        };
+        DnsRecordDiffResponseDto: {
+            id: number;
+            domain: string;
+            record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV";
+            added_records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[] | null;
+            removed_records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[] | null;
+            change_type: "added" | "modified" | "removed";
+            changed_at: string;
+        };
+        ScenarioConsoleEntryDto: {
+            type: string;
+            text: string;
+        };
+        IncidentScenarioDetailsResponseDto: {
+            started_at: string;
+            duration_ms: number | null;
+            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
+            error: string | null;
+            failed_test: string | null;
+            console: components["schemas"]["ScenarioConsoleEntryDto"][] | null;
+            is_screenshot_available: boolean;
+            is_video_available: boolean;
+            is_trace_available: boolean;
+        };
+        ScenarioArtifactUrlsDto: {
+            screenshot?: string;
+            video?: string;
+            trace?: string;
+        };
+        ScenarioRunResponseDto: {
+            status: "passed" | "failed" | "timed_out" | "runner_error";
+            duration_ms: number | null;
+            error: string | null;
+            failed_test: string | null;
+            console: components["schemas"]["ScenarioConsoleEntryDto"][] | null;
+            artifact_urls: components["schemas"]["ScenarioArtifactUrlsDto"];
+            trace_proxy_path: string | null;
+            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1" | null;
+        };
+        ScenarioManualRunLatestResponseDto: {
+            state: "none" | "running" | "done";
+            started_at: string | null;
+            finished_at: string | null;
+            result: components["schemas"]["ScenarioRunResponseDto"] | (null);
+        };
+        ScenarioPreviewDto: {
+            scenario_script: string;
+            request_timeout: 15 | 30 | 45 | 60 | 120;
+            locations?: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
+            server_id?: number;
+            scenario_env?: {
+                [key: string]: string | null;
+            };
+        };
         TelegramTopic: {
             message_thread_id: number;
             name: string;
@@ -1401,17 +1628,28 @@ export interface components {
             available_topics: components["schemas"]["TelegramTopic"][] | null;
             disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
         };
+        TelegramSetTopicDto: {
+            telegram_id: string;
+            message_thread_id: number | null;
+        };
         AccountResponseDto: {
             id: number;
             email: string;
             name: string;
-            status: string;
+            status: "unconfirmed" | "active";
             avatar_url: string | null;
             created_at: string;
             password_changed_at: string | null;
             timezone: string;
             is_ai_assistant_enabled: boolean;
             pending_email: string | null;
+            permissions?: {
+                servers?: ("read" | "write" | "admin")[];
+                incidents?: ("read" | "write" | "admin")[];
+                status_pages?: ("read" | "write" | "admin")[];
+                finance?: ("read" | "write" | "admin")[];
+                ideas?: ("read" | "write" | "admin")[];
+            };
         };
         UpdateAccountDto: {
             name?: string;
@@ -1490,233 +1728,6 @@ export interface components {
             purchased_calls_left: number;
             expires_at: string | null;
             is_trial_available: boolean;
-        };
-        ServerHeader: {
-            key: string;
-            value: string;
-        };
-        CreateServerDto: {
-            project_id?: number;
-            host: string;
-            protocol: "ping" | "http" | "keyword" | "tcp" | "dns" | "heartbeat" | "llm" | "scenario";
-            port?: number;
-            http_method?: "head" | "get" | "options" | "post" | "put" | "patch";
-            body?: string | null;
-            keyword?: string | null;
-            keyword_mode?: "present" | "absent" | null;
-            headers?: components["schemas"]["ServerHeader"][];
-            http_auth_type?: "none" | "basic" | "bearer";
-            http_auth_username?: string;
-            http_auth_password?: string;
-            http_auth_token?: string;
-            is_follow_redirects: boolean;
-            success_http_codes?: string[];
-            request_timeout: number;
-            check_interval: number;
-            incident_confirm_delay?: number;
-            heartbeat_grace_interval?: number | null;
-            name?: string;
-            description?: string;
-            is_ssl_check: boolean;
-            is_domain_check: boolean;
-            is_blocklist_check?: boolean;
-            is_latency_alert_enabled?: boolean;
-            latency_trigger_ms?: number;
-            locations?: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
-            dns_record_types?: ("A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV")[];
-            llm_provider?: "openai_compatible" | "anthropic_compatible";
-            llm_model?: string;
-            llm_api_key?: string | null;
-            scenario_script?: string;
-            scenario_env?: {
-                [key: string]: string;
-            };
-        };
-        SslInfo: {
-            valid_to: string;
-            valid_from: string;
-            errors: string[];
-            issuer: string;
-            subject: string;
-            san: string[];
-            chain_valid: boolean;
-            last_checked_at: string;
-        };
-        DomainInfo: {
-            register_at: string | null;
-            expire_at: string | null;
-            domain: string;
-            registrar: string;
-            registrant_org: string | null;
-            ns: string[];
-            last_checked_at: string;
-        };
-        BlocklistInfo: {
-            is_blocked: boolean;
-            registry: string;
-            matched_domain: string | null;
-            first_blocked_at: string | null;
-            last_checked_at: string | null;
-        };
-        DnsRecord: {
-            record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV";
-            records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[];
-        };
-        ServerResponseDto: {
-            id: number;
-            project_id: number;
-            host: string;
-            protocol: string;
-            heartbeat_token: string | null;
-            last_heartbeat_at: string | null;
-            heartbeat_grace_interval: number | null;
-            port: number | null;
-            http_method: "head" | "get" | "options" | "post" | "put" | "patch" | null;
-            request_timeout: number;
-            check_interval: number;
-            incident_confirm_delay: number;
-            name: string | null;
-            description: string | null;
-            status: "online" | "offline" | "pending" | "paused" | "failed";
-            is_fast_checking: boolean;
-            body: string | null;
-            keyword: string | null;
-            keyword_mode: "present" | "absent" | null;
-            headers: components["schemas"]["ServerHeader"][];
-            http_auth_type: "none" | "basic" | "bearer";
-            http_auth_username: string | null;
-            http_auth_secret_masked: string | null;
-            is_follow_redirects: boolean;
-            success_http_codes: string[];
-            last_unavailable_at: string | null;
-            last_available_at: string | null;
-            last_checked_at: string | null;
-            is_ssl_check: boolean;
-            ssl: components["schemas"]["SslInfo"] | (null);
-            is_domain_check: boolean;
-            domain: components["schemas"]["DomainInfo"] | (null);
-            is_blocklist_check: boolean;
-            blocklist: components["schemas"]["BlocklistInfo"] | (null);
-            is_latency_alert_enabled: boolean;
-            latency_trigger_ms: number;
-            locations: string[];
-            dns_record_types: ("A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV")[] | null;
-            dns_records: components["schemas"]["DnsRecord"][] | null;
-            dns_error_code: "NODATA" | "NXDOMAIN" | "SERVFAIL" | "REFUSED" | "FORMERR" | "NOTIMP" | "UNKNOWN" | null;
-            llm_provider: "openai_compatible" | "anthropic_compatible" | null;
-            llm_check_mode: "availability" | "inference" | null;
-            llm_model: string | null;
-            llm_api_key_masked: string | null;
-            scenario_script: string | null;
-            scenario_env_keys: string[] | null;
-            created_at: string;
-        };
-        UpdateServerDto: {
-            project_id?: number;
-            host?: string;
-            protocol?: "ping" | "http" | "keyword" | "tcp" | "dns" | "heartbeat" | "llm" | "scenario";
-            port?: number;
-            http_method?: "head" | "get" | "options" | "post" | "put" | "patch";
-            body?: string | null;
-            keyword?: string | null;
-            keyword_mode?: "present" | "absent" | null;
-            headers?: components["schemas"]["ServerHeader"][];
-            http_auth_type?: "none" | "basic" | "bearer";
-            http_auth_username?: string;
-            http_auth_password?: string;
-            http_auth_token?: string;
-            is_follow_redirects?: boolean;
-            success_http_codes?: string[];
-            request_timeout?: number;
-            check_interval?: number;
-            incident_confirm_delay?: number;
-            heartbeat_grace_interval?: number | null;
-            name?: string;
-            description?: string;
-            is_ssl_check?: boolean;
-            is_domain_check?: boolean;
-            is_blocklist_check?: boolean;
-            is_latency_alert_enabled?: boolean;
-            latency_trigger_ms?: number;
-            locations?: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
-            dns_record_types?: ("A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV")[];
-            llm_provider?: "openai_compatible" | "anthropic_compatible";
-            llm_model?: string;
-            llm_api_key?: string | null;
-            scenario_script?: string;
-            scenario_env?: {
-                [key: string]: string | null;
-            };
-        };
-        ServerCheckLocationDto: {
-            location: string;
-            status: "online" | "offline" | "pending" | "paused" | "failed";
-            latency: number;
-            checked_at: string;
-        };
-        ServerCheckResponseDto: {
-            group_id: string;
-            group_checked_at: string;
-            locations: components["schemas"]["ServerCheckLocationDto"][];
-        };
-        ServerHeartbeatAggregatedResponseDto: {
-            occurred_at: string;
-            status: "online" | "offline" | "pending" | "paused" | "failed";
-            error: "host_is_missing" | "port_is_missing" | "check_function_not_found" | "unsupported_protocol" | "connection_timeout" | "heartbeat_timeout" | "heartbeat_failure" | "scenario_failed" | "scenario_timeout" | "unknown_ping_error" | "unknown_tcp_error" | "unknown_http_error" | "status_code_mismatch" | "keyword_not_found" | "keyword_found" | "unknown_error" | "host_not_found" | "dns_temporary_failure" | "address_not_available" | "self_signed_cert" | "self_signed_cert_chain" | "invalid_tls_cert" | "unable_to_verify_cert" | "cert_expired" | "cert_not_yet_valid" | "dh_param_size_too_small" | "tls_renegotiation_disabled" | "connection_refused" | "connection_reset" | "network_unreachable" | "broken_pipe" | "access_denied" | "host_unreachable" | "socket_closed" | "connection_timed_out" | "multiple_choices" | "moved_permanently" | "found" | "see_other" | "not_modified" | "use_proxy" | "switch_proxy" | "temporary_redirect" | "permanent_redirect" | "bad_request" | "unauthorized" | "payment_required" | "forbidden" | "not_found" | "method_not_allowed" | "not_acceptable" | "proxy_auth_required" | "request_timeout" | "conflict" | "gone" | "length_required" | "precondition_failed" | "payload_too_large" | "uri_too_long" | "unsupported_media_type" | "range_not_satisfiable" | "expectation_failed" | "im_a_teapot" | "misdirected_request" | "unprocessable_entity" | "locked" | "failed_dependency" | "too_early" | "upgrade_required" | "precondition_required" | "too_many_requests" | "header_fields_too_large" | "legal_block" | "internal_server_error" | "not_implemented" | "bad_gateway" | "service_unavailable" | "gateway_timeout" | "http_version_not_supported" | "variant_negotiates" | "insufficient_storage" | "loop_detected" | "not_extended" | "network_auth_required" | "overloaded" | "llm_insufficient_funds" | "nginx_no_response" | "nginx_header_too_large" | "nginx_ssl_certificate_error" | "nginx_ssl_certificate_required" | "nginx_http_to_https" | "nginx_client_closed_request" | "cloudflare_unknown_error" | "cloudflare_server_down" | "cloudflare_connection_timeout" | "cloudflare_origin_unreachable" | "cloudflare_timeout_occurred" | "cloudflare_ssl_handshake_failed" | "cloudflare_invalid_ssl_certificate" | "aws_client_timeout" | "aws_x_forwarded_too_many_ips" | "aws_protocol_mismatch" | "aws_unauthorized" | "curl_unsupported_protocol" | "curl_failed_init" | "curl_url_malformed" | "curl_not_built_in" | "curl_couldnt_resolve_proxy" | "curl_couldnt_resolve_host" | "curl_couldnt_connect" | "curl_weird_server_reply" | "curl_ftp_access_denied" | "curl_ftp_accept_failed" | "curl_ftp_weird_pass_reply" | "curl_ftp_accept_timeout" | "curl_ftp_weird_pasv_reply" | "curl_ftp_weird_227_format" | "curl_ftp_cant_get_host" | "curl_http2_error" | "curl_ftp_couldnt_set_binary" | "curl_partial_file" | "curl_ftp_couldnt_retr_file" | "curl_ftp_quote_error" | "curl_http_returned_error" | "curl_write_error" | "curl_ftp_couldnt_stor_file" | "curl_read_error" | "curl_out_of_memory" | "curl_operation_timedout" | "curl_ftp_port_failed" | "curl_ftp_couldnt_use_rest" | "curl_http_range_error" | "curl_http_post_error" | "curl_ssl_connect_error" | "curl_bad_download_resume" | "curl_file_couldnt_read_file" | "curl_ldap_cannot_bind" | "curl_ldap_search_failed" | "curl_function_not_found" | "curl_aborted_by_callback" | "curl_bad_function_argument" | "curl_interface_failed" | "curl_too_many_redirects" | "curl_unknown_option" | "curl_telnet_option_syntax" | "curl_peer_failed_verification" | "curl_got_nothing" | "curl_ssl_engine_notfound" | "curl_ssl_engine_setfailed" | "curl_send_error" | "curl_recv_error" | "curl_ssl_certproblem" | "curl_ssl_cipher" | "curl_ssl_cacert" | "curl_bad_content_encoding" | "curl_ldap_invalid_url" | "curl_filesize_exceeded" | "curl_use_ssl_failed" | "curl_send_fail_rewind" | "curl_ssl_engine_initfailed" | "curl_login_denied" | "curl_tftp_notfound" | "curl_tftp_perm" | "curl_remote_disk_full" | "curl_tftp_illegal" | "curl_tftp_unknownid" | "curl_remote_file_exists" | "curl_tftp_nosuchuser" | "curl_conv_failed" | "curl_conv_reqd" | "curl_ssl_cacert_badfile" | "curl_remote_file_not_found" | "curl_ssh" | "curl_ssl_shutdown_failed" | "curl_again" | "curl_ssl_crl_badfile" | "curl_ssl_issuer_error" | "curl_ftp_pret_failed" | "curl_rtsp_cseq_error" | "curl_rtsp_session_error" | "curl_ftp_bad_file_list" | "curl_chunk_failed" | "curl_no_connection_available" | "curl_ssl_pinnedpubkeynotmatch" | "curl_ssl_invalidcertstatus" | "curl_http2_stream" | null;
-        };
-        DnsRecordDiffResponseDto: {
-            id: number;
-            domain: string;
-            record_type: "A" | "AAAA" | "CNAME" | "MX" | "TXT" | "NS" | "SOA" | "PTR" | "SRV";
-            added_records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[] | null;
-            removed_records: (components["schemas"]["DnsValueRecordDto"] | components["schemas"]["DnsMxRecordDto"] | components["schemas"]["DnsSoaRecordDto"] | components["schemas"]["DnsSrvRecordDto"])[] | null;
-            change_type: "added" | "modified" | "removed";
-            changed_at: string;
-        };
-        ScenarioConsoleEntryDto: {
-            type: string;
-            text: string;
-        };
-        IncidentScenarioDetailsResponseDto: {
-            started_at: string;
-            duration_ms: number | null;
-            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
-            error: string | null;
-            failed_test: string | null;
-            console: components["schemas"]["ScenarioConsoleEntryDto"][] | null;
-            is_screenshot_available: boolean;
-            is_video_available: boolean;
-            is_trace_available: boolean;
-        };
-        ScenarioArtifactUrlsDto: {
-            screenshot?: string;
-            video?: string;
-            trace?: string;
-        };
-        ScenarioRunResponseDto: {
-            status: "passed" | "failed" | "timed_out" | "runner_error";
-            duration_ms: number | null;
-            error: string | null;
-            failed_test: string | null;
-            console: components["schemas"]["ScenarioConsoleEntryDto"][] | null;
-            artifact_urls: components["schemas"]["ScenarioArtifactUrlsDto"];
-            trace_proxy_path: string | null;
-            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1" | null;
-        };
-        ScenarioManualRunLatestResponseDto: {
-            state: "none" | "running" | "done";
-            started_at: string | null;
-            finished_at: string | null;
-            result: components["schemas"]["ScenarioRunResponseDto"] | (null);
-        };
-        ScenarioPreviewDto: {
-            scenario_script: string;
-            request_timeout: 15 | 30 | 45 | 60 | 120;
-            locations?: ("msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1")[];
-            server_id?: number;
-            scenario_env?: {
-                [key: string]: string | null;
-            };
         };
         ProjectResponseDto: {
             id: number;
@@ -1877,6 +1888,10 @@ export interface components {
         PresignedUploadUrlDto: {
             type: "logo" | "favicon";
         };
+        PresignedUploadUrlResponseDto: {
+            uploadUrl: string;
+            fileUrl: string;
+        };
         StatusPageDomain: {
             domain: string;
             status: "active" | "pending" | "failed" | "disabled_by_plan";
@@ -1910,7 +1925,7 @@ export interface components {
             name: string;
             description: string | null;
             order: number;
-            status: string;
+            status: "operational" | "degraded" | "partial_outage" | "under_maintenance" | "major_outage";
         };
         StatusPageIncidentReportLinkedIncidentResponseDto: {
             incident_id: number;
@@ -1977,7 +1992,7 @@ export interface components {
             id: number;
             project_id: number;
             name: string;
-            status: string;
+            status: "operational" | "degraded" | "partial_outage" | "under_maintenance" | "major_outage";
             slug: string;
             description: string | null;
             logo_url: string | null;
@@ -2133,9 +2148,9 @@ export interface components {
             title: string;
             body: string;
             type?: "info" | "warning" | "critical";
-            started_at?: string;
-            ended_at?: string;
-            link?: string;
+            started_at?: string | null;
+            ended_at?: string | null;
+            link?: string | null;
         };
         UpdateStatusPageAnnouncementDto: {
             title?: string;
@@ -2229,7 +2244,7 @@ export interface components {
             started_at: string;
             ended_at: string | null;
             status: "ongoing" | "resolved" | "dismissed" | "auto_closed_changed" | "auto_closed_timeout";
-            root_error: string;
+            root_error: "host_is_missing" | "port_is_missing" | "check_function_not_found" | "unsupported_protocol" | "connection_timeout" | "heartbeat_timeout" | "heartbeat_failure" | "scenario_failed" | "scenario_timeout" | "unknown_ping_error" | "unknown_tcp_error" | "unknown_http_error" | "status_code_mismatch" | "keyword_not_found" | "keyword_found" | "unknown_error" | "host_not_found" | "dns_temporary_failure" | "address_not_available" | "self_signed_cert" | "self_signed_cert_chain" | "invalid_tls_cert" | "unable_to_verify_cert" | "cert_expired" | "cert_not_yet_valid" | "dh_param_size_too_small" | "tls_renegotiation_disabled" | "connection_refused" | "connection_reset" | "network_unreachable" | "broken_pipe" | "access_denied" | "host_unreachable" | "socket_closed" | "connection_timed_out" | "multiple_choices" | "moved_permanently" | "found" | "see_other" | "not_modified" | "use_proxy" | "switch_proxy" | "temporary_redirect" | "permanent_redirect" | "bad_request" | "unauthorized" | "payment_required" | "forbidden" | "not_found" | "method_not_allowed" | "not_acceptable" | "proxy_auth_required" | "request_timeout" | "conflict" | "gone" | "length_required" | "precondition_failed" | "payload_too_large" | "uri_too_long" | "unsupported_media_type" | "range_not_satisfiable" | "expectation_failed" | "im_a_teapot" | "misdirected_request" | "unprocessable_entity" | "locked" | "failed_dependency" | "too_early" | "upgrade_required" | "precondition_required" | "too_many_requests" | "header_fields_too_large" | "legal_block" | "internal_server_error" | "not_implemented" | "bad_gateway" | "service_unavailable" | "gateway_timeout" | "http_version_not_supported" | "variant_negotiates" | "insufficient_storage" | "loop_detected" | "not_extended" | "network_auth_required" | "overloaded" | "llm_insufficient_funds" | "nginx_no_response" | "nginx_header_too_large" | "nginx_ssl_certificate_error" | "nginx_ssl_certificate_required" | "nginx_http_to_https" | "nginx_client_closed_request" | "cloudflare_unknown_error" | "cloudflare_server_down" | "cloudflare_connection_timeout" | "cloudflare_origin_unreachable" | "cloudflare_timeout_occurred" | "cloudflare_ssl_handshake_failed" | "cloudflare_invalid_ssl_certificate" | "aws_client_timeout" | "aws_x_forwarded_too_many_ips" | "aws_protocol_mismatch" | "aws_unauthorized" | "curl_unsupported_protocol" | "curl_failed_init" | "curl_url_malformed" | "curl_not_built_in" | "curl_couldnt_resolve_proxy" | "curl_couldnt_resolve_host" | "curl_couldnt_connect" | "curl_weird_server_reply" | "curl_ftp_access_denied" | "curl_ftp_accept_failed" | "curl_ftp_weird_pass_reply" | "curl_ftp_accept_timeout" | "curl_ftp_weird_pasv_reply" | "curl_ftp_weird_227_format" | "curl_ftp_cant_get_host" | "curl_http2_error" | "curl_ftp_couldnt_set_binary" | "curl_partial_file" | "curl_ftp_couldnt_retr_file" | "curl_ftp_quote_error" | "curl_http_returned_error" | "curl_write_error" | "curl_ftp_couldnt_stor_file" | "curl_read_error" | "curl_out_of_memory" | "curl_operation_timedout" | "curl_ftp_port_failed" | "curl_ftp_couldnt_use_rest" | "curl_http_range_error" | "curl_http_post_error" | "curl_ssl_connect_error" | "curl_bad_download_resume" | "curl_file_couldnt_read_file" | "curl_ldap_cannot_bind" | "curl_ldap_search_failed" | "curl_function_not_found" | "curl_aborted_by_callback" | "curl_bad_function_argument" | "curl_interface_failed" | "curl_too_many_redirects" | "curl_unknown_option" | "curl_telnet_option_syntax" | "curl_peer_failed_verification" | "curl_got_nothing" | "curl_ssl_engine_notfound" | "curl_ssl_engine_setfailed" | "curl_send_error" | "curl_recv_error" | "curl_ssl_certproblem" | "curl_ssl_cipher" | "curl_ssl_cacert" | "curl_bad_content_encoding" | "curl_ldap_invalid_url" | "curl_filesize_exceeded" | "curl_use_ssl_failed" | "curl_send_fail_rewind" | "curl_ssl_engine_initfailed" | "curl_login_denied" | "curl_tftp_notfound" | "curl_tftp_perm" | "curl_remote_disk_full" | "curl_tftp_illegal" | "curl_tftp_unknownid" | "curl_remote_file_exists" | "curl_tftp_nosuchuser" | "curl_conv_failed" | "curl_conv_reqd" | "curl_ssl_cacert_badfile" | "curl_remote_file_not_found" | "curl_ssh" | "curl_ssl_shutdown_failed" | "curl_again" | "curl_ssl_crl_badfile" | "curl_ssl_issuer_error" | "curl_ftp_pret_failed" | "curl_rtsp_cseq_error" | "curl_rtsp_session_error" | "curl_ftp_bad_file_list" | "curl_chunk_failed" | "curl_no_connection_available" | "curl_ssl_pinnedpubkeynotmatch" | "curl_ssl_invalidcertstatus" | "curl_http2_stream";
             keyword: string | null;
             llm_model: string | null;
             screenshot: string | null;
@@ -2237,29 +2252,33 @@ export interface components {
             details: components["schemas"]["ServerCheckDetailsResponseDto"][] | null;
         };
         ErrorMeta: {
-            error: string;
-            location: string;
+            error: "host_is_missing" | "port_is_missing" | "check_function_not_found" | "unsupported_protocol" | "connection_timeout" | "heartbeat_timeout" | "heartbeat_failure" | "scenario_failed" | "scenario_timeout" | "unknown_ping_error" | "unknown_tcp_error" | "unknown_http_error" | "status_code_mismatch" | "keyword_not_found" | "keyword_found" | "unknown_error" | "host_not_found" | "dns_temporary_failure" | "address_not_available" | "self_signed_cert" | "self_signed_cert_chain" | "invalid_tls_cert" | "unable_to_verify_cert" | "cert_expired" | "cert_not_yet_valid" | "dh_param_size_too_small" | "tls_renegotiation_disabled" | "connection_refused" | "connection_reset" | "network_unreachable" | "broken_pipe" | "access_denied" | "host_unreachable" | "socket_closed" | "connection_timed_out" | "multiple_choices" | "moved_permanently" | "found" | "see_other" | "not_modified" | "use_proxy" | "switch_proxy" | "temporary_redirect" | "permanent_redirect" | "bad_request" | "unauthorized" | "payment_required" | "forbidden" | "not_found" | "method_not_allowed" | "not_acceptable" | "proxy_auth_required" | "request_timeout" | "conflict" | "gone" | "length_required" | "precondition_failed" | "payload_too_large" | "uri_too_long" | "unsupported_media_type" | "range_not_satisfiable" | "expectation_failed" | "im_a_teapot" | "misdirected_request" | "unprocessable_entity" | "locked" | "failed_dependency" | "too_early" | "upgrade_required" | "precondition_required" | "too_many_requests" | "header_fields_too_large" | "legal_block" | "internal_server_error" | "not_implemented" | "bad_gateway" | "service_unavailable" | "gateway_timeout" | "http_version_not_supported" | "variant_negotiates" | "insufficient_storage" | "loop_detected" | "not_extended" | "network_auth_required" | "overloaded" | "llm_insufficient_funds" | "nginx_no_response" | "nginx_header_too_large" | "nginx_ssl_certificate_error" | "nginx_ssl_certificate_required" | "nginx_http_to_https" | "nginx_client_closed_request" | "cloudflare_unknown_error" | "cloudflare_server_down" | "cloudflare_connection_timeout" | "cloudflare_origin_unreachable" | "cloudflare_timeout_occurred" | "cloudflare_ssl_handshake_failed" | "cloudflare_invalid_ssl_certificate" | "aws_client_timeout" | "aws_x_forwarded_too_many_ips" | "aws_protocol_mismatch" | "aws_unauthorized" | "curl_unsupported_protocol" | "curl_failed_init" | "curl_url_malformed" | "curl_not_built_in" | "curl_couldnt_resolve_proxy" | "curl_couldnt_resolve_host" | "curl_couldnt_connect" | "curl_weird_server_reply" | "curl_ftp_access_denied" | "curl_ftp_accept_failed" | "curl_ftp_weird_pass_reply" | "curl_ftp_accept_timeout" | "curl_ftp_weird_pasv_reply" | "curl_ftp_weird_227_format" | "curl_ftp_cant_get_host" | "curl_http2_error" | "curl_ftp_couldnt_set_binary" | "curl_partial_file" | "curl_ftp_couldnt_retr_file" | "curl_ftp_quote_error" | "curl_http_returned_error" | "curl_write_error" | "curl_ftp_couldnt_stor_file" | "curl_read_error" | "curl_out_of_memory" | "curl_operation_timedout" | "curl_ftp_port_failed" | "curl_ftp_couldnt_use_rest" | "curl_http_range_error" | "curl_http_post_error" | "curl_ssl_connect_error" | "curl_bad_download_resume" | "curl_file_couldnt_read_file" | "curl_ldap_cannot_bind" | "curl_ldap_search_failed" | "curl_function_not_found" | "curl_aborted_by_callback" | "curl_bad_function_argument" | "curl_interface_failed" | "curl_too_many_redirects" | "curl_unknown_option" | "curl_telnet_option_syntax" | "curl_peer_failed_verification" | "curl_got_nothing" | "curl_ssl_engine_notfound" | "curl_ssl_engine_setfailed" | "curl_send_error" | "curl_recv_error" | "curl_ssl_certproblem" | "curl_ssl_cipher" | "curl_ssl_cacert" | "curl_bad_content_encoding" | "curl_ldap_invalid_url" | "curl_filesize_exceeded" | "curl_use_ssl_failed" | "curl_send_fail_rewind" | "curl_ssl_engine_initfailed" | "curl_login_denied" | "curl_tftp_notfound" | "curl_tftp_perm" | "curl_remote_disk_full" | "curl_tftp_illegal" | "curl_tftp_unknownid" | "curl_remote_file_exists" | "curl_tftp_nosuchuser" | "curl_conv_failed" | "curl_conv_reqd" | "curl_ssl_cacert_badfile" | "curl_remote_file_not_found" | "curl_ssh" | "curl_ssl_shutdown_failed" | "curl_again" | "curl_ssl_crl_badfile" | "curl_ssl_issuer_error" | "curl_ftp_pret_failed" | "curl_rtsp_cseq_error" | "curl_rtsp_session_error" | "curl_ftp_bad_file_list" | "curl_chunk_failed" | "curl_no_connection_available" | "curl_ssl_pinnedpubkeynotmatch" | "curl_ssl_invalidcertstatus" | "curl_http2_stream";
+            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
         };
         ResolvedMeta: {
-            location: string;
+            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
         };
         NotificationMeta: {
-            channel: string;
+            channel: "email" | "telegram" | "max" | "webhook" | "mattermost" | "rocketchat" | "pachca" | "discord" | "slack";
             recipient: string;
-            type: string;
-            status: string;
+            type: "service_unavailable" | "service_available_now" | "heartbeat_unavailable" | "heartbeat_available_now" | "service_slow_response" | "service_response_recovered" | "service_test_notification" | "heartbeat_test_notification" | "dns_test_notification" | "dns_records_changed" | "ssl_expire_soon_14" | "ssl_expire_soon_7" | "ssl_expire_soon_3" | "ssl_expire_soon_1" | "ssl_expired" | "ssl_renew" | "domain_expire_soon_30" | "domain_expire_soon_14" | "domain_expire_soon_7" | "domain_expire_soon_3" | "domain_expire_soon_1" | "domain_expired" | "domain_renew" | "blocklist_added" | "blocklist_removed";
+            status: "pending" | "success" | "failure";
+        };
+        IncidentCommentAttachmentDto: {
+            url: string;
+            file_name: string;
         };
         CommentMeta: {
             id: number;
             comment_text: string;
-            attached_files: string[];
+            attached_files: components["schemas"]["IncidentCommentAttachmentDto"][];
             updated_at: string;
         };
         ScreenshotMeta: {
             url: string | null;
         };
         DiagnosticsMeta: {
-            location: string;
+            location: "msk-1" | "spb-1" | "ala-1" | "nyc-1" | "ams-1";
             tools: ("headers" | "body" | "timing" | "resolved_ips" | "ping" | "traceroute" | "mtr" | "nmap" | "openssl")[];
         };
         VoiceCallMeta: {
@@ -2279,10 +2298,6 @@ export interface components {
         IncidentSummaryRatingDto: {
             rating?: "positive" | "negative" | null;
         };
-        IncidentCommentAttachmentDto: {
-            url: string;
-            file_name: string;
-        };
         CreateIncidentCommentDto: {
             comment_text: string;
             attached_files?: components["schemas"]["IncidentCommentAttachmentDto"][];
@@ -2298,10 +2313,6 @@ export interface components {
             file_name: string;
             content_type?: string;
             file_size?: number;
-        };
-        PresignedUploadUrlResponseDto: {
-            uploadUrl: string;
-            fileUrl: string;
         };
         UpdateIncidentCommentDto: {
             comment_text?: string;
@@ -2407,203 +2418,6 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    TelegramClientController_getLinkedAccounts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TelegramResponseDto"][];
-                };
-            };
-        };
-    };
-    TelegramClientController_sendTest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            502: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TelegramClientController_setTopic: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AccountsController_getAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccountResponseDto"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AccountsController_updateAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAccountDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccountResponseDto"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BillingController_getCurrentPlan: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CurrentPlanResponseDto"];
-                };
-            };
-        };
-    };
-    BillingController_getPublicPlans: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlanResponseDto"][];
-                };
-            };
-        };
-    };
-    CallPacksController_getCallPacks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CallPackOfferResponseDto"][];
-                };
-            };
-        };
-    };
-    CallPacksController_getCallBalance: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CallBalanceResponseDto"];
-                };
-            };
-        };
-    };
     ServersController_getServers: {
         parameters: {
             query?: {
@@ -3178,6 +2992,207 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    TelegramClientController_getLinkedAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramResponseDto"][];
+                };
+            };
+        };
+    };
+    TelegramClientController_sendTest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TelegramClientController_setTopic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TelegramSetTopicDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountsController_getAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountsController_updateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BillingController_getCurrentPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrentPlanResponseDto"];
+                };
+            };
+        };
+    };
+    BillingController_getPublicPlans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanResponseDto"][];
+                };
+            };
+        };
+    };
+    CallPacksController_getCallPacks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallPackOfferResponseDto"][];
+                };
+            };
+        };
+    };
+    CallPacksController_getCallBalance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallBalanceResponseDto"];
+                };
             };
         };
     };
@@ -4062,7 +4077,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["PresignedUploadUrlResponseDto"];
                 };
             };
         };
