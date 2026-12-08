@@ -46,6 +46,7 @@
     "lint:fix": "eslint --fix \"src/**/*.ts\" \"scripts/**/*.ts\"",
     "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.ts\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {

@@ -11,3 +11,7 @@ dist
 # Local MCP client configs can hold an API key
 .mcp.json
 .cursor/mcp.json
+
+# Local AI agent tooling
+.agents/
+.codex/
