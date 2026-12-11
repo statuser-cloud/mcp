@@ -4,11 +4,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-1f6feb.svg)](https://modelcontextprotocol.io)
 
+Русский | [English](README.en.md)
+
 MCP-сервер для управления [Statuser](https://statuser.cloud) из ИИ-клиента — Claude Code, Cursor, VS Code, Windsurf, Claude Desktop и любого другого, который поддерживает Model Context Protocol.
 
 С ним ассистент работает с вашим аккаунтом Statuser напрямую: смотрит состояние серверов, разбирает инциденты, публикует обновления на страницах статуса, настраивает уведомления. Всё это поверх [публичного API Statuser](https://statuser.cloud/api-reference) с авторизацией по API-ключу.
 
-Подключить сервер можно двумя способами, инструменты в обоих одни и те же:
+Подключить сервер можно двумя способами, набор инструментов почти одинаковый (загрузка локальных файлов `incident_comment_upload_file` и `attached_local_files` работает только при локальном запуске по `stdio`):
 
 - **По адресу** `https://mcp.statuser.cloud` — ничего не нужно устанавливать: клиент ходит на наш сервер с вашим ключом в заголовке.
 - **Локально** через `npx -y @statuser/mcp` — сервер работает на вашей машине, нужен Node.js.
@@ -140,7 +142,7 @@ claude mcp add --transport http statuser https://mcp.statuser.cloud --header "Au
 
 ## Локальный запуск через npx
 
-Запускается через `npx -y @statuser/mcp` — глобально устанавливать ничего не нужно, Docker тоже не требуется. Нужен Node.js 18.17 или новее. Единственный обязательный параметр — переменная окружения `STATUSER_API_KEY`.
+Запускается через `npx -y @statuser/mcp` — глобально устанавливать ничего не нужно, Docker тоже не требуется. Нужен Node.js **20.18.1** или новее (требование зависимости `undici`). Единственный обязательный параметр — переменная окружения `STATUSER_API_KEY`.
 
 ### В один клик
 
@@ -176,7 +178,7 @@ claude mcp add --transport http statuser https://mcp.statuser.cloud --header "Au
 
 ### Claude Code
 
-В корне проекта создайте `.mcp.json`:
+В корне проекта создайте `.mcp.json` со ссылкой на переменную окружения (не храните в коммитах сам ключ):
 
 ```json
 {
@@ -185,17 +187,17 @@ claude mcp add --transport http statuser https://mcp.statuser.cloud --header "Au
       "command": "npx",
       "args": ["-y", "@statuser/mcp"],
       "env": {
-        "STATUSER_API_KEY": "ваш_ключ"
+        "STATUSER_API_KEY": "${STATUSER_API_KEY}"
       }
     }
   }
 }
 ```
 
-Или одной командой:
+Или добавьте сервер в свой профиль командой с флагом `--scope user` (передайте ключ через переменную окружения, чтобы не оставлять его в истории оболочки):
 
 ```bash
-claude mcp add statuser --env STATUSER_API_KEY=ваш_ключ -- npx -y @statuser/mcp
+claude mcp add --scope user statuser --env STATUSER_API_KEY="${STATUSER_API_KEY}" -- npx -y @statuser/mcp
 ```
 
 ### Cursor
@@ -218,15 +220,26 @@ claude mcp add statuser --env STATUSER_API_KEY=ваш_ключ -- npx -y @status
 
 ### VS Code (GitHub Copilot Chat и другие MCP-расширения)
 
-Самый быстрый путь — кнопка [«Установить в VS Code»](#в-один-клик) выше. Если нужно вручную, `Настройки → MCP servers → Add`:
+Самый быстрый путь — кнопка [«Установить в VS Code»](#в-один-клик) выше. Если нужно вручную, добавьте в `.vscode/mcp.json`:
 
 ```json
 {
-  "statuser": {
-    "command": "npx",
-    "args": ["-y", "@statuser/mcp"],
-    "env": {
-      "STATUSER_API_KEY": "ваш_ключ"
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "statuser_api_key",
+      "description": "API-ключ Statuser (https://statuser.cloud/my/account/api-keys)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "statuser": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@statuser/mcp"],
+      "env": {
+        "STATUSER_API_KEY": "${input:statuser_api_key}"
+      }
     }
   }
 }
@@ -553,16 +566,18 @@ Email-каналы:
 | Компонент             | Версия                                                              |
 | --------------------- | ------------------------------------------------------------------- |
 | Подключение по адресу | без установки; клиент с Streamable HTTP и заголовками               |
-| Node.js               | **18.17** и новее — только для локального запуска                   |
+| Node.js               | **20.18.1** и новее — только для локального запуска                 |
 | MCP SDK               | `@modelcontextprotocol/sdk` ≥ **1.0**                               |
 | API Statuser          | `v1` (`https://api.statuser.cloud`)                                 |
 | Клиенты               | Claude Code, Cursor, VS Code, Windsurf — по адресу и локально; Claude Desktop, Zed — локально |
 
-Пакет публикуется как ESM. Если ваш MCP-клиент запускает Node более старой версии — обновите его минимум до **18.17** или подключитесь по адресу.
+Пакет публикуется как ESM. Если ваш MCP-клиент запускает Node более старой версии — обновите его минимум до **20.18.1** или подключитесь по адресу.
 
 ## Смотрите также
 
-[CLI Statuser](https://github.com/statuser-cloud/cli) работает с тем же API из терминала и CI: добавляет и настраивает серверы, описывает серверы и сценарии как код, ставит проверки на паузу на время деплоя, отправляет heartbeat из крон-задач.
+- [CLI Statuser](https://github.com/statuser-cloud/cli) работает с тем же API из терминала и CI: добавляет и настраивает серверы, описывает серверы и сценарии как код, ставит проверки на паузу на время деплоя, отправляет heartbeat из крон-задач.
+- [Примеры скриптов и CI](https://github.com/statuser-cloud/examples) — готовые бэкапы PostgreSQL, MySQL и MS SQL, обёртка для cron, systemd-таймеры и пайплайны деплоя.
+- [Statuser Cloud на GitHub](https://github.com/statuser-cloud) и [документация](https://statuser.cloud/docs).
 
 ## Обратная связь
 
