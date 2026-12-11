@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/%40statuser%2Fmcp.svg)](https://www.npmjs.com/package/@statuser/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-1f6feb.svg)](https://modelcontextprotocol.io)
+[![Glama](https://img.shields.io/badge/Glama-MCP_Server-blue)](https://glama.ai/mcp/servers/statuser-cloud/mcp)
 
 Русский | [English](README.en.md)
 
@@ -578,6 +579,11 @@ Email-каналы:
 - [CLI Statuser](https://github.com/statuser-cloud/cli) работает с тем же API из терминала и CI: добавляет и настраивает серверы, описывает серверы и сценарии как код, ставит проверки на паузу на время деплоя, отправляет heartbeat из крон-задач.
 - [Примеры скриптов и CI](https://github.com/statuser-cloud/examples) — готовые бэкапы PostgreSQL, MySQL и MS SQL, обёртка для cron, systemd-таймеры и пайплайны деплоя.
 - [Statuser Cloud на GitHub](https://github.com/statuser-cloud) и [документация](https://statuser.cloud/docs).
+- [Карточка сервера на Glama](https://glama.ai/mcp/servers/statuser-cloud/mcp) — каталог инструментов и онлайн-проверка через [MCP Inspector](https://glama.ai/mcp/inspector).
+
+<a href="https://glama.ai/mcp/servers/statuser-cloud/mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/statuser-cloud/mcp/badge" alt="Statuser MCP server" />
+</a>
 
 ## Обратная связь
 

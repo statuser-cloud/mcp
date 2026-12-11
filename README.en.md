@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/%40statuser%2Fmcp.svg)](https://www.npmjs.com/package/@statuser/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-1f6feb.svg)](https://modelcontextprotocol.io)
+[![Glama](https://img.shields.io/badge/Glama-MCP_Server-blue)](https://glama.ai/mcp/servers/statuser-cloud/mcp)
 
 [Русский](README.md) | English
 
@@ -535,6 +536,11 @@ Voice alert phones (verify numbers in the dashboard, enable per project via `pro
 - [Statuser CLI](https://github.com/statuser-cloud/cli) — manage servers, Playwright scenarios as code, maintenance windows, and cron heartbeats from the terminal and CI.
 - [Statuser Examples](https://github.com/statuser-cloud/examples) — ready-to-use PostgreSQL/MySQL/MS SQL backup scripts, cron wrappers, systemd timers, and CI/CD configs.
 - [Statuser Documentation](https://statuser.cloud/docs) and [API Reference](https://statuser.cloud/api-reference).
+- [Glama MCP Server listing](https://glama.ai/mcp/servers/statuser-cloud/mcp) — inspect available tools and test online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
+<a href="https://glama.ai/mcp/servers/statuser-cloud/mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/statuser-cloud/mcp/badge" alt="Statuser MCP server" />
+</a>
 
 ## Feedback
 
