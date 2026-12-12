@@ -141,7 +141,7 @@ The server is published in the [official MCP Registry](https://registry.modelcon
 
 ## Run Locally via npx
 
-Run with `npx -y @statuser/mcp` — no global install or Docker needed (requires Node.js **20.18.1** or newer, required by `undici`). Only `STATUSER_API_KEY` is required.
+Run with `npx -y @statuser/mcp` — no global install or Docker needed (requires Node.js **22.19.0** or newer, required by `undici`). Only `STATUSER_API_KEY` is required.
 
 ### One-click install
 
@@ -526,7 +526,7 @@ Voice alert phones (verify numbers in the dashboard, enable per project via `pro
 | Component       | Requirement                                                                                  |
 | --------------- | -------------------------------------------------------------------------------------------- |
 | Hosted endpoint | Zero install; any MCP client supporting Streamable HTTP and custom headers                   |
-| Node.js         | **20.18.1** or newer (local `npx` mode only)                                                 |
+| Node.js         | **22.19.0** or newer (local `npx` mode only)                                                 |
 | MCP SDK         | `@modelcontextprotocol/sdk` >= **1.0**                                                       |
 | Statuser API    | `v1` (`https://api.statuser.cloud`)                                                          |
 | Clients         | Claude Code, Cursor, VS Code, Windsurf (hosted & local); Claude Desktop, Zed (local `stdio`) |

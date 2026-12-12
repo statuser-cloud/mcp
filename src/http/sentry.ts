@@ -40,7 +40,19 @@ export async function initErrorReporter(
     dsn,
     release,
     environment,
-    sendDefaultPii: false,
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: false,
+      httpBodies: [],
+      urlQueryParams: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      stackFrameVariables: false,
+    },
     tracesSampleRate: 0,
     // No default integrations: the HTTP ones would record outgoing request
     // URLs (search terms included) and incoming headers as breadcrumbs.
