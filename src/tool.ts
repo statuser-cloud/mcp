@@ -1,4 +1,4 @@
-import { z, type ZodTypeAny } from 'zod';
+import { z } from 'zod';
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { StatuserClient } from './client.js';
 import type { ServerConfig } from './config.js';
@@ -17,12 +17,7 @@ export type TransportKind = 'stdio' | 'http';
 
 /** How a tool call ended; a closed set, so the hosted endpoint can count it. */
 export type ToolOutcome =
-  | 'ok'
-  | 'refused'
-  | 'invalid_args'
-  | 'api_4xx'
-  | 'api_5xx'
-  | 'error';
+  'ok' | 'refused' | 'invalid_args' | 'api_4xx' | 'api_5xx' | 'error';
 
 function classifyFailure(err: unknown): ToolOutcome {
   if (err instanceof WriteNotAllowedError) return 'refused';
@@ -63,7 +58,7 @@ export interface ToolDefinition<Input extends z.ZodRawShape> {
    * string (used verbatim).
    */
   handler: (
-    args: z.objectOutputType<Input, ZodTypeAny>,
+    args: z.output<z.ZodObject<Input>>,
     ctx: ToolContext,
   ) => Promise<unknown>;
 }

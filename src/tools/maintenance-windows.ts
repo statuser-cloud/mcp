@@ -54,7 +54,7 @@ const RECURRENCE_MAX_INTERVAL: Record<
 };
 
 const isoDateTime = (description: string) =>
-  z.string().datetime({ offset: true }).describe(description);
+  z.iso.datetime({ offset: true }).describe(description);
 
 // Copied from the API; pinned so a new state or recurrence frequency fails
 // the build instead of going unnoticed.

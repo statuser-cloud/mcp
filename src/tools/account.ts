@@ -127,18 +127,18 @@ const activityLogFilterSchema = {
     .describe(
       'Action codes in `<object>.<verb>` form, e.g. `server.pause`, `status_page.delete`, `auth.login`. Combined with `search` as OR.',
     ),
-  from: z
-    .string()
+  from: z.iso
     .datetime({ offset: true })
     .optional()
     .describe(
-      'Lower time bound (inclusive), ISO 8601. Cannot reach past the plan retention window.',
+      'Lower time bound (inclusive), ISO 8601 (e.g. 2026-12-20T09:00:00Z). Cannot reach past the plan retention window.',
     ),
-  to: z
-    .string()
+  to: z.iso
     .datetime({ offset: true })
     .optional()
-    .describe('Upper time bound (inclusive), ISO 8601.'),
+    .describe(
+      'Upper time bound (inclusive), ISO 8601 (e.g. 2026-12-20T09:00:00Z).',
+    ),
   search: z
     .string()
     .max(200)
