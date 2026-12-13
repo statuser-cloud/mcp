@@ -47,8 +47,30 @@ export class WriteNotAllowedError extends Error {
   }
 }
 
+export class InvalidArgsError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'InvalidArgsError';
+  }
+}
+
+export class BulkAllFailedError extends Error {
+  readonly outcome: 'api_4xx' | 'api_5xx';
+  readonly payload: unknown;
+
+  constructor(outcome: 'api_4xx' | 'api_5xx', payload: unknown) {
+    super(JSON.stringify(payload, null, 2));
+    this.name = 'BulkAllFailedError';
+    this.outcome = outcome;
+    this.payload = payload;
+  }
+}
+
 export function formatUnknownError(err: unknown): string {
   if (err instanceof StatuserApiError) return err.toToolMessage();
+  if (err instanceof BulkAllFailedError || err instanceof InvalidArgsError) {
+    return err.message;
+  }
   if (err instanceof Error) return `${err.name}: ${err.message}`;
   return String(err);
 }

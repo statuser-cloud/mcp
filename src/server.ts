@@ -4,6 +4,7 @@ import type { ServerConfig } from './config.js';
 import type { TransportKind } from './tool.js';
 import { StatuserClient } from './client.js';
 import { registerMonitorTools } from './tools/monitors.js';
+import { registerMonitorBulkTools } from './tools/monitors-bulk.js';
 import { registerMaintenanceWindowTools } from './tools/maintenance-windows.js';
 import { registerIncidentTools } from './tools/incidents.js';
 import { registerIncidentCommentTools } from './tools/incident-comments.js';
@@ -30,9 +31,12 @@ export const SERVER_VERSION = version;
 export function createServer(
   config: ServerConfig,
   transport: TransportKind = 'stdio',
+  signal?: AbortSignal,
 ): McpServer {
   const client = new StatuserClient(config);
-  const ctx = { client, config, transport };
+  const ctx = signal
+    ? { client, config, transport, signal }
+    : { client, config, transport };
 
   const server = new McpServer({ name: '@statuser/mcp', version });
 
@@ -41,6 +45,7 @@ export function createServer(
   if (toolsets.has('projects')) registerProjectTools(server, ctx);
   if (toolsets.has('monitors')) {
     registerMonitorTools(server, ctx);
+    registerMonitorBulkTools(server, ctx);
     registerMaintenanceWindowTools(server, ctx);
   }
   if (toolsets.has('incidents')) registerIncidentTools(server, ctx);

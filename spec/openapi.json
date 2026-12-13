@@ -96,6 +96,44 @@
         ]
       }
     },
+    "/v1/servers/bulk": {
+      "post": {
+        "operationId": "ServersController_bulkAddServers",
+        "summary": "Массово добавить серверы в мониторинг",
+        "description": "Создаёт до 100 серверов с общим протоколом (`http`, `ping`, `tcp`, `dns`, `keyword`) и общими параметрами проверки. Дубли и серверы сверх оставшейся квоты тарифа пропускаются построчно без отката уже созданных записей, а детальный статус возвращается по каждой строке.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkCreateServersDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Пакет обработан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkCreateServersResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Серверы"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/v1/servers/{id}": {
       "get": {
         "operationId": "ServersController_getServerById",
@@ -5165,6 +5203,7 @@
                   "project.channel_update",
                   "project.reorder",
                   "server.create",
+                  "server.bulk_create",
                   "server.update",
                   "server.delete",
                   "server.pause",
@@ -5502,6 +5541,7 @@
                   "project.channel_update",
                   "project.reorder",
                   "server.create",
+                  "server.bulk_create",
                   "server.update",
                   "server.delete",
                   "server.pause",
@@ -6761,6 +6801,355 @@
           "created_at"
         ],
         "title": "ServerResponseDto"
+      },
+      "BulkCreateServerItemDto": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "example": "https://example.com",
+            "description": "Адрес нового сервера"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "example": "Основной сайт",
+            "description": "Название сервера"
+          },
+          "port": {
+            "type": "number",
+            "example": 443,
+            "description": "Индивидуальный порт для `protocol = tcp`. Если не задан, используется общий `port` из параметров пачки.",
+            "minimum": 1,
+            "maximum": 65535
+          }
+        },
+        "required": [
+          "host"
+        ],
+        "title": "BulkCreateServerItemDto"
+      },
+      "BulkCreateServersDto": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "number",
+            "example": 100000,
+            "description": "Проект, в который попадут серверы. Без параметра — самый старый проект аккаунта."
+          },
+          "protocol": {
+            "type": "string",
+            "example": "http",
+            "description": "Общий протокол проверки для всех добавляемых серверов",
+            "enum": [
+              "http",
+              "ping",
+              "tcp",
+              "dns",
+              "keyword"
+            ]
+          },
+          "items": {
+            "description": "Список серверов для добавления (от 1 до 100)",
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkCreateServerItemDto"
+            }
+          },
+          "port": {
+            "type": "number",
+            "example": 443,
+            "description": "Общий порт для `protocol = tcp` (подставляется строкам без собственного `port`).",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "http_method": {
+            "type": "string",
+            "example": "head",
+            "description": "HTTP метод. Обязателен при `protocol = http` или `protocol = keyword`.",
+            "enum": [
+              "head",
+              "get",
+              "options",
+              "post",
+              "put",
+              "patch"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "example": "{\"key\": \"value\"}",
+            "description": "Тело запроса. Применимо к `protocol = http` или `keyword`.",
+            "nullable": true
+          },
+          "keyword": {
+            "type": "string",
+            "example": "Welcome",
+            "description": "Ключевое слово для мониторинга. Обязательно при `protocol = keyword`.",
+            "nullable": true
+          },
+          "keyword_mode": {
+            "type": "string",
+            "example": "present",
+            "description": "Режим проверки ключевого слова: успех если слово есть / если слова нет. Обязательно при `protocol = keyword`.",
+            "enum": [
+              "present",
+              "absent",
+              null
+            ],
+            "nullable": true
+          },
+          "headers": {
+            "example": [],
+            "description": "Собственные заголовки запроса. Применимо к `protocol = http` или `keyword`.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerHeader"
+            }
+          },
+          "http_auth_type": {
+            "type": "string",
+            "enum": [
+              "none",
+              "basic",
+              "bearer"
+            ],
+            "example": "basic",
+            "description": "Авторизация запроса проверки: `none` — без авторизации, `basic` — логин и пароль, `bearer` — токен в заголовке `Authorization: Bearer`."
+          },
+          "http_auth_username": {
+            "type": "string",
+            "example": "monitor",
+            "maxLength": 256,
+            "description": "Логин для `http_auth_type = basic`."
+          },
+          "http_auth_password": {
+            "type": "string",
+            "example": "secret",
+            "maxLength": 4096,
+            "description": "Пароль для `http_auth_type = basic`. Хранится в зашифрованном виде и в ответах не возвращается."
+          },
+          "http_auth_token": {
+            "type": "string",
+            "example": "eyJhbGciOi...",
+            "maxLength": 4096,
+            "description": "Токен для `http_auth_type = bearer`. Хранится в зашифрованном виде и в ответах не возвращается."
+          },
+          "is_follow_redirects": {
+            "type": "boolean",
+            "example": true,
+            "description": "Следовать за редиректами или нет"
+          },
+          "success_http_codes": {
+            "example": [
+              "2xx"
+            ],
+            "description": "HTTP-коды, которые считаются успешными (`200`, `301`, `2xx`). Применимо к `protocol = http` или `keyword`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "request_timeout": {
+            "type": "number",
+            "example": 30,
+            "description": "Таймаут проверки в секундах (1–60)",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "check_interval": {
+            "type": "number",
+            "example": 300,
+            "description": "Интервал проверки серверов в секундах (60–3600)",
+            "minimum": 60,
+            "maximum": 3600
+          },
+          "incident_confirm_delay": {
+            "type": "number",
+            "example": 0,
+            "description": "Задержка подтверждения сбоя в секундах перед открытием инцидента (0–3600).",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "is_ssl_check": {
+            "type": "boolean",
+            "example": true,
+            "description": "Требуется ли выполнять проверку SSL-сертификата"
+          },
+          "is_domain_check": {
+            "type": "boolean",
+            "example": true,
+            "description": "Требуется ли выполнять проверку домена"
+          },
+          "is_blocklist_check": {
+            "type": "boolean",
+            "example": true,
+            "description": "Требуется ли проверять домен в реестре блокировок РКН"
+          },
+          "is_latency_alert_enabled": {
+            "type": "boolean",
+            "example": false,
+            "description": "Включить уведомления о медленном ответе сервера"
+          },
+          "latency_trigger_ms": {
+            "type": "number",
+            "example": 1000,
+            "description": "Порог в мс для определения медленного ответа"
+          },
+          "locations": {
+            "type": "array",
+            "example": [
+              "msk-1",
+              "ams-1",
+              "ala-1"
+            ],
+            "description": "Локации, из которых требуется выполнять проверки",
+            "items": {
+              "type": "string",
+              "enum": [
+                "msk-1",
+                "spb-1",
+                "ala-1",
+                "nyc-1",
+                "ams-1"
+              ]
+            }
+          },
+          "dns_record_types": {
+            "type": "array",
+            "example": [
+              "A",
+              "AAAA",
+              "MX"
+            ],
+            "description": "Типы DNS записей для мониторинга. Обязательно при `protocol = dns`.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "A",
+                "AAAA",
+                "CNAME",
+                "MX",
+                "TXT",
+                "NS",
+                "SOA",
+                "PTR",
+                "SRV"
+              ]
+            }
+          }
+        },
+        "required": [
+          "protocol",
+          "items",
+          "is_follow_redirects",
+          "request_timeout",
+          "check_interval",
+          "is_ssl_check",
+          "is_domain_check"
+        ],
+        "title": "BulkCreateServersDto"
+      },
+      "BulkCreateServerResultItemDto": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "number",
+            "example": 0,
+            "description": "Порядковый индекс элемента из запроса"
+          },
+          "host": {
+            "type": "string",
+            "example": "https://example.com",
+            "description": "Адрес сервера"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "example": "Основной сайт",
+            "description": "Название сервера"
+          },
+          "port": {
+            "type": "number",
+            "nullable": true,
+            "example": 443,
+            "description": "Итоговый порт (для TCP)"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "skipped_duplicate",
+              "skipped_quota",
+              "error"
+            ],
+            "example": "created",
+            "description": "Итог добавления строки"
+          },
+          "server_id": {
+            "type": "number",
+            "example": 123,
+            "description": "ID созданного сервера (только при `status = created`)"
+          },
+          "error_code": {
+            "type": "string",
+            "example": "server_conflict",
+            "description": "Код ошибки или причины пропуска"
+          },
+          "message": {
+            "type": "string",
+            "example": "Server with this host and protocol already exists for this account",
+            "description": "Описание ошибки или причины пропуска на английском"
+          }
+        },
+        "required": [
+          "index",
+          "host",
+          "status"
+        ],
+        "title": "BulkCreateServerResultItemDto"
+      },
+      "BulkCreateServersResponseDto": {
+        "type": "object",
+        "properties": {
+          "created_count": {
+            "type": "number",
+            "example": 8,
+            "description": "Сколько серверов успешно добавлено"
+          },
+          "skipped_duplicate_count": {
+            "type": "number",
+            "example": 1,
+            "description": "Сколько строк пропущено как дубли"
+          },
+          "skipped_quota_count": {
+            "type": "number",
+            "example": 0,
+            "description": "Сколько строк пропущено из-за лимита серверов на тарифе"
+          },
+          "error_count": {
+            "type": "number",
+            "example": 1,
+            "description": "Сколько строк завершились с ошибкой валидации"
+          },
+          "results": {
+            "description": "Результат по каждой строке запроса в исходном порядке",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkCreateServerResultItemDto"
+            }
+          }
+        },
+        "required": [
+          "created_count",
+          "skipped_duplicate_count",
+          "skipped_quota_count",
+          "error_count",
+          "results"
+        ],
+        "title": "BulkCreateServersResponseDto"
       },
       "UpdateServerDto": {
         "type": "object",
@@ -13308,6 +13697,7 @@
               "project.channel_update",
               "project.reorder",
               "server.create",
+              "server.bulk_create",
               "server.update",
               "server.delete",
               "server.pause",

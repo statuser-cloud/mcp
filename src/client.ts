@@ -18,6 +18,7 @@ export interface RequestOptions {
    * The raw response Buffer is returned instead of parsed JSON.
    */
   binary?: boolean;
+  signal?: AbortSignal;
 }
 
 export interface BinaryResponse {
@@ -65,6 +66,7 @@ export class StatuserClient {
         method: opts.method,
         headers,
         body,
+        signal: opts.signal,
       });
 
       if (res.statusCode === 429 && attempt < MAX_429_RETRIES) {
@@ -72,7 +74,7 @@ export class StatuserClient {
         if (reset !== null && reset <= MAX_429_WAIT_SECONDS) {
           // Drain body before retrying so the connection can be reused.
           await res.body.dump();
-          await sleep(reset * 1000);
+          await sleep(reset * 1000, opts.signal);
           attempt += 1;
           continue;
         }
@@ -180,6 +182,22 @@ function parseFilenameFromContentDisposition(
   return match?.[1] ? decodeURIComponent(match[1]) : null;
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  if (!signal) return new Promise((resolve) => setTimeout(resolve, ms));
+  if (signal.aborted) {
+    return Promise.reject(
+      signal.reason ?? new DOMException('Aborted', 'AbortError'),
+    );
+  }
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
 }

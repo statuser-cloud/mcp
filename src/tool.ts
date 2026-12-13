@@ -3,6 +3,8 @@ import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { StatuserClient } from './client.js';
 import type { ServerConfig } from './config.js';
 import {
+  BulkAllFailedError,
+  InvalidArgsError,
   StatuserApiError,
   WriteNotAllowedError,
   formatUnknownError,
@@ -21,7 +23,10 @@ export type ToolOutcome =
 
 function classifyFailure(err: unknown): ToolOutcome {
   if (err instanceof WriteNotAllowedError) return 'refused';
-  if (err instanceof z.ZodError) return 'invalid_args';
+  if (err instanceof z.ZodError || err instanceof InvalidArgsError) {
+    return 'invalid_args';
+  }
+  if (err instanceof BulkAllFailedError) return err.outcome;
   if (err instanceof StatuserApiError) {
     return err.status >= 500 ? 'api_5xx' : 'api_4xx';
   }
@@ -32,6 +37,7 @@ export interface ToolContext {
   client: StatuserClient;
   config: ServerConfig;
   transport: TransportKind;
+  signal?: AbortSignal;
 }
 
 export interface ToolDefinition<Input extends z.ZodRawShape> {
@@ -102,7 +108,10 @@ export function registerTool<Input extends z.ZodRawShape>(
             openWorldHint: true,
           },
     },
-    async (rawArgs: Record<string, unknown>) => {
+    async (
+      rawArgs: Record<string, unknown>,
+      extra?: { signal?: AbortSignal },
+    ) => {
       const started = performance.now();
       const report = (outcome: ToolOutcome, error?: unknown) =>
         ctx.config.onToolCall?.(
@@ -120,7 +129,12 @@ export function registerTool<Input extends z.ZodRawShape>(
           }
         }
         const args = z.object(def.inputSchema).parse(rawArgs ?? {});
-        const result = await def.handler(args, ctx);
+        const signal =
+          ctx.signal && extra?.signal
+            ? AbortSignal.any([ctx.signal, extra.signal])
+            : (extra?.signal ?? ctx.signal);
+        const callCtx: ToolContext = signal ? { ...ctx, signal } : ctx;
+        const result = await def.handler(args, callCtx);
         report('ok');
         return toToolResult(result);
       } catch (err) {

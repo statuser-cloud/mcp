@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import {
@@ -49,14 +50,17 @@ export interface HttpServerOptions {
   errors?: ErrorReporter;
 }
 
+type ActiveCallRegistry = Map<string, Set<AbortController>>;
+
 /**
  * Stateless Streamable HTTP: every POST builds its own server and transport
  * around the caller's key, so nothing is shared between requests or replicas.
  */
 export function createHttpServer(options: HttpServerOptions = {}): http.Server {
+  const activeCalls: ActiveCallRegistry = new Map();
   return http.createServer((req, res) => {
     res.on('finish', () => options.metrics?.httpResponse(res.statusCode));
-    handle(req, res, options).catch((err: unknown) => {
+    handle(req, res, options, activeCalls).catch((err: unknown) => {
       options.errors?.capture(err);
       // Never log the request itself: its Authorization header is a live key.
       process.stderr.write(
@@ -75,6 +79,7 @@ async function handle(
   req: IncomingMessage,
   res: ServerResponse,
   options: HttpServerOptions,
+  activeCalls: ActiveCallRegistry,
 ): Promise<void> {
   const url = new URL(req.url ?? '/', 'http://localhost');
 
@@ -171,18 +176,84 @@ async function handle(
     return;
   }
 
-  const server = createServer(config, 'http');
+  const callerKey = keyFingerprint(apiKey);
+  for (const id of cancelledRequestIds(body.value)) {
+    const entry = activeCalls.get(`${callerKey}:${id}`);
+    if (entry) {
+      for (const controller of entry) controller.abort();
+    }
+  }
+
+  const reqAbort = new AbortController();
+  const keys = requestIds(body.value).map((id) => `${callerKey}:${id}`);
+  for (const key of keys) {
+    let set = activeCalls.get(key);
+    if (!set) {
+      set = new Set();
+      activeCalls.set(key, set);
+    }
+    set.add(reqAbort);
+  }
+
+  const server = createServer(config, 'http', reqAbort.signal);
   const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
   });
   res.on('close', () => {
+    if (!res.writableFinished) reqAbort.abort();
     void transport.close();
     void server.close();
   });
 
-  await server.connect(transport);
-  await transport.handleRequest(req, res, body.value);
+  try {
+    await server.connect(transport);
+    await transport.handleRequest(req, res, body.value);
+  } finally {
+    for (const key of keys) {
+      const set = activeCalls.get(key);
+      if (!set) continue;
+      set.delete(reqAbort);
+      if (set.size === 0) activeCalls.delete(key);
+    }
+  }
+}
+
+function keyFingerprint(apiKey: string): string {
+  return createHash('sha256').update(apiKey).digest('hex');
+}
+
+function requestIds(message: unknown): string[] {
+  const messages: unknown[] = Array.isArray(message) ? message : [message];
+  const ids: string[] = [];
+  for (const m of messages) {
+    if (typeof m === 'object' && m !== null && 'id' in m) {
+      const id = (m as { id?: unknown }).id;
+      if (typeof id === 'string' || typeof id === 'number') {
+        ids.push(String(id));
+      }
+    }
+  }
+  return ids;
+}
+
+function cancelledRequestIds(message: unknown): string[] {
+  const messages: unknown[] = Array.isArray(message) ? message : [message];
+  const ids: string[] = [];
+  for (const m of messages) {
+    if (
+      typeof m === 'object' &&
+      m !== null &&
+      (m as { method?: unknown }).method === 'notifications/cancelled'
+    ) {
+      const requestId = (m as { params?: { requestId?: unknown } }).params
+        ?.requestId;
+      if (typeof requestId === 'string' || typeof requestId === 'number') {
+        ids.push(String(requestId));
+      }
+    }
+  }
+  return ids;
 }
 
 function extractApiKey(header: string | undefined): string | null {

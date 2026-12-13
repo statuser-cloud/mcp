@@ -266,7 +266,7 @@ The config container key varies by client (`mcpServers`, `mcp.servers`, `experim
 
 ## Toolsets
 
-Nearly 100 tools are organized into **8** logical toolsets. All are enabled by default; filter them with `STATUSER_TOOLSETS` locally or `?toolsets=` in the hosted URL to keep the LLM context smaller and sharper.
+Over 100 tools are organized into **8** logical toolsets. All are enabled by default; filter them with `STATUSER_TOOLSETS` locally or `?toolsets=` in the hosted URL to keep the LLM context smaller and sharper.
 
 | Toolset               | Scope                                                                                         | Example tools                                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -353,16 +353,20 @@ Your MCP client automatically receives full parameter schemas on connection. Ove
 </details>
 
 <details>
-<summary><b>monitors</b> — 20 tools</summary>
+<summary><b>monitors</b> — 24 tools</summary>
 
 | Tool                              | Description                                                                                    | Write |
 | --------------------------------- | ---------------------------------------------------------------------------------------------- | :---: |
 | `monitor_list`                    | List all servers in the account                                                                |       |
 | `monitor_get`                     | Full details for a single server                                                               |       |
 | `monitor_create`                  | Create a server (`ping`, `http`, `keyword`, `tcp`, `dns`, `heartbeat`, `llm`, or `scenario`)   |  ✏️   |
+| `monitor_bulk_create`             | Bulk create up to 100 monitors with a shared protocol (`http`, `ping`, `tcp`, `dns`, `keyword`) |  ✏️   |
 | `monitor_update`                  | Partially update server settings                                                               |  ✏️   |
+| `monitor_bulk_update`             | Bulk update settings or move up to 100 monitors to another project                             |  ✏️   |
 | `monitor_pause`                   | Pause or resume checks (`action: pause` or `unpause`)                                          |  ✏️   |
+| `monitor_bulk_pause`              | Bulk pause or resume up to 100 monitors                                                        |  ✏️   |
 | `monitor_delete`                  | Delete a server and all check history                                                          |  ⚠️   |
+| `monitor_bulk_delete`             | Bulk delete up to 100 monitors and all check history                                           |  ⚠️   |
 | `monitor_test_notify`             | Send a test alert across configured notification channels                                      |  ✏️   |
 | `monitor_run_scenario`            | Trigger an immediate scenario run (affects history and incidents)                              |  ✏️   |
 | `monitor_get_scenario_run_latest` | Status and result of the latest manual scenario run                                            |       |
@@ -381,7 +385,7 @@ Your MCP client automatically receives full parameter schemas on connection. Ove
 </details>
 
 <details>
-<summary><b>incidents</b> — 9 tools</summary>
+<summary><b>incidents</b> — 10 tools</summary>
 
 | Tool                            | Description                                                                                           | Write |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------- | :---: |
@@ -394,6 +398,7 @@ Your MCP client automatically receives full parameter schemas on connection. Ove
 | `incident_rate_ai_summary`      | Rate an AI summary (`positive` or `negative`)                                                         |  ✏️   |
 | `incident_get_report_pdf`       | Download incident PDF report (Base64)                                                                 |       |
 | `incident_delete`               | Permanently delete a closed incident (recalculates uptime upward)                                     |  ✏️   |
+| `incident_bulk_delete`          | Bulk delete up to 100 closed incidents                                                                |  ⚠️   |
 
 </details>
 

@@ -440,4 +440,117 @@ describe('HTTP transport server', () => {
       result: { serverInfo: { name: expect.any(String) } },
     });
   });
+
+  it('aborts an active bulk tool HTTP request only when notifications/cancelled matches the caller key and requestId', async () => {
+    const upstreamUrls: string[] = [];
+    let notifySecondStarted: (() => void) | null = null;
+    const secondStarted = new Promise<void>((resolve) => {
+      notifySecondStarted = resolve;
+    });
+    let releaseSecond = () => {};
+
+    const upstream = await listen(
+      http.createServer((req, res) => {
+        upstreamUrls.push(req.url ?? '/');
+        if (req.url === '/v1/servers/2') {
+          notifySecondStarted?.();
+          releaseSecond = () => {
+            if (!res.writableEnded && !res.destroyed) {
+              res.writeHead(200, { 'content-type': 'application/json' });
+              res.end('{}');
+            }
+          };
+          return;
+        }
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end('{}');
+      }),
+    );
+    closers.push(() => {
+      releaseSecond();
+      return upstream.close();
+    });
+
+    const mcp = await listen(
+      createHttpServer({ apiBaseUrl: upstream.baseUrl }),
+    );
+    closers.push(mcp.close);
+
+    const callPromise = fetch(`${mcp.baseUrl}/`, {
+      method: 'POST',
+      headers: {
+        authorization: 'Bearer sk_caller_one',
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 42,
+        method: 'tools/call',
+        params: {
+          name: 'monitor_bulk_delete',
+          arguments: { ids: [1, 2, 3], confirm: true },
+        },
+      }),
+    });
+
+    await secondStarted;
+
+    // Cancellation from another caller key must be ignored.
+    const otherCancel = await fetch(`${mcp.baseUrl}/`, {
+      method: 'POST',
+      headers: {
+        authorization: 'Bearer sk_other_caller',
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        method: 'notifications/cancelled',
+        params: { requestId: 42 },
+      }),
+    });
+    expect(otherCancel.status).toBe(202);
+
+    // Matching caller key cancels the active request and aborts in-flight item 2.
+    const ownCancel = await fetch(`${mcp.baseUrl}/`, {
+      method: 'POST',
+      headers: {
+        authorization: 'Bearer sk_caller_one',
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        method: 'notifications/cancelled',
+        params: { requestId: 42 },
+      }),
+    });
+    expect(ownCancel.status).toBe(202);
+
+    const res = await callPromise;
+    expect(res.status).toBe(200);
+    const payload = (await res.json()) as {
+      result?: { content: Array<{ text: string }> };
+    };
+    const body = JSON.parse(payload.result!.content[0]!.text);
+    expect(body).toEqual({
+      total: 3,
+      succeeded_count: 1,
+      failed_count: 1,
+      not_attempted_count: 1,
+      aborted: 'cancelled',
+      results: [
+        { id: 1, status: 'ok' },
+        {
+          id: 2,
+          status: 'error',
+          outcome_unknown: true,
+          message: 'Operation cancelled',
+        },
+        { id: 3, status: 'not_attempted' },
+      ],
+    });
+    expect(upstreamUrls).toEqual(['/v1/servers/1', '/v1/servers/2']);
+  });
 });

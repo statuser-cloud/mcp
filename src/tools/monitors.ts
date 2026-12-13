@@ -62,11 +62,28 @@ const protocolEnum = z.enum([
   'scenario',
 ]);
 
-const locationEnum = z.enum(['msk-1', 'spb-1', 'ala-1', 'nyc-1', 'ams-1']);
+export const locationEnum = z.enum([
+  'msk-1',
+  'spb-1',
+  'ala-1',
+  'nyc-1',
+  'ams-1',
+]);
 
-const httpAuthTypeEnum = z.enum(['none', 'basic', 'bearer']);
+export const httpAuthTypeEnum = z.enum(['none', 'basic', 'bearer']);
 
-const dnsRecordTypeEnum = z.enum([
+export const httpMethodEnum = z.enum([
+  'get',
+  'head',
+  'post',
+  'put',
+  'patch',
+  'options',
+]);
+
+export const keywordModeEnum = z.enum(['present', 'absent']);
+
+export const dnsRecordTypeEnum = z.enum([
   'A',
   'AAAA',
   'CNAME',
@@ -125,7 +142,7 @@ type _ScenarioLocationsMatchApi = Expect<
   >
 >;
 
-const headerSchema = z.object({
+export const headerSchema = z.object({
   key: z.string(),
   value: z.string(),
 });
@@ -154,8 +171,7 @@ const baseMonitorFields = {
     .max(65535)
     .optional()
     .describe('Required for `tcp`.'),
-  http_method: z
-    .enum(['get', 'head', 'post', 'put', 'patch', 'options'])
+  http_method: httpMethodEnum
     .optional()
     .describe(
       'HTTP method, applies to `http` and `keyword` protocols. Defaults to `head` there, as in the panel — the cheapest request that still proves the service answers.',
@@ -169,8 +185,7 @@ const baseMonitorFields = {
     .max(256)
     .optional()
     .describe('Substring to look for on the page (for `keyword` protocol).'),
-  keyword_mode: z
-    .enum(['present', 'absent'])
+  keyword_mode: keywordModeEnum
     .optional()
     .describe('Whether the keyword should be present or absent.'),
   headers: z

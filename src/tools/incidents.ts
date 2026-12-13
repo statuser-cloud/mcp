@@ -9,6 +9,7 @@ import type {
   SameValues,
   SpecEnum,
 } from '../generated/helpers.js';
+import { MAX_BULK_IDS, runBulkById } from './bulk-helper.js';
 
 type IncidentRateAiSummaryBody = RequestBody<
   '/v1/incidents/{incidentId}/ai-summary/rating',
@@ -263,5 +264,34 @@ export function registerIncidentTools(
       await client.call({ method: 'DELETE', path: `/v1/incidents/${id}` });
       return { deleted: true, id };
     },
+  });
+
+  registerTool(server, ctx, {
+    name: 'incident_bulk_delete',
+    title: 'Bulk delete incidents',
+    description:
+      'Permanently deletes up to 100 closed incidents sequentially together with their network diagnostics, screenshots, comments, AI summaries and notification history. Irreversible — always confirm the exact IDs with the user first. Uptime and SLA are recalculated upward afterwards (already issued reports keep their numbers). Only closed incidents can be deleted: an `ongoing` incident returns 409 and is recorded as a per-ID error while remaining closed incidents continue. Stops early on 401/429 and marks remaining IDs as `not_attempted`.',
+    write: true,
+    inputSchema: {
+      ids: z
+        .array(z.number().int().positive())
+        .min(1)
+        .max(MAX_BULK_IDS)
+        .describe(
+          'Incident IDs to delete (1–100). Duplicates are deduplicated.',
+        ),
+    },
+    handler: async ({ ids }, { client, signal }) =>
+      runBulkById(
+        ids,
+        async (id) => {
+          await client.call({
+            method: 'DELETE',
+            path: `/v1/incidents/${id}`,
+            signal,
+          });
+        },
+        { signal },
+      ),
   });
 }
