@@ -2050,6 +2050,9 @@ export interface components {
         PresignedUploadUrlResponseDto: {
             uploadUrl: string;
             fileUrl: string;
+            uploadHeaders?: {
+                [key: string]: string;
+            };
         };
         StatusPageDomain: {
             domain: string;
@@ -2483,7 +2486,7 @@ export interface components {
         CreateIncidentCommentUploadUrlDto: {
             file_name: string;
             content_type?: string;
-            file_size?: number;
+            file_size: number;
         };
         UpdateIncidentCommentDto: {
             comment_text?: string;
