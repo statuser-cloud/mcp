@@ -3,9 +3,8 @@
   "paths": {
     "/v1/servers": {
       "post": {
-        "operationId": "ServersController_addServer",
-        "summary": "Добавить в мониторинг новый сервер",
         "description": "Создаёт новый мониторинг. Тип проверки задаётся полем `protocol` (`ping`, `http`, `keyword`, `tcp`, `dns`, `heartbeat`, `llm`, `scenario`). Дополнительные проверки SSL и домена включаются флагами `is_ssl_check` / `is_domain_check` поверх HTTP-протокола. Учитывается лимит серверов на тарифе и доступность отдельных фич (DNS/keyword/heartbeat-мониторинг, latency-alerts, кастомные success-коды, набор локаций) — при недоступности возвращается 403. Поле `project_id` кладёт сервер в конкретный проект; без него — проект по умолчанию. Лимит серверов при этом считается по аккаунту целиком.",
+        "operationId": "ServersController_addServer",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -29,19 +28,19 @@
             }
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Добавить в мониторинг новый сервер",
+        "tags": [
+          "Серверы"
         ]
       },
       "get": {
-        "operationId": "ServersController_getServers",
-        "summary": "Получить все серверы на аккаунте",
         "description": "Возвращает массив всех серверов, которые отслеживает аккаунт, вместе с текущим статусом и настройками мониторинга. Поддерживает пагинацию через `limit` и `offset`. Для дашбордов и сводных интеграций рекомендуется явно указывать `limit`, чтобы не получать весь список на больших аккаунтах. Фильтр `project_id` ограничивает выборку одним проектом; без него отдаются серверы всех проектов аккаунта.",
+        "operationId": "ServersController_getServers",
         "parameters": [
           {
             "name": "limit",
@@ -86,21 +85,21 @@
             }
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить все серверы на аккаунте",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/bulk": {
       "post": {
-        "operationId": "ServersController_bulkAddServers",
-        "summary": "Массово добавить серверы в мониторинг",
         "description": "Создаёт до 100 серверов с общим протоколом (`http`, `ping`, `tcp`, `dns`, `keyword`) и общими параметрами проверки. Дубли и серверы сверх оставшейся квоты тарифа пропускаются построчно без отката уже созданных записей, а детальный статус возвращается по каждой строке.",
+        "operationId": "ServersController_bulkAddServers",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -124,21 +123,21 @@
             }
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Массово добавить серверы в мониторинг",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/{id}": {
       "get": {
-        "operationId": "ServersController_getServerById",
-        "summary": "Получить сервер",
         "description": "Возвращает полную информацию по одному серверу: настройки проверки, текущий статус, активные алерты и метаданные.",
+        "operationId": "ServersController_getServerById",
         "parameters": [
           {
             "name": "id",
@@ -164,19 +163,19 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить сервер",
+        "tags": [
+          "Серверы"
         ]
       },
       "delete": {
-        "operationId": "ServersController_deleteServer",
-        "summary": "Удалить сервер из мониторинга",
         "description": "Полностью удаляет сервер вместе с историей проверок, инцидентами и привязанными настройками алертов. Операция необратима. Если нужно временно прекратить проверки, используйте `PATCH /v1/servers/{id}/pause` вместо удаления.",
+        "operationId": "ServersController_deleteServer",
         "parameters": [
           {
             "name": "id",
@@ -195,19 +194,19 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить сервер из мониторинга",
+        "tags": [
+          "Серверы"
         ]
       },
       "patch": {
-        "operationId": "ServersController_updateServer",
-        "summary": "Обновить сервер",
         "description": "Частичное обновление настроек существующего сервера: хост и протокол, порт, HTTP-метод и тело, заголовки, success-коды, интервал проверки, таймаут, набор локаций, keyword и keyword_mode, типы DNS-записей, флаги `is_ssl_check` / `is_domain_check`, `is_follow_redirects`, `is_latency_alert_enabled` и порог `latency_trigger_ms`, имя и описание. Передавайте только те поля, которые меняются: непереданное поле остаётся прежним. Чтобы очистить заголовки, передайте `headers: []` — опускать поле для этого недостаточно. Поля, требующие фич тарифа (DNS-мониторинг, keyword, heartbeat, latency-alerts, кастомные success-коды, неосновные локации, малые `check_interval`), валидируются на стороне сервера — при недоступности возвращается 403.",
+        "operationId": "ServersController_updateServer",
         "parameters": [
           {
             "name": "id",
@@ -243,21 +242,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить сервер",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/{id}/checks": {
       "get": {
-        "operationId": "ServersController_getServerChecks",
-        "summary": "Получить проверки сервера",
         "description": "Возвращает агрегированные результаты проверок сервера за период — удобно для построения графиков uptime/latency. Период задаётся `startDate`/`endDate` в ISO 8601; по умолчанию — последние 24 часа. Для коротких периодов (порядка суток) к агрегату дополнительно добавляются несколько последних «свежих» точек, чтобы график оставался интерактивным между интервалами.",
+        "operationId": "ServersController_getServerChecks",
         "parameters": [
           {
             "name": "id",
@@ -304,21 +303,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить проверки сервера",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/{id}/heartbeat/events": {
       "get": {
-        "operationId": "ServersController_getServerHeartbeatEvents",
-        "summary": "Получить heartbeat события сервера",
         "description": "Возвращает агрегированные heartbeat-события (пинги от внешней системы) за период, разбитые на равные интервалы — удобно для отрисовки полосы статуса. Имеет смысл только для серверов с `protocol = heartbeat`: для остальных протоколов возвращается пустой массив. По умолчанию период — последние 24 часа.",
+        "operationId": "ServersController_getServerHeartbeatEvents",
         "parameters": [
           {
             "name": "id",
@@ -365,21 +364,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить heartbeat события сервера",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/{id}/{action}": {
       "patch": {
-        "operationId": "ServersController_updateServerPauseStatus",
-        "summary": "Приостановить или возобновить проверки сервера",
         "description": "Временно приостанавливает (`action = pause`) или возобновляет (`action = unpause`) проверки сервера без удаления его настроек и истории. Полезно во время плановых работ, чтобы не плодить ложные инциденты. При возобновлении повторно валидируются лимиты тарифа: если активных серверов уже больше лимита или фича недоступна — возвращается 403.",
+        "operationId": "ServersController_updateServerPauseStatus",
         "parameters": [
           {
             "name": "id",
@@ -418,21 +417,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Приостановить или возобновить проверки сервера",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/{id}/dns-history": {
       "get": {
-        "operationId": "ServersController_getDnsHistory",
-        "summary": "Получить историю изменений DNS записей сервера",
         "description": "Возвращает diff-ы по DNS-записям сервера: что добавилось, что удалилось и когда, по каждому типу записи (A, AAAA, MX и т.д.). Глубина истории ограничивается параметром тарифа `dns_history_retention_days`. Эндпоинт доступен для любого сервера, но фактически история заполняется только для серверов с DNS-мониторингом (`protocol = dns`) — для остальных вернётся пустой массив.",
+        "operationId": "ServersController_getDnsHistory",
         "parameters": [
           {
             "name": "id",
@@ -461,21 +460,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить историю изменений DNS записей сервера",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/servers/{id}/test-notify": {
       "post": {
-        "operationId": "ServersController_sendTestNotification",
-        "summary": "Отправить тестовую уведомление для сервера",
         "description": "Отправляет тестовое сообщение в каналы, включённые в проекте сервера: email, Telegram, MAX и рабочие чаты — согласно правилам уведомлений проекта, вебхуки — те, у которых проект сервера есть в `project_ids`. Проверить отдельный канал, не трогая остальные, — `POST /v1/notification-emails/{id}/test-notify`, `POST /v1/telegram/linked/{id}/test-notify`, `POST /v1/max/linked/{id}/test-notify`, `POST /v1/chat-webhooks/{id}/test-notify` и `POST /v1/webhooks/{id}/test-notify`. Тип теста зависит от протокола сервера: для `dns` — DNS-тест, для `heartbeat` — heartbeat-тест, для остальных — обычный сервис-тест. Удобно для проверки конфигурации без ожидания реального инцидента.",
+        "operationId": "ServersController_sendTestNotification",
         "parameters": [
           {
             "name": "id",
@@ -494,21 +493,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Серверы"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовую уведомление для сервера",
+        "tags": [
+          "Серверы"
         ]
       }
     },
     "/v1/heartbeat/{token}": {
       "head": {
-        "operationId": "HeartbeatController_heartbeatHead",
-        "summary": "Отправить сигнал heartbeat",
         "description": "Сообщает, что задача отработала, и закрывает открытый инцидент. Если следующий сигнал не придёт за `check_interval` плюс `heartbeat_grace_interval` сервера, откроется инцидент. Пропуски считаются с первого сигнала. Авторизация — токеном в адресе (поле `heartbeat_token` сервера), API-ключ не нужен. GET, POST и HEAD равнозначны.",
+        "operationId": "HeartbeatController_heartbeatHead",
         "parameters": [
           {
             "name": "token",
@@ -528,14 +527,14 @@
             "description": "Токен не найден"
           }
         },
+        "summary": "Отправить сигнал heartbeat",
         "tags": [
           "Heartbeat"
         ]
       },
       "get": {
-        "operationId": "HeartbeatController_heartbeatGet",
-        "summary": "Отправить сигнал heartbeat",
         "description": "Сообщает, что задача отработала, и закрывает открытый инцидент. Если следующий сигнал не придёт за `check_interval` плюс `heartbeat_grace_interval` сервера, откроется инцидент. Пропуски считаются с первого сигнала. Авторизация — токеном в адресе (поле `heartbeat_token` сервера), API-ключ не нужен. GET, POST и HEAD равнозначны.",
+        "operationId": "HeartbeatController_heartbeatGet",
         "parameters": [
           {
             "name": "token",
@@ -555,14 +554,14 @@
             "description": "Токен не найден"
           }
         },
+        "summary": "Отправить сигнал heartbeat",
         "tags": [
           "Heartbeat"
         ]
       },
       "post": {
-        "operationId": "HeartbeatController_heartbeatPost",
-        "summary": "Отправить сигнал heartbeat",
         "description": "Сообщает, что задача отработала, и закрывает открытый инцидент. Если следующий сигнал не придёт за `check_interval` плюс `heartbeat_grace_interval` сервера, откроется инцидент. Пропуски считаются с первого сигнала. Авторизация — токеном в адресе (поле `heartbeat_token` сервера), API-ключ не нужен. GET, POST и HEAD равнозначны.",
+        "operationId": "HeartbeatController_heartbeatPost",
         "parameters": [
           {
             "name": "token",
@@ -582,6 +581,7 @@
             "description": "Токен не найден"
           }
         },
+        "summary": "Отправить сигнал heartbeat",
         "tags": [
           "Heartbeat"
         ]
@@ -589,9 +589,8 @@
     },
     "/v1/heartbeat/{token}/fail": {
       "head": {
-        "operationId": "HeartbeatController_failureHead",
-        "summary": "Сообщить об ошибке задачи",
         "description": "Сообщает, что задача завершилась ошибкой: инцидент открывается сразу, не дожидаясь пропуска сигнала. Закрывает его следующий обычный сигнал. Авторизация — токеном в адресе, API-ключ не нужен. GET, POST и HEAD равнозначны.",
+        "operationId": "HeartbeatController_failureHead",
         "parameters": [
           {
             "name": "token",
@@ -611,14 +610,14 @@
             "description": "Токен не найден"
           }
         },
+        "summary": "Сообщить об ошибке задачи",
         "tags": [
           "Heartbeat"
         ]
       },
       "get": {
-        "operationId": "HeartbeatController_failureGet",
-        "summary": "Сообщить об ошибке задачи",
         "description": "Сообщает, что задача завершилась ошибкой: инцидент открывается сразу, не дожидаясь пропуска сигнала. Закрывает его следующий обычный сигнал. Авторизация — токеном в адресе, API-ключ не нужен. GET, POST и HEAD равнозначны.",
+        "operationId": "HeartbeatController_failureGet",
         "parameters": [
           {
             "name": "token",
@@ -638,14 +637,14 @@
             "description": "Токен не найден"
           }
         },
+        "summary": "Сообщить об ошибке задачи",
         "tags": [
           "Heartbeat"
         ]
       },
       "post": {
-        "operationId": "HeartbeatController_failurePost",
-        "summary": "Сообщить об ошибке задачи",
         "description": "Сообщает, что задача завершилась ошибкой: инцидент открывается сразу, не дожидаясь пропуска сигнала. Закрывает его следующий обычный сигнал. Авторизация — токеном в адресе, API-ключ не нужен. GET, POST и HEAD равнозначны.",
+        "operationId": "HeartbeatController_failurePost",
         "parameters": [
           {
             "name": "token",
@@ -665,6 +664,7 @@
             "description": "Токен не найден"
           }
         },
+        "summary": "Сообщить об ошибке задачи",
         "tags": [
           "Heartbeat"
         ]
@@ -672,9 +672,8 @@
     },
     "/v1/incidents/{id}/scenario-details": {
       "get": {
-        "operationId": "ScenarioRunsController_getDetails",
-        "summary": "Диагностика инцидента сценария",
         "description": "Прогон, открывший инцидент сервера с `protocol = scenario`: город, длительность, упавший тест, текст ошибки Playwright, вывод теста и есть ли у прогона скриншот, видео и трейс. Сами файлы открываются на странице инцидента в панели",
+        "operationId": "ScenarioRunsController_getDetails",
         "parameters": [
           {
             "name": "id",
@@ -700,21 +699,21 @@
             "description": "Инцидент сценария не найден (`incident_not_found`)"
           }
         },
-        "tags": [
-          "Сценарии"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Диагностика инцидента сценария",
+        "tags": [
+          "Сценарии"
         ]
       }
     },
     "/v1/servers/{id}/scenario-run": {
       "post": {
-        "operationId": "ScenarioRunsController_runNow",
-        "summary": "Проверить сценарий сейчас",
         "description": "Внеплановый прогон сохранённого сценария с теми же последствиями, что у прогона по расписанию: результат попадает в историю проверок, открывает или закрывает инцидент. Ответ приходит, когда прогон закончится, — до таймаута сценария (`request_timeout`) плюс время на запуск. Ссылки на скриншот, видео и трейс в ответе действуют час. На аккаунт — один прогон по требованию одновременно и не больше 30 за 10 минут; итог последнего прогона — `GET /v1/servers/{id}/scenario-run/latest`",
+        "operationId": "ScenarioRunsController_runNow",
         "parameters": [
           {
             "name": "id",
@@ -752,21 +751,21 @@
             "description": "Прогон не удалось запустить, повторите позже (`scenario_runner_unavailable`)"
           }
         },
-        "tags": [
-          "Сценарии"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Проверить сценарий сейчас",
+        "tags": [
+          "Сценарии"
         ]
       }
     },
     "/v1/servers/{id}/scenario-run/latest": {
       "get": {
-        "operationId": "ScenarioRunsController_getLatestManualRun",
-        "summary": "Последняя проверка сценария по требованию",
         "description": "Идёт ли сейчас прогон, запущенный `POST /v1/servers/{id}/scenario-run`, и его итог, если он закончился в течение последнего часа",
+        "operationId": "ScenarioRunsController_getLatestManualRun",
         "parameters": [
           {
             "name": "id",
@@ -792,21 +791,21 @@
             "description": "Сервер не найден (`server_not_found`)"
           }
         },
-        "tags": [
-          "Сценарии"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Последняя проверка сценария по требованию",
+        "tags": [
+          "Сценарии"
         ]
       }
     },
     "/v1/scenario-runs/preview": {
       "post": {
-        "operationId": "ScenarioRunsController_preview",
-        "summary": "Прогнать сценарий, не сохраняя",
         "description": "Выполняет Playwright-тест так же, как по расписанию, и возвращает итог со скриншотом, видео и трейсом — например, чтобы проверить сценарий до сохранения или в CI перед выкладкой. Сервер не создаётся, история проверок и инциденты не меняются. Ответ приходит, когда прогон закончится, — до `request_timeout` плюс время на запуск. Ссылки на файлы действуют час. Итог `runner_error` значит, что прогон не состоялся по нашей стороне, и в лимит он не засчитывается. На аккаунт — один прогон по требованию одновременно и не больше 30 пробных за 10 минут",
+        "operationId": "ScenarioRunsController_preview",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -845,21 +844,21 @@
             "description": "Исчерпан лимит пробных прогонов (`scenario_run_limit_exceeded`)"
           }
         },
-        "tags": [
-          "Сценарии"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Прогнать сценарий, не сохраняя",
+        "tags": [
+          "Сценарии"
         ]
       }
     },
     "/v1/telegram/linked": {
       "get": {
-        "operationId": "TelegramClientController_getLinkedAccounts",
-        "summary": "Получить список привязанных Телеграм аккаунтов",
         "description": "Возвращает все Telegram-аккаунты и групповые чаты, привязанные к аккаунту Statuser, вместе с настройками: id чата, тип (личный/группа), username, аватар, флаг 2FA, выбранный топик и список доступных топиков для групп с supergroup-форумом. Используется в правилах уведомлений как канал доставки.",
+        "operationId": "TelegramClientController_getLinkedAccounts",
         "parameters": [],
         "responses": {
           "200": {
@@ -876,21 +875,21 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить список привязанных Телеграм аккаунтов",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/telegram/linked/{id}/test-notify": {
       "post": {
-        "operationId": "TelegramClientController_sendTest",
-        "summary": "Отправить тестовое сообщение в привязанный чат",
         "description": "Отправляет в привязанный Телеграм-аккаунт или группу тестовое сообщение — в выбранный топик, если он задан. `id` — поле `id` из ответа `GET /v1/telegram/linked`. Правила уведомлений и настройки проектов на тест не влияют — проверяется сам чат. Тест уходит и в чат с непустым `disabled_reason`: удачная отправка очищает это поле, и уведомления снова уходят в чат. Если Телеграм отказал в доставке, возвращается его код ошибки (`telegram_bot_blocked_by_user`, `telegram_bot_kicked`, `telegram_bot_no_rights`, `telegram_chat_not_found`, `telegram_user_not_found`, `telegram_user_is_deactivated`); прочие неудачи доставки — 502.",
+        "operationId": "TelegramClientController_sendTest",
         "parameters": [
           {
             "name": "id",
@@ -912,21 +911,21 @@
             "description": "Сообщение не доставлено"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовое сообщение в привязанный чат",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/telegram/set-topic": {
       "patch": {
-        "operationId": "TelegramClientController_setTopic",
-        "summary": "Установить топик для уведомлений",
         "description": "Привязывает уведомления Statuser к конкретному топику (`message_thread_id`) в Telegram-чате — обычно это нужно для групп с включёнными форум-топиками. Передайте `telegram_id` и `message_thread_id`; чтобы снять привязку и отправлять в общий чат, передайте `message_thread_id: null`. Доступные топики для конкретного чата можно увидеть в поле `available_topics` ответа `GET /v1/telegram/linked`.",
+        "operationId": "TelegramClientController_setTopic",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -943,21 +942,21 @@
             "description": "Топик для уведомлений успешно установлен"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Установить топик для уведомлений",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/account": {
       "get": {
-        "operationId": "AccountsController_getAccount",
-        "summary": "Получить информацию об аккаунте",
         "description": "Возвращает профиль текущего аккаунта: `id`, email, имя, статус, аватар, дату создания, дату последней смены пароля, часовой пояс и флаг отображения AI-ассистента. Информация о тарифе и лимитах здесь не возвращается — для этого используйте `GET /v1/billing/current-plan`.",
+        "operationId": "AccountsController_getAccount",
         "parameters": [],
         "responses": {
           "200": {
@@ -974,19 +973,19 @@
             "description": "Аккаунт не найден"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить информацию об аккаунте",
+        "tags": [
+          "Аккаунт"
         ]
       },
       "patch": {
-        "operationId": "AccountsController_updateAccount",
-        "summary": "Обновить информацию об аккаунте",
         "description": "Частичное обновление профиля аккаунта. Изменяемые поля: `name` (имя пользователя), `timezone` (часовой пояс для отображения времени в уведомлениях и PDF-отчётах по инцидентам) и `is_ai_assistant_enabled` (показывать ли чат с AI-ассистентом в панели). Передавайте только те поля, которые действительно меняются — остальные останутся как есть.",
+        "operationId": "AccountsController_updateAccount",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1013,21 +1012,21 @@
             "description": "Аккаунт не найден"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить информацию об аккаунте",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/billing/current-plan": {
       "get": {
-        "operationId": "BillingController_getCurrentPlan",
-        "summary": "Получить информацию о текущем тарифе аккаунта",
         "description": "Возвращает текущий тариф и его параметры: цена в месяц/год, объект `features` со всеми лимитами (`servers_limit`, `status_pages_limit`, `incident_retention_days`, `dns_history_retention_days`, `min_check_interval_seconds`, помесячные лимиты на инцидент-отчёты и плановые работы) и флагами доступности (мониторинг SSL/домена/DNS/keyword/heartbeat, latency-alerts, сетевая диагностика, скриншоты, комментарии и PDF-отчёт по инциденту, вебхуки, кастомный домен/пароль/индексация/white-label для страниц статуса). Дополнительно: `valid_until` — окончание текущего платного периода, `current_billing_period` (`month`/`year`), `pending_plan` и `pending_plan_effective_at` — запланированный даунгрейд, если он есть. Перед вызовом «фичевых» эндпоинтов имеет смысл свериться с этими полями, чтобы не получить 403.",
+        "operationId": "BillingController_getCurrentPlan",
         "parameters": [],
         "responses": {
           "200": {
@@ -1041,21 +1040,21 @@
             }
           }
         },
-        "tags": [
-          "Биллинг"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить информацию о текущем тарифе аккаунта",
+        "tags": [
+          "Биллинг"
         ]
       }
     },
     "/v1/billing/plans": {
       "get": {
-        "operationId": "BillingController_getPublicPlans",
-        "summary": "Получить список публичных тарифов",
         "description": "Возвращает каталог публичных тарифов Statuser с ценами, лимитами и доступными фичами. Используется на страницах с тарифной сеткой и для интеграций, которые подбирают подходящий план по потребностям клиента. Не требует авторизации.",
+        "operationId": "BillingController_getPublicPlans",
         "parameters": [],
         "responses": {
           "200": {
@@ -1072,6 +1071,7 @@
             }
           }
         },
+        "summary": "Получить список публичных тарифов",
         "tags": [
           "Биллинг"
         ]
@@ -1079,9 +1079,8 @@
     },
     "/v1/billing/call-packs": {
       "get": {
-        "operationId": "CallPacksController_getCallPacks",
-        "summary": "Получить пакеты звонков в продаже",
         "description": "Пакеты звонков при сбоях: сколько звонков, цена и срок действия. Купить пакет можно в панели, на тарифах Pro и Team.",
+        "operationId": "CallPacksController_getCallPacks",
         "parameters": [],
         "responses": {
           "200": {
@@ -1098,21 +1097,21 @@
             }
           }
         },
-        "tags": [
-          "Биллинг"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить пакеты звонков в продаже",
+        "tags": [
+          "Биллинг"
         ]
       }
     },
     "/v1/billing/call-balance": {
       "get": {
-        "operationId": "CallPacksController_getCallBalance",
-        "summary": "Получить остаток звонков",
         "description": "Сколько звонков при сбоях осталось у аккаунта и до какого числа они действуют. Звонки кончатся — при сбоях звонить перестанем, остальные уведомления продолжат приходить.",
+        "operationId": "CallPacksController_getCallBalance",
         "parameters": [],
         "responses": {
           "200": {
@@ -1126,21 +1125,21 @@
             }
           }
         },
-        "tags": [
-          "Биллинг"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить остаток звонков",
+        "tags": [
+          "Биллинг"
         ]
       }
     },
     "/v1/projects": {
       "get": {
-        "operationId": "ProjectsController_getProjects",
-        "summary": "Получить список проектов",
         "description": "Возвращает проекты аккаунта. Проект — область, которой принадлежат серверы, страницы статуса и настройки уведомлений по мониторингу; каналы уведомлений, биллинг и API-ключи общие для всего аккаунта. Первым идёт самый старый проект — в него попадает всё, что создано без явного указания проекта.",
+        "operationId": "ProjectsController_getProjects",
         "parameters": [],
         "responses": {
           "200": {
@@ -1157,19 +1156,19 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить список проектов",
+        "tags": [
+          "Проекты"
         ]
       },
       "post": {
-        "operationId": "ProjectsController_createProject",
-        "summary": "Создать проект",
         "description": "Создаёт проект. Число проектов ограничено тарифом (`projects_limit`), при исчерпании — 403 `project_quota_exceeded`. Лимиты серверов и страниц статуса при этом считаются по аккаунту целиком: новый проект не добавляет ни того, ни другого. Иконка загружается отдельным запросом, до тех пор `avatar_url` пустой и панель рисует градиент, вычисленный из `id`.",
+        "operationId": "ProjectsController_createProject",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1193,21 +1192,21 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать проект",
+        "tags": [
+          "Проекты"
         ]
       }
     },
     "/v1/projects/order": {
       "patch": {
-        "operationId": "ProjectsController_reorderProjects",
-        "summary": "Изменить порядок проектов",
         "description": "Задаёт порядок, в котором проекты показываются в панели. Принимается полный список проектов аккаунта — каждый ровно один раз. На доставку и на то, куда попадает запись без `project_id`, порядок не влияет: за это по-прежнему отвечает самый старый проект.",
+        "operationId": "ProjectsController_reorderProjects",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1234,21 +1233,21 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить порядок проектов",
+        "tags": [
+          "Проекты"
         ]
       }
     },
     "/v1/projects/{id}": {
       "patch": {
-        "operationId": "ProjectsController_updateProject",
-        "summary": "Изменить проект",
         "description": "Меняет название проекта. Непереданное поле остаётся прежним.",
+        "operationId": "ProjectsController_updateProject",
         "parameters": [
           {
             "name": "id",
@@ -1281,19 +1280,19 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить проект",
+        "tags": [
+          "Проекты"
         ]
       },
       "delete": {
-        "operationId": "ProjectsController_deleteProject",
-        "summary": "Удалить проект",
         "description": "Удаляет проект вместе с его настройками уведомлений: правилами, тумблерами каналов и подписками вебхуков на события мониторинга. Серверы и страницы статуса не удаляются, а переезжают в проект из `move_to_project_id` — и начинают жить по ЕГО настройкам уведомлений. Без `move_to_project_id` непустой проект не удаляется — 409 `project_not_empty`. Последний проект аккаунта удалить нельзя — 409 `project_last_not_deletable`.",
+        "operationId": "ProjectsController_deleteProject",
         "parameters": [
           {
             "name": "id",
@@ -1318,21 +1317,21 @@
             "description": "Проект удалён"
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить проект",
+        "tags": [
+          "Проекты"
         ]
       }
     },
     "/v1/maintenance-windows": {
       "get": {
-        "operationId": "MaintenanceWindowsController_list",
-        "summary": "Получить окна обслуживания",
         "description": "Окно обслуживания — время, когда о сбоях выбранных серверов не приходят уведомления: плановые работы, ночной бэкап, выкатка. Если к концу окна сервер всё ещё недоступен, уведомление придёт сразу после него.",
+        "operationId": "MaintenanceWindowsController_list",
         "parameters": [
           {
             "name": "project_id",
@@ -1373,19 +1372,19 @@
             }
           }
         },
-        "tags": [
-          "Окна обслуживания"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить окна обслуживания",
+        "tags": [
+          "Окна обслуживания"
         ]
       },
       "post": {
-        "operationId": "MaintenanceWindowsController_create",
-        "summary": "Создать окно обслуживания",
         "description": "Разовое окно или повторяющееся (`recurrence`): каждый день, по дням недели или каждый месяц. Повторы считаются в поясе `timezone`. Серверы окна — серверы его проекта.",
+        "operationId": "MaintenanceWindowsController_create",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1409,20 +1408,20 @@
             }
           }
         },
-        "tags": [
-          "Окна обслуживания"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать окно обслуживания",
+        "tags": [
+          "Окна обслуживания"
         ]
       }
     },
     "/v1/maintenance-windows/{id}": {
       "get": {
         "operationId": "MaintenanceWindowsController_get",
-        "summary": "Получить окно обслуживания",
         "parameters": [
           {
             "name": "id",
@@ -1445,19 +1444,19 @@
             }
           }
         },
-        "tags": [
-          "Окна обслуживания"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить окно обслуживания",
+        "tags": [
+          "Окна обслуживания"
         ]
       },
       "patch": {
-        "operationId": "MaintenanceWindowsController_update",
-        "summary": "Изменить окно обслуживания",
         "description": "Непереданное поле не меняется. Новое расписание действует со следующего окна, идущее не прерывается; у идущего разового окна можно сдвинуть конец. Состав серверов меняется сразу.",
+        "operationId": "MaintenanceWindowsController_update",
         "parameters": [
           {
             "name": "id",
@@ -1490,19 +1489,19 @@
             }
           }
         },
-        "tags": [
-          "Окна обслуживания"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить окно обслуживания",
+        "tags": [
+          "Окна обслуживания"
         ]
       },
       "delete": {
-        "operationId": "MaintenanceWindowsController_remove",
-        "summary": "Удалить окно обслуживания",
         "description": "Удаляет окно со всеми повторами. По серверу окна, который в этот момент недоступен, уведомление о сбое придёт сразу.",
+        "operationId": "MaintenanceWindowsController_remove",
         "parameters": [
           {
             "name": "id",
@@ -1518,21 +1517,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Окна обслуживания"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить окно обслуживания",
+        "tags": [
+          "Окна обслуживания"
         ]
       }
     },
     "/v1/maintenance-windows/{id}/end-now": {
       "post": {
-        "operationId": "MaintenanceWindowsController_endNow",
-        "summary": "Завершить идущее окно обслуживания",
         "description": "Завершает окно, идущее сейчас; следующие повторы остаются. По серверу, который в этот момент недоступен, уведомление о сбое придёт сразу.",
+        "operationId": "MaintenanceWindowsController_endNow",
         "parameters": [
           {
             "name": "id",
@@ -1555,21 +1554,21 @@
             }
           }
         },
-        "tags": [
-          "Окна обслуживания"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Завершить идущее окно обслуживания",
+        "tags": [
+          "Окна обслуживания"
         ]
       }
     },
     "/v1/projects/{projectId}/channels": {
       "get": {
-        "operationId": "ProjectChannelsController_getChannels",
-        "summary": "Каналы аккаунта и их состояние в проекте",
         "description": "Возвращает каналы уведомлений аккаунта (подтверждённые адреса, привязки Телеграма и MAX, рабочие чаты) с признаком, пользуется ли ими этот проект. Канал подключается один раз на аккаунт — здесь он только включается и выключается. Уведомления о мониторинге уходят только во включённые каналы; события аккаунта (счета, безопасность, вход) приходят во все, независимо от проекта. Вебхуки в список не входят: у них своя модель — подписка хранит и проект, и тип события, поэтому тумблера «включён в проекте» у них нет. Чтобы собрать полную картину доставки проекта, возьмите вебхуки из `GET /v1/webhooks` и отберите те, у кого этот проект есть в `project_ids`.",
+        "operationId": "ProjectChannelsController_getChannels",
         "parameters": [
           {
             "name": "projectId",
@@ -1595,19 +1594,19 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Каналы аккаунта и их состояние в проекте",
+        "tags": [
+          "Проекты"
         ]
       },
       "patch": {
-        "operationId": "ProjectChannelsController_updateChannel",
-        "summary": "Включить или выключить канал в проекте",
         "description": "Включает или выключает канал аккаунта для этого проекта. Сам канал остаётся подключённым к аккаунту и продолжает получать события аккаунта. Возвращает обновлённый список каналов проекта.",
+        "operationId": "ProjectChannelsController_updateChannel",
         "parameters": [
           {
             "name": "projectId",
@@ -1643,21 +1642,21 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Включить или выключить канал в проекте",
+        "tags": [
+          "Проекты"
         ]
       }
     },
     "/v1/project-channels": {
       "get": {
-        "operationId": "ChannelProjectsController_list",
-        "summary": "Каналы аккаунта и проекты, в которых они включены",
         "description": "Возвращает каналы уведомлений аккаунта (подтверждённые адреса, привязки Телеграма и MAX, рабочие чаты) и для каждого — проекты, уведомления о мониторинге которых в него уходят. Включить или выключить канал в проекте — `PATCH /v1/projects/{projectId}/channels`. Вебхуков в списке нет: их проекты — поле `project_ids` в `GET /v1/webhooks`.",
+        "operationId": "ChannelProjectsController_list",
         "parameters": [],
         "responses": {
           "200": {
@@ -1674,21 +1673,21 @@
             }
           }
         },
-        "tags": [
-          "Проекты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Каналы аккаунта и проекты, в которых они включены",
+        "tags": [
+          "Проекты"
         ]
       }
     },
     "/v1/chat-webhooks": {
       "get": {
-        "operationId": "ChatWebhookController_list",
-        "summary": "Подключённые рабочие чаты",
         "description": "Возвращает рабочие чаты аккаунта — Mattermost, Rocket.Chat, Пачку, Discord и Slack, подключённые через их входящие вебхуки. Какие события уходят в чат, задают правила уведомлений (`GET /v1/notification-rules`, колонка с именем чата), а в каких проектах он включён — `GET /v1/projects/{projectId}/channels`.",
+        "operationId": "ChatWebhookController_list",
         "parameters": [],
         "responses": {
           "200": {
@@ -1705,19 +1704,19 @@
             }
           }
         },
-        "tags": [
-          "Рабочие чаты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Подключённые рабочие чаты",
+        "tags": [
+          "Рабочие чаты"
         ]
       },
       "post": {
-        "operationId": "ChatWebhookController_create",
-        "summary": "Подключить рабочий чат",
         "description": "Подключает Mattermost, Rocket.Chat, Пачку, Discord или Slack по адресу входящего вебхука, созданного в самом чате. Для Slack адрес — `https://hooks.slack.com/services/…`, другой отклоняется с `chat_webhook_url_provider_mismatch` (400). Сразу после подключения в чат уходят уведомления по правилам уведомлений; канал включён в самом старом проекте и выключен в остальных — включить его в других проектах можно через `PATCH /v1/projects/{projectId}/channels` с `type: chat_webhook`. Требует тарифа с включёнными вебхук-уведомлениями (`webhook_notifications_enabled`).",
+        "operationId": "ChatWebhookController_create",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1741,21 +1740,21 @@
             }
           }
         },
-        "tags": [
-          "Рабочие чаты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Подключить рабочий чат",
+        "tags": [
+          "Рабочие чаты"
         ]
       }
     },
     "/v1/chat-webhooks/{id}": {
       "patch": {
-        "operationId": "ChatWebhookController_update",
-        "summary": "Изменить подключение рабочего чата",
         "description": "Меняет подпись или адрес входящего вебхука. Передавайте только меняющиеся поля. Чат (`provider`) не меняется — для другого чата заведите новое подключение.",
+        "operationId": "ChatWebhookController_update",
         "parameters": [
           {
             "name": "id",
@@ -1788,19 +1787,19 @@
             }
           }
         },
-        "tags": [
-          "Рабочие чаты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить подключение рабочего чата",
+        "tags": [
+          "Рабочие чаты"
         ]
       },
       "delete": {
-        "operationId": "ChatWebhookController_remove",
-        "summary": "Отключить рабочий чат",
         "description": "Statuser перестаёт отправлять уведомления в этот чат. Сам входящий вебхук остаётся в настройках чата — удалите его там, если он больше не нужен.",
+        "operationId": "ChatWebhookController_remove",
         "parameters": [
           {
             "name": "id",
@@ -1816,21 +1815,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Рабочие чаты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отключить рабочий чат",
+        "tags": [
+          "Рабочие чаты"
         ]
       }
     },
     "/v1/chat-webhooks/test-notify": {
       "post": {
-        "operationId": "ChatWebhookController_sendTestToUrl",
-        "summary": "Отправить тестовое сообщение на адрес",
         "description": "Отправляет тестовое сообщение во входящий вебхук чата, не подключая его. Нужно, чтобы проверить адрес прямо в форме — до подключения. Если доставка не удалась — возвращается 502 с подробностями (`reason`, `chat_status`).",
+        "operationId": "ChatWebhookController_sendTestToUrl",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1850,21 +1849,21 @@
             "description": "Не удалось доставить сообщение"
           }
         },
-        "tags": [
-          "Рабочие чаты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовое сообщение на адрес",
+        "tags": [
+          "Рабочие чаты"
         ]
       }
     },
     "/v1/chat-webhooks/{id}/test-notify": {
       "post": {
-        "operationId": "ChatWebhookController_sendTest",
-        "summary": "Отправить тестовое сообщение в подключённый чат",
         "description": "Отправляет в чат тестовое сообщение. Если доставка не удалась — возвращается 502 с подробностями (`reason`, `chat_status`).",
+        "operationId": "ChatWebhookController_sendTest",
         "parameters": [
           {
             "name": "id",
@@ -1883,21 +1882,21 @@
             "description": "Не удалось доставить сообщение"
           }
         },
-        "tags": [
-          "Рабочие чаты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовое сообщение в подключённый чат",
+        "tags": [
+          "Рабочие чаты"
         ]
       }
     },
     "/v1/notification-rules": {
       "get": {
-        "operationId": "NotificationRuleController_getNotificationRules",
-        "summary": "Получить правила уведомлений для аккаунта",
         "description": "Возвращает текущую матрицу правил уведомлений: по каждому типу подписки (`service_alerts`, `ssl_alerts`, `domain_alerts`, `dns_alerts`, `weekly_reports`, `updates`, `billing_alerts`, `holiday_mode`, `api_key_alerts`, `security_alerts`, `ideas`) — три булевых флага `email` / `telegram` / `max`, включён ли соответствующий канал для этого типа. Вебхуки в этой матрице не участвуют — они конфигурируются собственным полем `subscriptions` на самом вебхуке. Внутренние/служебные типы уведомлений в публичный ответ не попадают. Поле `scope` у каждого правила говорит, к чему относится настройка: `project` — к запрошенному проекту (падения, SSL, домены, DNS, реестры блокировок, недельные отчёты), `account` — ко всему аккаунту. Параметр `project_id` выбирает проект; без него берётся самый старый проект аккаунта.",
+        "operationId": "NotificationRuleController_getNotificationRules",
         "parameters": [
           {
             "name": "project_id",
@@ -1924,19 +1923,19 @@
             }
           }
         },
-        "tags": [
-          "Уведомления"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить правила уведомлений для аккаунта",
+        "tags": [
+          "Уведомления"
         ]
       },
       "patch": {
-        "operationId": "NotificationRuleController_createOrUpdateNotificationRule",
-        "summary": "Обновить правило уведомлений для аккаунта",
         "description": "Создаёт или обновляет правило для одного типа подписки (`type`): включает/выключает каналы `email`, `telegram`, `max` (отдельные id адресов/чатов выбирать не нужно — это глобальный on/off на канал-тип). Возвращает обновлённый полный список правил (без внутренних/служебных типов). У типов про мониторинг настройка принадлежит проекту — он задаётся полем `project_id`, без него берётся самый старый проект аккаунта; у остальных типов поле игнорируется. Подписки конкретных вебхуков здесь не настраиваются — для них используйте `PATCH /v1/webhooks/{id}`.",
+        "operationId": "NotificationRuleController_createOrUpdateNotificationRule",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1963,21 +1962,21 @@
             }
           }
         },
-        "tags": [
-          "Уведомления"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить правило уведомлений для аккаунта",
+        "tags": [
+          "Уведомления"
         ]
       }
     },
     "/v1/webhooks": {
       "get": {
-        "operationId": "WebhookController_list",
-        "summary": "Получить список вебхуков аккаунта",
         "description": "Возвращает все настроенные вебхуки аккаунта: имя, URL получателя, проекты (`project_ids`) и набор подписок (`subscriptions`) — типов событий, которые в этот вебхук отправляются (`service_alerts`, `ssl_alerts`, `domain_alerts`, `dns_alerts`, `weekly_reports`, `updates`, `billing_alerts`, `holiday_mode`, `api_key_alerts`, `security_alerts`, `ideas`). Секрет, заданный при создании, обратно из API не возвращается.",
+        "operationId": "WebhookController_list",
         "parameters": [],
         "responses": {
           "200": {
@@ -1994,19 +1993,19 @@
             }
           }
         },
-        "tags": [
-          "Вебхуки"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить список вебхуков аккаунта",
+        "tags": [
+          "Вебхуки"
         ]
       },
       "post": {
-        "operationId": "WebhookController_create",
-        "summary": "Создать вебхук",
         "description": "Регистрирует новый вебхук-эндпоинт, в который Statuser будет отправлять события выбранных типов (`subscriptions`). Обязательные поля: имя, URL, набор подписок. События мониторинга уходят из проектов, перечисленных в `project_ids`; без этого поля — из самого старого проекта. События аккаунта (счета, безопасность, ключи) приходят всегда. Опционально можно задать секрет — тогда Statuser подписывает payload, а приёмная сторона проверяет подпись, чтобы убедиться, что запрос действительно от Statuser. Требует тарифа с включёнными вебхук-уведомлениями (`webhook_notifications_enabled`).",
+        "operationId": "WebhookController_create",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2030,21 +2029,21 @@
             }
           }
         },
-        "tags": [
-          "Вебхуки"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать вебхук",
+        "tags": [
+          "Вебхуки"
         ]
       }
     },
     "/v1/webhooks/{id}": {
       "patch": {
-        "operationId": "WebhookController_update",
-        "summary": "Обновить вебхук",
         "description": "Частичное обновление существующего вебхука: можно изменить имя, URL, секрет, набор подписок (`subscriptions`) и набор проектов (`project_ids`). Передавайте только меняющиеся поля. Чтобы убрать секрет, передайте `secret: null`. После изменения секрета подписи начинают считаться с новым значением — убедитесь, что приёмная сторона обновлена.",
+        "operationId": "WebhookController_update",
         "parameters": [
           {
             "name": "id",
@@ -2077,19 +2076,19 @@
             }
           }
         },
-        "tags": [
-          "Вебхуки"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить вебхук",
+        "tags": [
+          "Вебхуки"
         ]
       },
       "delete": {
-        "operationId": "WebhookController_remove",
-        "summary": "Удалить вебхук",
         "description": "Удаляет вебхук-эндпоинт. Statuser перестанет отправлять в него события. Если хочется временно остановить только часть событий, не удаляя вебхук целиком, — обновите его через `PATCH /v1/webhooks/{id}`, оставив в `subscriptions` только нужные типы.",
+        "operationId": "WebhookController_remove",
         "parameters": [
           {
             "name": "id",
@@ -2105,21 +2104,21 @@
             "description": "Вебхук успешно удалён"
           }
         },
-        "tags": [
-          "Вебхуки"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить вебхук",
+        "tags": [
+          "Вебхуки"
         ]
       }
     },
     "/v1/webhooks/test-notify": {
       "post": {
-        "operationId": "WebhookController_sendTestToUrl",
-        "summary": "Отправить тестовый запрос на адрес",
         "description": "Отправляет тестовый payload на указанный URL, не создавая вебхук. Нужно, чтобы проверить приёмник прямо в форме — до сохранения. Секрет необязателен: с ним запрос уходит подписанным, без него — нет. Если доставка не удалась — возвращается 502 с подробностями (`reason`, `webhook_status`), как и у теста сохранённого вебхука.",
+        "operationId": "WebhookController_sendTestToUrl",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2139,21 +2138,21 @@
             "description": "Не удалось доставить тестовый вебхук"
           }
         },
-        "tags": [
-          "Вебхуки"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовый запрос на адрес",
+        "tags": [
+          "Вебхуки"
         ]
       }
     },
     "/v1/webhooks/{id}/test-notify": {
       "post": {
-        "operationId": "WebhookController_sendTest",
-        "summary": "Отправить тестовый запрос в вебхук",
         "description": "Отправляет в вебхук тестовый payload (с пометкой, что это тест), чтобы проверить доступность, корректность подписи и обработку на стороне приёмника. Если доставка не удалась — возвращается 502 с подробностями (`reason`, `webhook_status`), что удобно для дебага интеграции.",
+        "operationId": "WebhookController_sendTest",
         "parameters": [
           {
             "name": "id",
@@ -2187,21 +2186,21 @@
             }
           }
         },
-        "tags": [
-          "Вебхуки"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовый запрос в вебхук",
+        "tags": [
+          "Вебхуки"
         ]
       }
     },
     "/v1/max/links": {
       "get": {
-        "operationId": "MaxClientController_linkAccount",
-        "summary": "Получить ссылку для привязки аккаунта MAX",
         "description": "Возвращает пару deeplink-ссылок на бота: `link_user` — для привязки личного MAX-аккаунта (открыть в личном чате с ботом), `link_group` — для привязки группового чата (добавить бота в группу и нажать ссылку). После подтверждения MAX-аккаунт/чат станет доступен как канал доставки уведомлений и появится в `GET /v1/max/linked`. Повторный вызов до завершения привязки идемпотентен — возвращает те же ссылки.",
+        "operationId": "MaxClientController_linkAccount",
         "parameters": [],
         "responses": {
           "200": {
@@ -2215,21 +2214,21 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить ссылку для привязки аккаунта MAX",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/max/linked": {
       "get": {
-        "operationId": "MaxClientController_getLinkedAccounts",
-        "summary": "Получить список привязанных MAX аккаунтов",
         "description": "Возвращает все аккаунты/групповые чаты MAX, привязанные к данному аккаунту Statuser, со статусом и флагом «используется для 2FA». Эти аккаунты доступны как канал доставки в правилах уведомлений.",
+        "operationId": "MaxClientController_getLinkedAccounts",
         "parameters": [],
         "responses": {
           "200": {
@@ -2246,21 +2245,21 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить список привязанных MAX аккаунтов",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/max/unlink": {
       "delete": {
-        "operationId": "MaxClientController_unlinkAccount",
-        "summary": "Отвязать MAX аккаунт",
         "description": "Отвязывает MAX-аккаунт от аккаунта Statuser. Уведомления в этот канал больше отправляться не будут; правила уведомлений перестанут его учитывать. Если отвязываемый аккаунт был выбран как канал 2FA, его роль второго фактора снимается автоматически — но если других каналов 2FA нет, рекомендуется заранее переключить второй фактор через `PATCH /v1/max/2fa-account` или эквивалентный telegram-эндпоинт.",
+        "operationId": "MaxClientController_unlinkAccount",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2284,21 +2283,21 @@
             "description": "Аккаунт MAX успешно отвязан"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отвязать MAX аккаунт",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/max/linked/{id}/test-notify": {
       "post": {
-        "operationId": "MaxClientController_sendTest",
-        "summary": "Отправить тестовое сообщение в привязанный чат MAX",
         "description": "Отправляет в привязанный MAX-аккаунт или группу тестовое сообщение. `id` — поле `id` из ответа `GET /v1/max/linked`. Правила уведомлений и настройки проектов на тест не влияют — проверяется сам чат. Тест уходит и в чат с непустым `disabled_reason`: удачная отправка очищает это поле, и уведомления снова уходят в чат. Если MAX отказал в доставке, возвращается его код ошибки (`max_bot_blocked_by_user`, `max_chat_not_found`); прочие неудачи доставки — 502.",
+        "operationId": "MaxClientController_sendTest",
         "parameters": [
           {
             "name": "id",
@@ -2320,21 +2319,21 @@
             "description": "Сообщение не доставлено"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовое сообщение в привязанный чат MAX",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/max/2fa-account": {
       "patch": {
-        "operationId": "MaxClientController_update2faAccount",
-        "summary": "Изменить используемый для 2fa MAX аккаунт",
         "description": "Переназначает, в какой привязанный MAX-аккаунт уходят коды подтверждения второго фактора. Должен быть один из уже привязанных к аккаунту MAX-ов. Полезно, если основной мессенджер недоступен и нужно временно переключить 2FA на другой канал.",
+        "operationId": "MaxClientController_update2faAccount",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2351,21 +2350,21 @@
             "description": "Изменяет используемый для 2fa MAX аккаунт"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить используемый для 2fa MAX аккаунт",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/notification-emails": {
       "get": {
-        "operationId": "NotificationEmailsController_list",
-        "summary": "Получить список емейл для уведомлений",
         "description": "Возвращает все email-адреса, добавленные на аккаунт для получения уведомлений, со статусом подтверждения. Уведомления уходят только на подтверждённые адреса — неподтверждённые видны в списке для UX, но фактически не используются.",
+        "operationId": "NotificationEmailsController_list",
         "parameters": [],
         "responses": {
           "200": {
@@ -2382,19 +2381,19 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить список емейл для уведомлений",
+        "tags": [
+          "Аккаунт"
         ]
       },
       "post": {
-        "operationId": "NotificationEmailsController_add",
-        "summary": "Добавить емейл для уведомлений (отправит письмо с кодом)",
         "description": "Регистрирует новый email-адрес для получения уведомлений и сразу отправляет на него письмо с кодом подтверждения. Адрес становится использующимся в правилах уведомлений только после подтверждения через `POST /v1/notification-emails/{id}/confirm`. Если адрес уже подтверждён на этом аккаунте — 409; если за коротким окном уже отправлялся код для этого адреса — 429; если достигнут общий лимит email-каналов аккаунта — 403.",
+        "operationId": "NotificationEmailsController_add",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2418,21 +2417,21 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Добавить емейл для уведомлений (отправит письмо с кодом)",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/notification-emails/{id}/confirm": {
       "post": {
-        "operationId": "NotificationEmailsController_confirm",
-        "summary": "Подтвердить емейл кодом из письма",
         "description": "Завершает процесс верификации email-адреса: проверяет код из подтверждающего письма и помечает адрес как подтверждённый. Неверный, истёкший или исчерпанный по числу попыток код возвращает 403; в этом случае текущий код инвалидируется и нужно запросить новый через `POST /v1/notification-emails/{id}/resend`.",
+        "operationId": "NotificationEmailsController_confirm",
         "parameters": [
           {
             "name": "id",
@@ -2468,21 +2467,21 @@
             "description": "Неверный или истекший код"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Подтвердить емейл кодом из письма",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/notification-emails/{id}/resend": {
       "post": {
-        "operationId": "NotificationEmailsController_resend",
-        "summary": "Повторно отправить код подтверждения",
         "description": "Повторно отправляет письмо с кодом подтверждения на ещё не подтверждённый email. Используется, если первое письмо потеряно или код просрочен. Если адрес уже подтверждён — возвращается 409; если повторная отправка идёт слишком часто — 429 (нужно подождать окончания cooldown).",
+        "operationId": "NotificationEmailsController_resend",
         "parameters": [
           {
             "name": "id",
@@ -2501,21 +2500,21 @@
             "description": "Емейл не найден"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Повторно отправить код подтверждения",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/notification-emails/{id}/test-notify": {
       "post": {
-        "operationId": "NotificationEmailsController_sendTest",
-        "summary": "Отправить тестовое письмо на адрес",
         "description": "Отправляет на подтверждённый адрес тестовое письмо. Правила уведомлений и настройки проектов на тест не влияют — проверяется сам адрес. Если адрес ещё не подтверждён или отключён после ошибок доставки — возвращается 409; если тестовое письмо на этот адрес уходило меньше минуты назад — 429; если письмо не удалось отправить — 502.",
+        "operationId": "NotificationEmailsController_sendTest",
         "parameters": [
           {
             "name": "id",
@@ -2543,21 +2542,21 @@
             "description": "Письмо не удалось отправить"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Отправить тестовое письмо на адрес",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/notification-emails/{id}": {
       "delete": {
-        "operationId": "NotificationEmailsController_remove",
-        "summary": "Удалить емейл из списка уведомлений",
         "description": "Удаляет email-адрес из списка получателей уведомлений. Все правила уведомлений, ссылавшиеся на этот адрес, перестанут отправлять на него письма. Операция необратима — для повторного использования адрес придётся добавить и подтвердить заново.",
+        "operationId": "NotificationEmailsController_remove",
         "parameters": [
           {
             "name": "id",
@@ -2576,21 +2575,21 @@
             "description": "Емейл не найден"
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить емейл из списка уведомлений",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/holiday-mode": {
       "get": {
-        "operationId": "HolidayModeController_getHolidayMode",
-        "summary": "Получить статус режима отпуска",
         "description": "Возвращает текущее состояние режима отпуска: если он активен — поле `holiday_until` содержит дату-время окончания, иначе `null`. Пока режим активен, Statuser не присылает уведомления об инцидентах — полезно на выходных, в отпуске и на праздниках, когда не хочется получать алёрты лично.",
+        "operationId": "HolidayModeController_getHolidayMode",
         "parameters": [],
         "responses": {
           "200": {
@@ -2604,19 +2603,19 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить статус режима отпуска",
+        "tags": [
+          "Аккаунт"
         ]
       },
       "post": {
-        "operationId": "HolidayModeController_setHolidayMode",
-        "summary": "Изменить статус режима отпуска",
         "description": "Включает режим отпуска до указанной даты (`holiday_until` в ISO 8601) или отключает его, если передан `null`. Во время активного режима персональные уведомления об инцидентах не отправляются, но проверки серверов продолжают идти, и инциденты создаются как обычно — их можно посмотреть постфактум.",
+        "operationId": "HolidayModeController_setHolidayMode",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2640,21 +2639,21 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить статус режима отпуска",
+        "tags": [
+          "Аккаунт"
         ]
       }
     },
     "/v1/status-pages/check-slug/{slug}": {
       "get": {
-        "operationId": "StatusPagesController_checkSlug",
-        "summary": "Проверить, свободен ли путь",
         "description": "Возвращает `{ available: boolean }` — занят ли указанный slug другой страницей статуса в системе. Используется перед созданием/переименованием страницы, чтобы дать пользователю мгновенную обратную связь до отправки формы.",
+        "operationId": "StatusPagesController_checkSlug",
         "parameters": [
           {
             "name": "slug",
@@ -2677,21 +2676,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Проверить, свободен ли путь",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/check-domain/{domain}": {
       "get": {
-        "operationId": "StatusPagesController_checkDomain",
-        "summary": "Проверить, свободен ли домен",
         "description": "Проверяет, не занят ли указанный кастомный домен другой страницей статуса, и одновременно проверяет, корректно ли настроен CNAME у этого домена (поле `cname_valid`). Удобно использовать перед привязкой кастомного домена к странице, чтобы помочь пользователю отладить DNS до сохранения настроек.",
+        "operationId": "StatusPagesController_checkDomain",
         "parameters": [
           {
             "name": "domain",
@@ -2714,21 +2713,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Проверить, свободен ли домен",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/upload-url": {
       "post": {
-        "operationId": "StatusPagesController_getUploadUrl",
-        "summary": "Получить ссылку для загрузки логотипа или фавикона",
         "description": "Возвращает временную ссылку (`uploadUrl`) для прямого `PUT`-аплоада изображения (логотип или фавикон), а также итоговый публичный URL (`fileUrl`). Тип изображения указывается в теле через `type`. После успешной загрузки полученный `fileUrl` передаётся в `logo_url` / `favicon_url` при `PATCH /v1/status-pages/{id}`.",
+        "operationId": "StatusPagesController_getUploadUrl",
         "parameters": [
           {
             "name": "id",
@@ -2761,21 +2760,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить ссылку для загрузки логотипа или фавикона",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages": {
       "get": {
-        "operationId": "StatusPagesController_getAccountStatusPages",
-        "summary": "Получить все страницы статуса на аккаунте",
         "description": "Возвращает список всех страниц статуса аккаунта со всеми настройками: домен/slug, группы и привязанные серверы, тема, white-label, защита паролем и т.д. Используется для админ-дашбордов и интеграций, которым нужно увидеть все публичные страницы клиента сразу.",
+        "operationId": "StatusPagesController_getAccountStatusPages",
         "parameters": [
           {
             "name": "project_id",
@@ -2802,19 +2801,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить все страницы статуса на аккаунте",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "post": {
-        "operationId": "StatusPagesController_createStatusPage",
-        "summary": "Создать новую страницу статуса",
         "description": "Создаёт публичную страницу статуса со списком серверов и инцидентов. Если `slug` не передан — генерируется случайный. Кастомный домен, защита паролем, отключение индексации, white-label, расширенный таймлайн и кастомный `minimum_incident_duration` валидируются по фичам тарифа. Учитывается лимит страниц на аккаунте (`status_pages_limit`): при превышении возвращается 403.",
+        "operationId": "StatusPagesController_createStatusPage",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2841,21 +2840,21 @@
             "description": "Страница не найдена"
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать новую страницу статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}": {
       "get": {
-        "operationId": "StatusPagesController_getOneStatusPage",
-        "summary": "Получить страницу статуса",
         "description": "Возвращает полную конфигурацию одной страницы статуса по `id`: настройки, группы, привязанные серверы и кастомные домены. Не используется для публичного отображения страницы конечному пользователю — это эндпоинт для управления.",
+        "operationId": "StatusPagesController_getOneStatusPage",
         "parameters": [
           {
             "name": "id",
@@ -2881,19 +2880,19 @@
             "description": "Страница не найдена"
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить страницу статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "delete": {
-        "operationId": "StatusPagesController_deleteStatusPage",
-        "summary": "Удалить страницу статуса",
         "description": "Полностью удаляет страницу статуса вместе с её настройками, группами и привязкой кастомного домена. Операция необратима. Если страницу нужно временно скрыть от публики, лучше использовать `PATCH /v1/status-pages/{id}/unpublished` — это не удаляет конфигурацию.",
+        "operationId": "StatusPagesController_deleteStatusPage",
         "parameters": [
           {
             "name": "id",
@@ -2912,19 +2911,19 @@
             "description": "Страница не найдена"
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить страницу статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "patch": {
-        "operationId": "StatusPagesController_updateServer",
-        "summary": "Обновить страницу статуса",
         "description": "Частичное обновление настроек страницы статуса: название, slug, описание, ссылки на лого/favicon, кастомный домен, тема, временная зона, точность uptime, защита паролем, white-label, индексация, длительность таймлайна и порог отображения инцидентов. Передавайте только меняющиеся поля. Конфликты по slug/домену → 409, недоступность фич тарифа (кастомный домен, защита паролем, отключение индексации, white-label, расширенный таймлайн, кастомный `minimum_incident_duration`) → 403. Поле `project_id` переносит страницу в другой проект.",
+        "operationId": "StatusPagesController_updateServer",
         "parameters": [
           {
             "name": "id",
@@ -2960,21 +2959,21 @@
             "description": "Страница не найдена"
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить страницу статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/servers": {
       "patch": {
-        "operationId": "StatusPagesController_updateGroupsAndServers",
-        "summary": "Обновить группы и серверы на странице статуса",
         "description": "Полностью заменяет структуру групп и список отображаемых серверов на странице (idempotent replace, не merge). Передавайте актуальный финальный набор групп со всеми вложенными `server_id`-ами в нужном порядке — отсутствующие в payload группы и серверы будут удалены со страницы.",
+        "operationId": "StatusPagesController_updateGroupsAndServers",
         "parameters": [
           {
             "name": "id",
@@ -3013,21 +3012,21 @@
             "description": "Страница не найдена"
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить группы и серверы на странице статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/{action}": {
       "patch": {
-        "operationId": "StatusPagesController_updateStatusPagePublishedStatus",
-        "summary": "Опубликовать или снять с публикации страницу статуса",
         "description": "Меняет видимость страницы для конечных пользователей без удаления её настроек: `action = published` делает страницу доступной по slug/домену, `unpublished` — скрывает её. Подходит для «черновых» страниц, которые временно не нужно показывать публике.",
+        "operationId": "StatusPagesController_updateStatusPagePublishedStatus",
         "parameters": [
           {
             "name": "id",
@@ -3066,21 +3065,21 @@
             "description": "Страница не найдена"
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Опубликовать или снять с публикации страницу статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/incident-reports": {
       "get": {
-        "operationId": "StatusPageIncidentReportsController_getReports",
-        "summary": "Получить отчёты инцидентов для страницы статуса",
         "description": "Возвращает список инцидент-отчётов, опубликованных на странице статуса: заголовок, текущий статус, привязанные серверы и хронологию обновлений (история сообщений). Используется для отображения публичной истории инцидентов и для админ-управления постмортемами на стороне клиента.",
+        "operationId": "StatusPageIncidentReportsController_getReports",
         "parameters": [
           {
             "name": "id",
@@ -3106,19 +3105,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить отчёты инцидентов для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "post": {
-        "operationId": "StatusPageIncidentReportsController_createReport",
-        "summary": "Создать отчёт по инциденту для страницы статуса",
         "description": "Публикует на странице статуса новый отчёт о текущем или прошедшем инциденте — со списком затронутых серверов, заголовком и первоначальным сообщением (initial update). Дальнейшие апдейты по ходу инцидента добавляются через `POST /v1/status-pages/{id}/incident-reports/{reportId}/updates`. Количество отчётов ограничено помесячной квотой тарифа (`status_page_incident_reports_per_month_limit`) — при превышении возвращается 403.",
+        "operationId": "StatusPageIncidentReportsController_createReport",
         "parameters": [
           {
             "name": "id",
@@ -3151,21 +3150,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать отчёт по инциденту для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/incident-reports/{reportId}": {
       "patch": {
-        "operationId": "StatusPageIncidentReportsController_updateReport",
-        "summary": "Обновить отчёт для страницы статуса",
         "description": "Редактирует поля самого отчёта (заголовок, статус, список затронутых серверов, время начала и т.д.) — это не добавление нового сообщения в таймлайн. Чтобы опубликовать новое сообщение по ходу инцидента, используйте `POST /v1/status-pages/{id}/incident-reports/{reportId}/updates`.",
+        "operationId": "StatusPageIncidentReportsController_updateReport",
         "parameters": [
           {
             "name": "id",
@@ -3206,19 +3205,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить отчёт для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "delete": {
-        "operationId": "StatusPageIncidentReportsController_deleteReport",
-        "summary": "Удалить отчёт по инциденту для страницы статуса",
         "description": "Полностью удаляет инцидент-отчёт со страницы статуса вместе со всеми его обновлениями. Операция необратима. Сами серверы и инциденты в Statuser при этом не затрагиваются — удаляется только публикация на странице.",
+        "operationId": "StatusPageIncidentReportsController_deleteReport",
         "parameters": [
           {
             "name": "id",
@@ -3242,21 +3241,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить отчёт по инциденту для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/incident-reports/{reportId}/updates": {
       "post": {
-        "operationId": "StatusPageIncidentReportsController_createReportUpdate",
-        "summary": "Добавить обновление в отчёт для страницы статуса",
         "description": "Добавляет новое сообщение в таймлайн отчёта об инциденте (обычно — смена статуса инцидента + текст: «Расследуем», «Идентифицировали причину», «Решено» и т.п.). Каждое обновление — отдельная запись со своим временем и статусом, она не перезаписывает предыдущие. Если задан явный `publish_date`, он не должен быть в будущем и не должен быть раньше времени начала отчёта — иначе 400.",
+        "operationId": "StatusPageIncidentReportsController_createReportUpdate",
         "parameters": [
           {
             "name": "id",
@@ -3297,21 +3296,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Добавить обновление в отчёт для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/incident-reports/{reportId}/updates/{updateId}": {
       "patch": {
-        "operationId": "StatusPageIncidentReportsController_updateReportUpdate",
-        "summary": "Обновить сообщение в отчёте для страницы статуса",
         "description": "Редактирует ранее опубликованное обновление в таймлайне отчёта (например, исправить опечатку или уточнить формулировку). Меняется само сообщение по `updateId`, остальной таймлайн не затрагивается.",
+        "operationId": "StatusPageIncidentReportsController_updateReportUpdate",
         "parameters": [
           {
             "name": "id",
@@ -3360,19 +3359,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить сообщение в отчёте для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "delete": {
-        "operationId": "StatusPageIncidentReportsController_deleteReportUpdate",
-        "summary": "Удалить сообщение из отчёта для страницы статуса",
         "description": "Удаляет одно конкретное обновление из таймлайна отчёта по `updateId`. Сам отчёт и остальные сообщения сохраняются. Первичное сообщение (initial update, созданное вместе с отчётом) удалить нельзя — попытка вернёт 400; чтобы убрать его, удаляйте весь отчёт целиком.",
+        "operationId": "StatusPageIncidentReportsController_deleteReportUpdate",
         "parameters": [
           {
             "name": "id",
@@ -3404,21 +3403,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить сообщение из отчёта для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/planned-maintenances": {
       "get": {
-        "operationId": "StatusPagePlannedMaintenancesController_getMaintenances",
-        "summary": "Получить плановые работы для страницы статуса",
         "description": "Возвращает все плановые работы (maintenance windows), опубликованные на странице статуса: заголовок, описание, окно времени `start_at`/`end_at`, затронутые серверы и хронологию апдейтов. Включает как ещё не наступившие, так и уже завершённые работы — фильтровать по времени надо на стороне клиента.",
+        "operationId": "StatusPagePlannedMaintenancesController_getMaintenances",
         "parameters": [
           {
             "name": "id",
@@ -3444,19 +3443,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить плановые работы для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "post": {
-        "operationId": "StatusPagePlannedMaintenancesController_createMaintenance",
-        "summary": "Создать плановые работы для страницы статуса",
         "description": "Анонсирует на странице статуса плановые работы: задаётся окно `start_at`/`end_at`, список затронутых серверов, заголовок и первичное сообщение (initial update). Когда работы начнутся/завершатся, добавляйте апдейты через `POST /v1/status-pages/{id}/planned-maintenances/{maintenanceId}/updates`. Количество записей о плановых работах ограничено помесячной квотой тарифа (`status_page_planned_maintenances_per_month_limit`) — при превышении возвращается 403.",
+        "operationId": "StatusPagePlannedMaintenancesController_createMaintenance",
         "parameters": [
           {
             "name": "id",
@@ -3489,21 +3488,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать плановые работы для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/planned-maintenances/{maintenanceId}": {
       "patch": {
-        "operationId": "StatusPagePlannedMaintenancesController_updateMaintenance",
-        "summary": "Обновить плановые работы для страницы статуса",
         "description": "Изменяет параметры самих плановых работ: окно времени, заголовок, описание, набор затронутых серверов. Это не добавление сообщения в таймлайн. Чтобы оповестить о ходе работ (начались, продлеваются, завершены) — используйте `POST .../updates`.",
+        "operationId": "StatusPagePlannedMaintenancesController_updateMaintenance",
         "parameters": [
           {
             "name": "id",
@@ -3544,19 +3543,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить плановые работы для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "delete": {
-        "operationId": "StatusPagePlannedMaintenancesController_deleteMaintenance",
-        "summary": "Удалить плановые работы для страницы статуса",
         "description": "Полностью удаляет запись о плановых работах со страницы статуса вместе со всеми её обновлениями. Операция необратима. Если работы просто отменяются, лучше опубликовать апдейт с пояснением, а не удалять запись — иначе у пользователей не останется истории.",
+        "operationId": "StatusPagePlannedMaintenancesController_deleteMaintenance",
         "parameters": [
           {
             "name": "id",
@@ -3580,21 +3579,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить плановые работы для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/planned-maintenances/{maintenanceId}/updates": {
       "post": {
-        "operationId": "StatusPagePlannedMaintenancesController_createMaintenanceUpdate",
-        "summary": "Добавить обновление в запись плановых работ для страницы статуса",
         "description": "Добавляет новое сообщение в таймлайн плановых работ: «начали», «прогресс», «завершены», «перенесены» и т.п. Каждое обновление сохраняется отдельной записью со своим временем — старые сообщения не перезаписываются. Если задан явный `publish_date`, он не должен быть в будущем и не должен быть раньше времени начала работ — иначе 400.",
+        "operationId": "StatusPagePlannedMaintenancesController_createMaintenanceUpdate",
         "parameters": [
           {
             "name": "id",
@@ -3635,21 +3634,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Добавить обновление в запись плановых работ для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/planned-maintenances/{maintenanceId}/updates/{updateId}": {
       "patch": {
-        "operationId": "StatusPagePlannedMaintenancesController_updateMaintenanceUpdate",
-        "summary": "Обновить сообщение в записи плановых работ для страницы статуса",
         "description": "Редактирует ранее опубликованное обновление в таймлайне плановых работ (например, исправить текст или статус). Меняется только сообщение по `updateId`; остальные апдейты и сама запись о работах сохраняются.",
+        "operationId": "StatusPagePlannedMaintenancesController_updateMaintenanceUpdate",
         "parameters": [
           {
             "name": "id",
@@ -3698,19 +3697,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить сообщение в записи плановых работ для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "delete": {
-        "operationId": "StatusPagePlannedMaintenancesController_deleteMaintenanceUpdate",
-        "summary": "Удалить сообщение из записи плановых работ для страницы статуса",
         "description": "Удаляет одно обновление из таймлайна плановых работ по `updateId`. Сама запись о работах и остальные сообщения остаются. Первичное сообщение (initial update, созданное вместе с записью о работах) удалить нельзя — попытка вернёт 400; чтобы убрать его, удаляйте всю запись целиком.",
+        "operationId": "StatusPagePlannedMaintenancesController_deleteMaintenanceUpdate",
         "parameters": [
           {
             "name": "id",
@@ -3742,21 +3741,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить сообщение из записи плановых работ для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/announcements": {
       "get": {
-        "operationId": "StatusPageAnnouncementsController_getAnnouncements",
-        "summary": "Получить объявления для страницы статуса",
         "description": "Возвращает все объявления (баннеры) страницы статуса: заголовок, текст, тип/важность, опциональное окно показа `started_at`/`ended_at` и ссылку. Включает как активные, так и ещё не начавшиеся или уже завершённые — фильтровать по времени надо на стороне клиента.",
+        "operationId": "StatusPageAnnouncementsController_getAnnouncements",
         "parameters": [
           {
             "name": "id",
@@ -3782,19 +3781,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить объявления для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "post": {
-        "operationId": "StatusPageAnnouncementsController_createAnnouncement",
-        "summary": "Создать объявление для страницы статуса",
         "description": "Публикует на странице статуса объявление-баннер: заголовок, текст, тип/важность (info/warning/critical), опциональное окно показа и ссылку. Объявления доступны только на тарифах с включённой фичей (`status_page_announcements_enabled`) — иначе возвращается 403 `status_page_announcement_not_allowed`.",
+        "operationId": "StatusPageAnnouncementsController_createAnnouncement",
         "parameters": [
           {
             "name": "id",
@@ -3827,21 +3826,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать объявление для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/announcements/{announcementId}": {
       "patch": {
-        "operationId": "StatusPageAnnouncementsController_updateAnnouncement",
-        "summary": "Обновить объявление для страницы статуса",
         "description": "Изменяет параметры объявления: заголовок, текст, тип/важность, окно показа, ссылку.",
+        "operationId": "StatusPageAnnouncementsController_updateAnnouncement",
         "parameters": [
           {
             "name": "id",
@@ -3882,19 +3881,19 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить объявление для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       },
       "delete": {
-        "operationId": "StatusPageAnnouncementsController_deleteAnnouncement",
-        "summary": "Удалить объявление для страницы статуса",
         "description": "Полностью удаляет объявление со страницы статуса. Операция необратима.",
+        "operationId": "StatusPageAnnouncementsController_deleteAnnouncement",
         "parameters": [
           {
             "name": "id",
@@ -3918,21 +3917,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить объявление для страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/subscribers": {
       "get": {
-        "operationId": "StatusPageSubscribersController_getSubscribers",
-        "summary": "Получить подписчиков страницы статуса",
         "description": "Возвращает список подписчиков (email, статус, дата) и сводку: сколько подтверждённых и ожидающих подтверждения.",
+        "operationId": "StatusPageSubscribersController_getSubscribers",
         "parameters": [
           {
             "name": "id",
@@ -3955,21 +3954,21 @@
             }
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить подписчиков страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/subscribers/export": {
       "get": {
-        "operationId": "StatusPageSubscribersController_exportSubscribers",
-        "summary": "Экспортировать подписчиков в CSV",
         "description": "Возвращает CSV-файл со списком подписчиков (email, статус, даты подтверждения и подписки).",
+        "operationId": "StatusPageSubscribersController_exportSubscribers",
         "parameters": [
           {
             "name": "id",
@@ -3985,21 +3984,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Экспортировать подписчиков в CSV",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/status-pages/{id}/subscribers/{subscriberId}": {
       "delete": {
-        "operationId": "StatusPageSubscribersController_deleteSubscriber",
-        "summary": "Удалить подписчика страницы статуса",
         "description": "Удаляет подписчика. Операция необратима.",
+        "operationId": "StatusPageSubscribersController_deleteSubscriber",
         "parameters": [
           {
             "name": "id",
@@ -4023,21 +4022,21 @@
             "description": ""
           }
         },
-        "tags": [
-          "Страницы статуса"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить подписчика страницы статуса",
+        "tags": [
+          "Страницы статуса"
         ]
       }
     },
     "/v1/notification-phones": {
       "get": {
-        "operationId": "NotificationPhonesController_list",
-        "summary": "Получить список телефонов для звонков при сбоях",
         "description": "Телефоны аккаунта, на которые Statuser звонит при сбое сервера. Звонок уходит только на подтверждённые номера (status: confirmed), включённые в проекте сервера. У номера, который ещё подтверждается, в confirmation — куда позвонить и до какого времени.",
+        "operationId": "NotificationPhonesController_list",
         "parameters": [],
         "responses": {
           "200": {
@@ -4054,21 +4053,21 @@
             }
           }
         },
-        "tags": [
-          "Звонки при сбоях"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить список телефонов для звонков при сбоях",
+        "tags": [
+          "Звонки при сбоях"
         ]
       }
     },
     "/v1/notification-phones/{id}/test-notify": {
       "post": {
-        "operationId": "NotificationPhonesController_testNotify",
-        "summary": "Позвонить на телефон для проверки",
         "description": "Ставит тестовый звонок на подтверждённый номер — тот же звонок, что при сбое. Списывает один звонок из остатка аккаунта. Правила уведомлений и настройки проектов на тест не влияют — проверяется сам номер. Итог звонка — GET /v1/notification-phones/{id}/test-calls/{callId}. Если номер не подтверждён, звонков не осталось или предыдущий тестовый звонок ещё идёт — 409; больше 5 тестовых звонков на номер за час — 429.",
+        "operationId": "NotificationPhonesController_testNotify",
         "parameters": [
           {
             "name": "id",
@@ -4106,21 +4105,21 @@
             "description": "Звонки временно недоступны"
           }
         },
-        "tags": [
-          "Звонки при сбоях"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Позвонить на телефон для проверки",
+        "tags": [
+          "Звонки при сбоях"
         ]
       }
     },
     "/v1/notification-phones/{id}/test-calls/{callId}": {
       "get": {
-        "operationId": "NotificationPhonesController_testCallStatus",
-        "summary": "Получить итог тестового звонка",
         "description": "Пока звонок идёт, status — calling; итог обычно приходит в течение минуты после постановки.",
+        "operationId": "NotificationPhonesController_testCallStatus",
         "parameters": [
           {
             "name": "id",
@@ -4154,21 +4153,21 @@
             "description": "Звонок не найден"
           }
         },
-        "tags": [
-          "Звонки при сбоях"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить итог тестового звонка",
+        "tags": [
+          "Звонки при сбоях"
         ]
       }
     },
     "/v1/notification-phones/{id}": {
       "delete": {
-        "operationId": "NotificationPhonesController_remove",
-        "summary": "Удалить телефон",
         "description": "Удаляет номер из телефонов аккаунта: на него больше не звонят ни в одном проекте.",
+        "operationId": "NotificationPhonesController_remove",
         "parameters": [
           {
             "name": "id",
@@ -4187,21 +4186,21 @@
             "description": "Телефон не найден"
           }
         },
-        "tags": [
-          "Звонки при сбоях"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить телефон",
+        "tags": [
+          "Звонки при сбоях"
         ]
       }
     },
     "/v1/projects/{projectId}/voice-calls": {
       "get": {
-        "operationId": "ProjectVoiceCallsController_get",
-        "summary": "Получить настройку звонков проекта",
         "description": "Звонить ли при сбоях серверов проекта, через сколько секунд недоступности и по каким серверам. Номера, на которые звонить, включаются в каналах проекта (GET /v1/projects/{projectId}/channels, type: phone).",
+        "operationId": "ProjectVoiceCallsController_get",
         "parameters": [
           {
             "name": "projectId",
@@ -4227,19 +4226,19 @@
             "description": "Проект не найден"
           }
         },
-        "tags": [
-          "Звонки при сбоях"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить настройку звонков проекта",
+        "tags": [
+          "Звонки при сбоях"
         ]
       },
       "patch": {
-        "operationId": "ProjectVoiceCallsController_update",
-        "summary": "Изменить настройку звонков проекта",
         "description": "Непереданное поле не меняется. Список server_ids заменяет выбор целиком; пустой список при server_scope: selected — звонков нет ни по одному серверу. Если в server_ids есть сервер другого проекта — 400.",
+        "operationId": "ProjectVoiceCallsController_update",
         "parameters": [
           {
             "name": "projectId",
@@ -4281,21 +4280,21 @@
             "description": "Проект не найден"
           }
         },
-        "tags": [
-          "Звонки при сбоях"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Изменить настройку звонков проекта",
+        "tags": [
+          "Звонки при сбоях"
         ]
       }
     },
     "/v1/servers/{serverId}/incidents": {
       "get": {
-        "operationId": "IncidentsController_getIncidentsByServer",
-        "summary": "Получить инциденты сервера",
         "description": "Возвращает список всех инцидентов для конкретного сервера за период, доступный по тарифу (`incident_retention_days`). Инциденты приходят в хронологическом порядке и включают как закрытые, так и текущие. Для широких выборок по всему аккаунту используйте `GET /v1/incidents`.",
+        "operationId": "IncidentsController_getIncidentsByServer",
         "parameters": [
           {
             "name": "serverId",
@@ -4324,21 +4323,21 @@
             "description": "Сервер не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить инциденты сервера",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/export": {
       "get": {
-        "operationId": "IncidentsController_exportIncidentsCsv",
-        "summary": "Выгрузить инциденты аккаунта в CSV",
         "description": "Те же инциденты, что у `GET /v1/incidents`, файлом CSV: фильтры `status`, `server_ids` (один или несколько через запятую), `project_id`, `from`/`to`; выгружается не более 50000 инцидентов от новых к старым, при обрезке ответ несёт заголовок `X-Export-Truncated: true`. Глубина ограничена окном тарифа `incident_retention_days`; без явного `from` идущие инциденты попадают в файл, даже если начались раньше окна. Колонки: id, server_id, server_name, server_host, protocol, status, started_at, ended_at, duration_seconds, error_code, error_description, keyword, failed_regions, incident_url, failed_test, scenario_error; время — UTC (ISO 8601), `duration_seconds` пустая у открытого инцидента, `server_host` пустая у `heartbeat` и `scenario`: у них нет адреса проверки. `error_description` — подпись кода ошибки как в интерфейсе, `failed_regions` — города, из которых проверка провалилась за время инцидента (пусто у `heartbeat`: сигнал присылает сам сервис). `failed_test` и `scenario_error` — упавший тест и первая строка ошибки сценария (до 500 символов), у остальных протоколов пустые. Контракт: имена колонок не переименовываются, новые добавляются в конец.",
+        "operationId": "IncidentsController_exportIncidentsCsv",
         "parameters": [
           {
             "name": "status",
@@ -4417,21 +4416,21 @@
             "description": "CSV-файл"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Выгрузить инциденты аккаунта в CSV",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}": {
       "get": {
-        "operationId": "IncidentsController_getIncident",
-        "summary": "Получить инцидент",
         "description": "Возвращает подробную карточку инцидента: статус, время начала/окончания, root-причину, ключевое слово, replay-ссылку, а также скриншот и сетевую диагностику (заголовки, тело ответа, OpenSSL, ping/nmap/mtr/traceroute, тайминги) по каждой локации. Поле `screenshot` отдаётся только при включённой фиче тарифа `screenshots_enabled`, поле `details` — только при `network_diagnostics_enabled`; иначе они равны `null`.",
+        "operationId": "IncidentsController_getIncident",
         "parameters": [
           {
             "name": "incidentId",
@@ -4457,19 +4456,19 @@
             "description": "Инцидент не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить инцидент",
+        "tags": [
+          "Инциденты"
         ]
       },
       "delete": {
-        "operationId": "IncidentsController_deleteIncident",
-        "summary": "Удалить инцидент",
         "description": "Полностью удаляет инцидент вместе с сетевой диагностикой, скриншотом, комментариями, AI-саммари и историей отправленных уведомлений. Операция необратима. Аптайм и SLA считаются по инцидентам, поэтому после удаления процент доступности сервера пересчитается вверх — на статус-страницах и во всех отчётах, сформированных после удаления (уже выпущенные отчёты сохраняют прежние цифры). Удалить можно только закрытый инцидент: для активного (`ongoing`) вернётся 409 — дождитесь восстановления сервера, иначе следующая проверка создаст инцидент заново.",
+        "operationId": "IncidentsController_deleteIncident",
         "parameters": [
           {
             "name": "incidentId",
@@ -4491,21 +4490,21 @@
             "description": "Нельзя удалить активный инцидент"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить инцидент",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents": {
       "get": {
-        "operationId": "IncidentsController_getIncidentsByAccount",
-        "summary": "Получить все инциденты на аккаунте",
         "description": "Возвращает плоский список инцидентов по всем серверам аккаунта, отсортированный по дате начала по убыванию. Фильтры: `status` — один или несколько через запятую (`ongoing`, `resolved`, `dismissed`, `auto_closed_changed`, `auto_closed_timeout`), `server_ids` — идентификаторы серверов через запятую (404, если какой-то из них в аккаунте не найден), `project_id` — только серверы одного проекта, `from`/`to` — окно по времени начала. Глубина выборки ограничена `incident_retention_days` текущего тарифа; идущие инциденты отдаются независимо от неё, даже если начались раньше окна. Явно заданный `from` соблюдается как есть.",
+        "operationId": "IncidentsController_getIncidentsByAccount",
         "parameters": [
           {
             "name": "status",
@@ -4594,21 +4593,21 @@
             }
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить все инциденты на аккаунте",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/events": {
       "get": {
-        "operationId": "IncidentsController_getIncidentEventsByServer",
-        "summary": "Получить события инцидента",
         "description": "Возвращает хронологическую ленту событий инцидента: смены статуса, отправленные уведомления (email/Telegram/MAX/вебхуки), подтверждения, авто-восстановления и т.п. Используется для отображения таймлайна на странице инцидента и для аудита, в какие каналы и когда уходили уведомления. События `screenshot` и `diagnostics` отдаются только на тарифах с включёнными `screenshots_enabled` и `network_diagnostics_enabled` соответственно.",
+        "operationId": "IncidentsController_getIncidentEventsByServer",
         "parameters": [
           {
             "name": "incidentId",
@@ -4637,21 +4636,21 @@
             "description": "Инцидент не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить события инцидента",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/server": {
       "get": {
-        "operationId": "IncidentsController_getServerByIncidentId",
-        "summary": "Получить сервер по инциденту",
         "description": "Удобный шорткат: по `incidentId` сразу возвращает связанный сервер с актуальными настройками мониторинга и статусом. Эквивалентно последовательному `GET /v1/incidents/{id}` + `GET /v1/servers/{server_id}` в один запрос.",
+        "operationId": "IncidentsController_getServerByIncidentId",
         "parameters": [
           {
             "name": "incidentId",
@@ -4677,21 +4676,21 @@
             "description": "Инцидент не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить сервер по инциденту",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/report": {
       "get": {
-        "operationId": "IncidentsController_downloadIncidentReport",
-        "summary": "Скачать PDF отчёт по инциденту",
         "description": "Возвращает готовый PDF-отчёт по инциденту в виде файла (`application/pdf`). Удобно для прикрепления к тикетам, постмортемам и отчётам клиенту. Состав секций настраивается через repeated query `sections` — допустимые значения: `ai_summary`, `diagnostics`, `technical_reference`, `events` (пример: `?sections=ai_summary&sections=events`). Доступно только на тарифах с включённым отчётом по инциденту (`incident_report_enabled`) — иначе 403.",
+        "operationId": "IncidentsController_downloadIncidentReport",
         "parameters": [
           {
             "name": "incidentId",
@@ -4731,21 +4730,21 @@
             "description": "Инцидент не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Скачать PDF отчёт по инциденту",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/ai-summary": {
       "post": {
-        "operationId": "IncidentsController_generateIncidentAiSummary",
-        "summary": "Сгенерировать AI саммари инцидента",
         "description": "Генерирует (или возвращает закэшированное) AI-саммари инцидента: краткий человекочитаемый разбор того, что произошло и в чём вероятная причина, на основе диагностических данных. Идемпотентна: повторные вызовы для того же инцидента возвращают уже сгенерированную сводку. Требует тарифа с включённой сетевой диагностикой (`network_diagnostics_enabled`).",
+        "operationId": "IncidentsController_generateIncidentAiSummary",
         "parameters": [
           {
             "name": "incidentId",
@@ -4774,21 +4773,21 @@
             "description": "Разбор сейчас недоступен, повторите запрос позже"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Сгенерировать AI саммари инцидента",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/ai-summary/rating": {
       "post": {
-        "operationId": "IncidentsController_rateIncidentAiSummary",
-        "summary": "Оценить AI саммари инцидента",
         "description": "Проставляет пользовательскую оценку ранее сгенерированному AI-саммари инцидента: допустимые значения `rating` — `positive` или `negative`. Используется для сбора обратной связи о качестве AI-разбора. Передайте `rating: null`, чтобы сбросить ранее поставленную оценку.",
+        "operationId": "IncidentsController_rateIncidentAiSummary",
         "parameters": [
           {
             "name": "incidentId",
@@ -4824,21 +4823,21 @@
             "description": "Инцидент не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Оценить AI саммари инцидента",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/comments": {
       "post": {
-        "operationId": "IncidentCommentController_create",
-        "summary": "Создать комментарий к инциденту",
         "description": "Добавляет текстовый комментарий к инциденту, опционально с вложениями (`attached_files`). Ссылки на вложения должны быть получены заранее через `POST /v1/incidents/{incidentId}/comments/upload-url` — произвольные внешние URL не принимаются. Требует тарифа с включёнными комментариями к инцидентам (`incident_comments_enabled`).",
+        "operationId": "IncidentCommentController_create",
         "parameters": [
           {
             "name": "incidentId",
@@ -4871,19 +4870,19 @@
             }
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Создать комментарий к инциденту",
+        "tags": [
+          "Инциденты"
         ]
       },
       "get": {
-        "operationId": "IncidentCommentController_getAllCommentsByIncident",
-        "summary": "Получить все комментарии к инциденту",
         "description": "Возвращает список всех комментариев к инциденту в хронологическом порядке с прикреплёнными файлами и временем создания/обновления. Удобно для отображения обсуждения постмортема или хронологии действий дежурного.",
+        "operationId": "IncidentCommentController_getAllCommentsByIncident",
         "parameters": [
           {
             "name": "incidentId",
@@ -4909,21 +4908,21 @@
             }
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить все комментарии к инциденту",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/comments/upload-url": {
       "post": {
-        "operationId": "IncidentCommentController_getAttachmentUploadUrl",
-        "summary": "Получить ссылку для загрузки вложения к комментарию инцидента",
         "description": "Возвращает временную ссылку (`uploadUrl`), по которой клиент должен `PUT`-нуть содержимое файла напрямую, минуя API Statuser, и итоговый публичный URL (`fileUrl`). После успешной загрузки `fileUrl` передаётся в `attached_files` при создании/обновлении комментария. Лимиты: расширение файла должно быть разрешено, размер — не больше 5 МБ. Требует тарифа с включёнными комментариями к инцидентам (`incident_comments_enabled`).",
+        "operationId": "IncidentCommentController_getAttachmentUploadUrl",
         "parameters": [
           {
             "name": "incidentId",
@@ -4956,21 +4955,21 @@
             }
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить ссылку для загрузки вложения к комментарию инцидента",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/incidents/{incidentId}/comments/{commentId}": {
       "patch": {
-        "operationId": "IncidentCommentController_update",
-        "summary": "Обновить комментарий",
         "description": "Редактирует текст и/или список вложений уже опубликованного комментария к инциденту. Поле `attached_files`, если передано, полностью заменяет предыдущий список вложений — передавайте все актуальные ссылки, а не только новые. Вложения, отсутствующие в новом списке, удаляются безвозвратно.",
+        "operationId": "IncidentCommentController_update",
         "parameters": [
           {
             "name": "incidentId",
@@ -5011,19 +5010,19 @@
             }
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Обновить комментарий",
+        "tags": [
+          "Инциденты"
         ]
       },
       "delete": {
-        "operationId": "IncidentCommentController_delete",
-        "summary": "Удалить комментарий",
         "description": "Окончательно удаляет комментарий и одновременно удаляет все его файлы-вложения. Операция необратима — восстановить ни комментарий, ни файлы будет нельзя.",
+        "operationId": "IncidentCommentController_delete",
         "parameters": [
           {
             "name": "incidentId",
@@ -5050,21 +5049,21 @@
             "description": "Комментарий не найден"
           }
         },
-        "tags": [
-          "Инциденты"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Удалить комментарий",
+        "tags": [
+          "Инциденты"
         ]
       }
     },
     "/v1/activity-log": {
       "get": {
-        "operationId": "ActivityLogController_list",
-        "summary": "История действий в аккаунте",
         "description": "Аудит-лог аккаунта: действия владельца, API-ключей, ботов и системы от новых к старым. Фильтры по разделу (`category`), актору (`actor_type`), объекту (`target_type` + `target_id`), кодам действий (`action`) и времени (`from`/`to`), поиск по подписям (`search`), пагинация через `limit` и `offset`. Глубина выдачи ограничена окном тарифа (`activity_log_retention_days` в `GET /v1/billing/current-plan`); ответ несёт `retention_days`. Контракт: коды `action` не переименовываются; набор ключей в `changes` и `details` открытый — новые появляются вместе с функциями, существующие не переименовываются. Время — UTC.",
+        "operationId": "ActivityLogController_list",
         "parameters": [
           {
             "name": "limit",
@@ -5144,6 +5143,7 @@
             "description": "Тип объекта, к которому относится запись",
             "schema": {
               "example": "server",
+              "type": "string",
               "enum": [
                 "project",
                 "maintenance_window",
@@ -5165,8 +5165,7 @@
                 "plan",
                 "payment_card",
                 "payer"
-              ],
-              "type": "string"
+              ]
             }
           },
           {
@@ -5388,21 +5387,21 @@
             }
           }
         },
-        "tags": [
-          "История действий"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "История действий в аккаунте",
+        "tags": [
+          "История действий"
         ]
       }
     },
     "/v1/activity-log/export": {
       "get": {
-        "operationId": "ActivityLogController_exportCsv",
-        "summary": "Выгрузить историю действий в CSV",
         "description": "Те же записи и фильтры, что у списка (включая `from`/`to`), файлом CSV; `limit` и `offset` игнорируются, выгружается не более 50000 записей от новых к старым; если история длиннее, ответ несёт заголовок `X-Export-Truncated: true`. Доступно на тарифах с `activity_log_export_enabled`, иначе 403 `activity_log_export_unavailable`.",
+        "operationId": "ActivityLogController_exportCsv",
         "parameters": [
           {
             "name": "limit",
@@ -5482,6 +5481,7 @@
             "description": "Тип объекта, к которому относится запись",
             "schema": {
               "example": "server",
+              "type": "string",
               "enum": [
                 "project",
                 "maintenance_window",
@@ -5503,8 +5503,7 @@
                 "plan",
                 "payment_card",
                 "payer"
-              ],
-              "type": "string"
+              ]
             }
           },
           {
@@ -5719,21 +5718,21 @@
             "description": "CSV-файл"
           }
         },
-        "tags": [
-          "История действий"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Выгрузить историю действий в CSV",
+        "tags": [
+          "История действий"
         ]
       }
     },
     "/v1/2fa": {
       "get": {
-        "operationId": "TwoFactorController_get2faInfo",
-        "summary": "Получить информацию по 2fa на аккаунте",
         "description": "Возвращает текущее состояние двухфакторной аутентификации на аккаунте: `preferred_method` (активный второй фактор, может быть `null`) и `allowed_methods` (методы, которые можно выбрать). Возможные значения: `email` (доступен всегда), `totp` (если на аккаунте настроен TOTP), `telegram` (если есть привязанный Telegram-аккаунт), `max` (если есть привязанный MAX-аккаунт).",
+        "operationId": "TwoFactorController_get2faInfo",
         "parameters": [],
         "responses": {
           "200": {
@@ -5747,13 +5746,14 @@
             }
           }
         },
-        "tags": [
-          "Аккаунт"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Получить информацию по 2fa на аккаунте",
+        "tags": [
+          "Аккаунт"
         ]
       }
     }
@@ -6563,6 +6563,7 @@
           },
           "ssl": {
             "description": "Информация о SSL-сертификате",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/SslInfo"
@@ -6583,6 +6584,7 @@
           },
           "domain": {
             "description": "Информация о домене",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/DomainInfo"
@@ -6603,6 +6605,7 @@
           },
           "blocklist": {
             "description": "Статус домена в реестре блокировок",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/BlocklistInfo"
@@ -8040,6 +8043,7 @@
           },
           "result": {
             "description": "Итог прогона, когда он закончился",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ScenarioRunResponseDto"
@@ -8138,7 +8142,6 @@
       },
       "MessengerDeliveryBlockReason": {
         "type": "string",
-        "description": "Почему сообщения в чат не доставляются, или null — чат принимает сообщения. `bot_blocked` — бот заблокирован или в нём не нажата кнопка «Начать», `user_deactivated` — аккаунт удалён, `chat_not_found` — чат не найден, `bot_kicked` — бота удалили из группы, `no_rights` — боту запрещено писать в группу. Пока поле не пустое, уведомления в чат не уходят; после того как причина устранена, отправьте тест — удачная отправка очищает поле.",
         "enum": [
           "bot_blocked",
           "user_deactivated",
@@ -8146,6 +8149,7 @@
           "bot_kicked",
           "no_rights"
         ],
+        "description": "Почему сообщения в чат не доставляются, или null — чат принимает сообщения. `bot_blocked` — бот заблокирован или в нём не нажата кнопка «Начать», `user_deactivated` — аккаунт удалён, `chat_not_found` — чат не найден, `bot_kicked` — бота удалили из группы, `no_rights` — боту запрещено писать в группу. Пока поле не пустое, уведомления в чат не уходят; после того как причина устранена, отправьте тест — удачная отправка очищает поле.",
         "title": "MessengerDeliveryBlockReason"
       },
       "TelegramResponseDto": {
@@ -8209,6 +8213,7 @@
             }
           },
           "disabled_reason": {
+            "description": "Почему сообщения в чат не доставляются, или null — чат принимает сообщения. `bot_blocked` — бот заблокирован или в нём не нажата кнопка «Начать», `user_deactivated` — аккаунт удалён, `chat_not_found` — чат не найден, `bot_kicked` — бота удалили из группы, `no_rights` — боту запрещено писать в группу. Пока поле не пустое, уведомления в чат не уходят; после того как причина устранена, отправьте тест — удачная отправка очищает поле.",
             "example": null,
             "anyOf": [
               {
@@ -8767,6 +8772,7 @@
           },
           "pending_plan": {
             "description": "Планируемый тариф на который произойдёт даунгрейд",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/PlanResponseDto"
@@ -9059,6 +9065,7 @@
           },
           "recurrence": {
             "description": "Правило повтора; `null` — разовое окно",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/MaintenanceWindowRecurrenceDto"
@@ -9095,6 +9102,7 @@
           },
           "current_occurrence": {
             "description": "Идущее сейчас окно",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/MaintenanceWindowOccurrenceDto"
@@ -9197,6 +9205,7 @@
           },
           "recurrence": {
             "description": "Правило повтора. `null` или без поля — разовое окно",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/MaintenanceWindowRecurrenceDto"
@@ -9258,6 +9267,7 @@
           },
           "recurrence": {
             "description": "Правило повтора; `null` — сделать окно разовым. Новое правило действует со следующего окна, идущее не прерывается",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/MaintenanceWindowRecurrenceDto"
@@ -9334,6 +9344,7 @@
           },
           "disabled_reason": {
             "example": null,
+            "description": "Почему сообщения в канал не доставляются, или null — канал принимает сообщения. Бывает только у Телеграма и MAX; значения — как в `disabled_reason` у `GET /v1/telegram/linked`. Пока поле не пустое, уведомления в канал не уходят",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/MessengerDeliveryBlockReason"
@@ -9446,6 +9457,7 @@
           },
           "disabled_reason": {
             "example": null,
+            "description": "Почему сообщения в канал не доставляются, или null — канал принимает сообщения. Бывает только у Телеграма и MAX; значения — как в `disabled_reason` у `GET /v1/telegram/linked`. Пока поле не пустое, уведомления в канал не уходят",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/MessengerDeliveryBlockReason"
@@ -10053,6 +10065,7 @@
             "example": true
           },
           "disabled_reason": {
+            "description": "Почему сообщения в чат не доставляются, или null — чат принимает сообщения. `bot_blocked` — бот заблокирован или в нём не нажата кнопка «Начать», `user_deactivated` — аккаунт удалён, `chat_not_found` — чат не найден, `bot_kicked` — бота удалили из группы, `no_rights` — боту запрещено писать в группу. Пока поле не пустое, уведомления в чат не уходят; после того как причина устранена, отправьте тест — удачная отправка очищает поле.",
             "example": null,
             "anyOf": [
               {
@@ -10253,6 +10266,17 @@
           "fileUrl": {
             "type": "string",
             "example": "https://s3.statuser.cloud/status-pages/..."
+          },
+          "uploadHeaders": {
+            "type": "object",
+            "example": {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Content-Disposition": "attachment"
+            },
+            "description": "Заголовки, которые необходимо передать при PUT-загрузке на uploadUrl (подписаны сервером)",
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -12135,6 +12159,7 @@
           },
           "confirmation": {
             "description": "Открытое подтверждение: куда позвонить и до какого времени. У подтверждённого номера — null",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/NotificationPhoneConfirmationDto"
@@ -12520,6 +12545,7 @@
           },
           "timing": {
             "description": "Детали тайминга запроса",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/TimingDetails"
@@ -12804,6 +12830,7 @@
           },
           "maintenance": {
             "description": "Инцидент открылся во время окна обслуживания сервера; `null` — обычный инцидент",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/IncidentMaintenanceDto"
@@ -13492,16 +13519,17 @@
           "content_type": {
             "type": "string",
             "example": "text/plain",
-            "description": "MIME-тип файла"
+            "description": "MIME-тип файла (игнорируется сервером — вычисляется по расширению)"
           },
           "file_size": {
             "type": "number",
             "example": 1024,
-            "description": "Размер файла в байтах"
+            "description": "Размер файла в байтах (обязателен, не более 5 МБ)"
           }
         },
         "required": [
-          "file_name"
+          "file_name",
+          "file_size"
         ],
         "title": "CreateIncidentCommentUploadUrlDto"
       },
@@ -13953,6 +13981,7 @@
           },
           "location": {
             "description": "Местоположение по IP на момент чтения (в лог не сохраняется). Тот же формат, что у сессий",
+            "type": "object",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/GeoipLocationResponseDto"
