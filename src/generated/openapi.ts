@@ -692,6 +692,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/2fa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TwoFactorController_get2faInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/notification-emails": {
         parameters: {
             query?: never;
@@ -1412,22 +1428,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/2fa": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TwoFactorController_get2faInfo"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1653,6 +1653,7 @@ export interface components {
             occurred_at: string;
             status: "online" | "offline" | "pending" | "paused" | "failed";
             error: "host_is_missing" | "port_is_missing" | "check_function_not_found" | "unsupported_protocol" | "connection_timeout" | "heartbeat_timeout" | "heartbeat_failure" | "scenario_failed" | "scenario_timeout" | "unknown_ping_error" | "unknown_tcp_error" | "unknown_http_error" | "status_code_mismatch" | "keyword_not_found" | "keyword_found" | "unknown_error" | "host_not_found" | "dns_temporary_failure" | "address_not_available" | "self_signed_cert" | "self_signed_cert_chain" | "invalid_tls_cert" | "unable_to_verify_cert" | "cert_expired" | "cert_not_yet_valid" | "dh_param_size_too_small" | "tls_renegotiation_disabled" | "connection_refused" | "connection_reset" | "network_unreachable" | "broken_pipe" | "access_denied" | "host_unreachable" | "socket_closed" | "connection_timed_out" | "multiple_choices" | "moved_permanently" | "found" | "see_other" | "not_modified" | "use_proxy" | "switch_proxy" | "temporary_redirect" | "permanent_redirect" | "bad_request" | "unauthorized" | "payment_required" | "forbidden" | "not_found" | "method_not_allowed" | "not_acceptable" | "proxy_auth_required" | "request_timeout" | "conflict" | "gone" | "length_required" | "precondition_failed" | "payload_too_large" | "uri_too_long" | "unsupported_media_type" | "range_not_satisfiable" | "expectation_failed" | "im_a_teapot" | "misdirected_request" | "unprocessable_entity" | "locked" | "failed_dependency" | "too_early" | "upgrade_required" | "precondition_required" | "too_many_requests" | "header_fields_too_large" | "legal_block" | "internal_server_error" | "not_implemented" | "bad_gateway" | "service_unavailable" | "gateway_timeout" | "http_version_not_supported" | "variant_negotiates" | "insufficient_storage" | "loop_detected" | "not_extended" | "network_auth_required" | "overloaded" | "llm_insufficient_funds" | "nginx_no_response" | "nginx_header_too_large" | "nginx_ssl_certificate_error" | "nginx_ssl_certificate_required" | "nginx_http_to_https" | "nginx_client_closed_request" | "cloudflare_unknown_error" | "cloudflare_server_down" | "cloudflare_connection_timeout" | "cloudflare_origin_unreachable" | "cloudflare_timeout_occurred" | "cloudflare_ssl_handshake_failed" | "cloudflare_invalid_ssl_certificate" | "aws_client_timeout" | "aws_x_forwarded_too_many_ips" | "aws_protocol_mismatch" | "aws_unauthorized" | "curl_unsupported_protocol" | "curl_failed_init" | "curl_url_malformed" | "curl_not_built_in" | "curl_couldnt_resolve_proxy" | "curl_couldnt_resolve_host" | "curl_couldnt_connect" | "curl_weird_server_reply" | "curl_ftp_access_denied" | "curl_ftp_accept_failed" | "curl_ftp_weird_pass_reply" | "curl_ftp_accept_timeout" | "curl_ftp_weird_pasv_reply" | "curl_ftp_weird_227_format" | "curl_ftp_cant_get_host" | "curl_http2_error" | "curl_ftp_couldnt_set_binary" | "curl_partial_file" | "curl_ftp_couldnt_retr_file" | "curl_ftp_quote_error" | "curl_http_returned_error" | "curl_write_error" | "curl_ftp_couldnt_stor_file" | "curl_read_error" | "curl_out_of_memory" | "curl_operation_timedout" | "curl_ftp_port_failed" | "curl_ftp_couldnt_use_rest" | "curl_http_range_error" | "curl_http_post_error" | "curl_ssl_connect_error" | "curl_bad_download_resume" | "curl_file_couldnt_read_file" | "curl_ldap_cannot_bind" | "curl_ldap_search_failed" | "curl_function_not_found" | "curl_aborted_by_callback" | "curl_bad_function_argument" | "curl_interface_failed" | "curl_too_many_redirects" | "curl_unknown_option" | "curl_telnet_option_syntax" | "curl_peer_failed_verification" | "curl_got_nothing" | "curl_ssl_engine_notfound" | "curl_ssl_engine_setfailed" | "curl_send_error" | "curl_recv_error" | "curl_ssl_certproblem" | "curl_ssl_cipher" | "curl_ssl_cacert" | "curl_bad_content_encoding" | "curl_ldap_invalid_url" | "curl_filesize_exceeded" | "curl_use_ssl_failed" | "curl_send_fail_rewind" | "curl_ssl_engine_initfailed" | "curl_login_denied" | "curl_tftp_notfound" | "curl_tftp_perm" | "curl_remote_disk_full" | "curl_tftp_illegal" | "curl_tftp_unknownid" | "curl_remote_file_exists" | "curl_tftp_nosuchuser" | "curl_conv_failed" | "curl_conv_reqd" | "curl_ssl_cacert_badfile" | "curl_remote_file_not_found" | "curl_ssh" | "curl_ssl_shutdown_failed" | "curl_again" | "curl_ssl_crl_badfile" | "curl_ssl_issuer_error" | "curl_ftp_pret_failed" | "curl_rtsp_cseq_error" | "curl_rtsp_session_error" | "curl_ftp_bad_file_list" | "curl_chunk_failed" | "curl_no_connection_available" | "curl_ssl_pinnedpubkeynotmatch" | "curl_ssl_invalidcertstatus" | "curl_http2_stream" | null;
+            error_message: string | null;
         };
         DnsRecordDiffResponseDto: {
             id: number;
@@ -1999,6 +2000,10 @@ export interface components {
             is_2fa_account: boolean;
             disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
         };
+        Info2faResponseDto: {
+            preferred_method: "telegram" | "max" | "email" | "totp" | null;
+            allowed_methods: ("telegram" | "max" | "email" | "totp")[];
+        };
         NotificationEmailResponseDto: {
             id: number;
             email: string;
@@ -2031,6 +2036,9 @@ export interface components {
         PresignedUploadUrlResponseDto: {
             uploadUrl: string;
             fileUrl: string;
+            uploadHeaders?: {
+                [key: string]: string;
+            };
         };
         StatusPageDomain: {
             domain: string;
@@ -2398,6 +2406,7 @@ export interface components {
             root_error: "host_is_missing" | "port_is_missing" | "check_function_not_found" | "unsupported_protocol" | "connection_timeout" | "heartbeat_timeout" | "heartbeat_failure" | "scenario_failed" | "scenario_timeout" | "unknown_ping_error" | "unknown_tcp_error" | "unknown_http_error" | "status_code_mismatch" | "keyword_not_found" | "keyword_found" | "unknown_error" | "host_not_found" | "dns_temporary_failure" | "address_not_available" | "self_signed_cert" | "self_signed_cert_chain" | "invalid_tls_cert" | "unable_to_verify_cert" | "cert_expired" | "cert_not_yet_valid" | "dh_param_size_too_small" | "tls_renegotiation_disabled" | "connection_refused" | "connection_reset" | "network_unreachable" | "broken_pipe" | "access_denied" | "host_unreachable" | "socket_closed" | "connection_timed_out" | "multiple_choices" | "moved_permanently" | "found" | "see_other" | "not_modified" | "use_proxy" | "switch_proxy" | "temporary_redirect" | "permanent_redirect" | "bad_request" | "unauthorized" | "payment_required" | "forbidden" | "not_found" | "method_not_allowed" | "not_acceptable" | "proxy_auth_required" | "request_timeout" | "conflict" | "gone" | "length_required" | "precondition_failed" | "payload_too_large" | "uri_too_long" | "unsupported_media_type" | "range_not_satisfiable" | "expectation_failed" | "im_a_teapot" | "misdirected_request" | "unprocessable_entity" | "locked" | "failed_dependency" | "too_early" | "upgrade_required" | "precondition_required" | "too_many_requests" | "header_fields_too_large" | "legal_block" | "internal_server_error" | "not_implemented" | "bad_gateway" | "service_unavailable" | "gateway_timeout" | "http_version_not_supported" | "variant_negotiates" | "insufficient_storage" | "loop_detected" | "not_extended" | "network_auth_required" | "overloaded" | "llm_insufficient_funds" | "nginx_no_response" | "nginx_header_too_large" | "nginx_ssl_certificate_error" | "nginx_ssl_certificate_required" | "nginx_http_to_https" | "nginx_client_closed_request" | "cloudflare_unknown_error" | "cloudflare_server_down" | "cloudflare_connection_timeout" | "cloudflare_origin_unreachable" | "cloudflare_timeout_occurred" | "cloudflare_ssl_handshake_failed" | "cloudflare_invalid_ssl_certificate" | "aws_client_timeout" | "aws_x_forwarded_too_many_ips" | "aws_protocol_mismatch" | "aws_unauthorized" | "curl_unsupported_protocol" | "curl_failed_init" | "curl_url_malformed" | "curl_not_built_in" | "curl_couldnt_resolve_proxy" | "curl_couldnt_resolve_host" | "curl_couldnt_connect" | "curl_weird_server_reply" | "curl_ftp_access_denied" | "curl_ftp_accept_failed" | "curl_ftp_weird_pass_reply" | "curl_ftp_accept_timeout" | "curl_ftp_weird_pasv_reply" | "curl_ftp_weird_227_format" | "curl_ftp_cant_get_host" | "curl_http2_error" | "curl_ftp_couldnt_set_binary" | "curl_partial_file" | "curl_ftp_couldnt_retr_file" | "curl_ftp_quote_error" | "curl_http_returned_error" | "curl_write_error" | "curl_ftp_couldnt_stor_file" | "curl_read_error" | "curl_out_of_memory" | "curl_operation_timedout" | "curl_ftp_port_failed" | "curl_ftp_couldnt_use_rest" | "curl_http_range_error" | "curl_http_post_error" | "curl_ssl_connect_error" | "curl_bad_download_resume" | "curl_file_couldnt_read_file" | "curl_ldap_cannot_bind" | "curl_ldap_search_failed" | "curl_function_not_found" | "curl_aborted_by_callback" | "curl_bad_function_argument" | "curl_interface_failed" | "curl_too_many_redirects" | "curl_unknown_option" | "curl_telnet_option_syntax" | "curl_peer_failed_verification" | "curl_got_nothing" | "curl_ssl_engine_notfound" | "curl_ssl_engine_setfailed" | "curl_send_error" | "curl_recv_error" | "curl_ssl_certproblem" | "curl_ssl_cipher" | "curl_ssl_cacert" | "curl_bad_content_encoding" | "curl_ldap_invalid_url" | "curl_filesize_exceeded" | "curl_use_ssl_failed" | "curl_send_fail_rewind" | "curl_ssl_engine_initfailed" | "curl_login_denied" | "curl_tftp_notfound" | "curl_tftp_perm" | "curl_remote_disk_full" | "curl_tftp_illegal" | "curl_tftp_unknownid" | "curl_remote_file_exists" | "curl_tftp_nosuchuser" | "curl_conv_failed" | "curl_conv_reqd" | "curl_ssl_cacert_badfile" | "curl_remote_file_not_found" | "curl_ssh" | "curl_ssl_shutdown_failed" | "curl_again" | "curl_ssl_crl_badfile" | "curl_ssl_issuer_error" | "curl_ftp_pret_failed" | "curl_rtsp_cseq_error" | "curl_rtsp_session_error" | "curl_ftp_bad_file_list" | "curl_chunk_failed" | "curl_no_connection_available" | "curl_ssl_pinnedpubkeynotmatch" | "curl_ssl_invalidcertstatus" | "curl_http2_stream";
             keyword: string | null;
             llm_model: string | null;
+            error_message: string | null;
             maintenance: components["schemas"]["IncidentMaintenanceDto"] | (null);
             screenshot: string | null;
             replay: string | null;
@@ -2464,7 +2473,7 @@ export interface components {
         CreateIncidentCommentUploadUrlDto: {
             file_name: string;
             content_type?: string;
-            file_size?: number;
+            file_size: number;
         };
         UpdateIncidentCommentDto: {
             comment_text?: string;
@@ -2534,10 +2543,6 @@ export interface components {
             limit: number;
             offset: number;
             retention_days: number | null;
-        };
-        Info2faResponseDto: {
-            preferred_method: "telegram" | "max" | "email" | "totp" | null;
-            allowed_methods: ("telegram" | "max" | "email" | "totp")[];
         };
         DnsValueRecordDto: {
             value: string;
@@ -2939,7 +2944,9 @@ export interface operations {
     };
     HeartbeatController_failureGet: {
         parameters: {
-            query?: never;
+            query?: {
+                error?: string;
+            };
             header?: never;
             path: {
                 token: string;
@@ -2964,14 +2971,26 @@ export interface operations {
     };
     HeartbeatController_failurePost: {
         parameters: {
-            query?: never;
+            query?: {
+                error?: string;
+            };
             header?: never;
             path: {
                 token: string;
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    error?: string;
+                };
+                "application/x-www-form-urlencoded": {
+                    error?: string;
+                };
+                "text/plain": string;
+            };
+        };
         responses: {
             204: {
                 headers: {
@@ -2989,7 +3008,9 @@ export interface operations {
     };
     HeartbeatController_failureHead: {
         parameters: {
-            query?: never;
+            query?: {
+                error?: string;
+            };
             header?: never;
             path: {
                 token: string;
@@ -4089,6 +4110,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    TwoFactorController_get2faInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Info2faResponseDto"];
+                };
             };
         };
     };
@@ -5704,25 +5744,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-        };
-    };
-    TwoFactorController_get2faInfo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Info2faResponseDto"];
-                };
             };
         };
     };

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { InvalidArgsError } from '../errors.js';
 import { registerTool, type ToolContext } from '../tool.js';
 import type {
   Expect,
@@ -8,6 +9,24 @@ import type {
   SameValues,
   SpecEnum,
 } from '../generated/helpers.js';
+
+type HeartbeatFailBody = RequestBody<'/v1/heartbeat/{token}/fail', 'post'>;
+
+const MAX_HEARTBEAT_ERROR_LENGTH = 500;
+
+function normalizeHeartbeatError(raw: string): string | undefined {
+  const cleaned = raw
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\x00-\x1f\x7f-\x9f]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return undefined;
+  return Array.from(cleaned).slice(0, MAX_HEARTBEAT_ERROR_LENGTH).join('');
+}
+
+function redactHeartbeatToken(text: string, token: string): string {
+  return token ? text.replaceAll(token, '***') : text;
+}
 
 /**
  * Compile-time guardrail: the request body sent to the backend must match
@@ -614,7 +633,7 @@ export function registerMonitorTools(
     name: 'monitor_get_heartbeat_events',
     title: 'Get heartbeat events',
     description:
-      'Returns heartbeat events (pings from an external system) aggregated into equal intervals over the period. Only meaningful for monitors with `protocol = "heartbeat"`; others return an empty array. Defaults to the last 24h.',
+      'Returns heartbeat events (pings from an external system) aggregated into equal intervals over the period, including `error_message` when a failure reason was supplied to `/fail`. Only meaningful for monitors with `protocol = "heartbeat"`; others return an empty array. Defaults to the last 24h.',
     inputSchema: {
       id: z.number().int().positive(),
       start_date: z.string().optional(),
@@ -632,7 +651,7 @@ export function registerMonitorTools(
     name: 'monitor_heartbeat_ping',
     title: 'Send a heartbeat signal',
     description:
-      'Sends a heartbeat signal to a `heartbeat` monitor, as the external job itself would — to check the setup or to close an incident by hand. A normal signal records the job as alive and closes an open incident; `fail: true` reports a failed run and opens an incident right away. A paused monitor accepts the signal and ignores it. The job itself calls `https://api.statuser.cloud/v1/heartbeat/<heartbeat_token>` (and `/fail`) with GET, POST or HEAD and needs no API key.',
+      'Sends a heartbeat signal to a `heartbeat` monitor, as the external job itself would — to check the setup or to close an incident by hand. A normal signal records the job as alive and closes an open incident; `fail: true` reports a failed run and opens an incident right away (with optional `error`, up to 500 characters; if an incident is already open, the reason is recorded on the heartbeat event only and does not update the incident or send another alert). Control characters and repeated whitespace are normalized, and the monitor heartbeat token is masked if present in `error`. A paused monitor accepts the signal and ignores it. The job itself calls `https://api.statuser.cloud/v1/heartbeat/<heartbeat_token>` (and `/fail`, optionally with `?error=...` or a POST body) with GET, POST or HEAD and needs no API key.',
     write: true,
     inputSchema: {
       id: z.number().int().positive(),
@@ -640,8 +659,27 @@ export function registerMonitorTools(
         .boolean()
         .optional()
         .describe('Report a failed run instead of a successful one.'),
+      error: z
+        .string()
+        .max(500)
+        .optional()
+        .describe(
+          'Optional failure reason (up to 500 characters; normalized to a single line and checked non-empty after removing control characters) recorded on the heartbeat event, and on the incident and notification when this signal opens a new incident. Only allowed when `fail: true`.',
+        ),
     },
-    handler: async ({ id, fail }, { client }) => {
+    handler: async ({ id, fail, error }, { client }) => {
+      if (error !== undefined && !fail) {
+        throw new InvalidArgsError(
+          'The `error` parameter is only allowed when `fail` is true.',
+        );
+      }
+      const normalizedError =
+        error !== undefined ? normalizeHeartbeatError(error) : undefined;
+      if (error !== undefined && !normalizedError) {
+        throw new InvalidArgsError(
+          'The `error` parameter must not be empty after removing control characters and whitespace.',
+        );
+      }
       const monitor = await client.call<MonitorResponse>({
         method: 'GET',
         path: `/v1/servers/${id}`,
@@ -651,14 +689,21 @@ export function registerMonitorTools(
           `Monitor ${id} is not a heartbeat monitor (protocol ${monitor.protocol}).`,
         );
       }
+      const safeError = normalizedError
+        ? redactHeartbeatToken(normalizedError, monitor.heartbeat_token)
+        : undefined;
+      const body: HeartbeatFailBody | undefined =
+        fail && safeError ? { error: safeError } : undefined;
       await client.call({
         method: 'POST',
         path: `/v1/heartbeat/${encodeURIComponent(monitor.heartbeat_token)}${fail ? '/fail' : ''}`,
+        ...(body ? { body } : {}),
       });
       // The token is a credential of the external job: not echoed back.
       return {
         id,
         signal: fail ? 'fail' : 'ok',
+        ...(safeError ? { error: safeError } : {}),
         is_paused: monitor.status === 'paused',
       };
     },

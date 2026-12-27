@@ -91,7 +91,7 @@ export function registerIncidentTools(
     name: 'incident_list',
     title: 'List incidents',
     description:
-      'Lists incidents. Without `server_id` — across the whole account, sorted by start time desc; with `server_id` — only that monitor. `status` and `project_id` filters apply only to the account-wide form. Time depth is limited by the `incident_retention_days` plan feature.',
+      'Lists incidents (including `error_message` from the heartbeat `/fail` signal that opened the incident, if supplied; later `/fail` reasons while the incident is open are only in `monitor_get_heartbeat_events`). Without `server_id` — across the whole account, sorted by start time desc; with `server_id` — only that monitor. `status` and `project_id` filters apply only to the account-wide form. Time depth is limited by the `incident_retention_days` plan feature.',
     inputSchema: {
       server_id: z
         .number()
@@ -130,7 +130,7 @@ export function registerIncidentTools(
     name: 'incident_get',
     title: 'Get incident',
     description:
-      'Returns a detailed incident card: status, start/end time, root cause, keyword, replay link, plus screenshot and per-location network diagnostics (headers, body, OpenSSL, ping/nmap/mtr/traceroute, timings). `screenshot` is only returned when `screenshots_enabled` is on the plan; `details` — only when `network_diagnostics_enabled`.',
+      'Returns a detailed incident card: status, start/end time, root cause, `error_message` (optional failure reason from the heartbeat `/fail` signal that opened the incident; later `/fail` reasons are only in `monitor_get_heartbeat_events`), keyword, replay link, plus screenshot and per-location network diagnostics (headers, body, OpenSSL, ping/nmap/mtr/traceroute, timings). `screenshot` is only returned when `screenshots_enabled` is on the plan; `details` — only when `network_diagnostics_enabled`.',
     inputSchema: {
       id: z.number().int().positive(),
     },
