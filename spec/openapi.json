@@ -2260,7 +2260,7 @@
       "delete": {
         "operationId": "MaxClientController_unlinkAccount",
         "summary": "Отвязать MAX аккаунт",
-        "description": "Отвязывает MAX-аккаунт от аккаунта Statuser. Уведомления в этот канал больше отправляться не будут; правила уведомлений перестанут его учитывать. Если отвязываемый аккаунт был выбран как канал 2FA, его роль второго фактора снимается автоматически — но если других каналов 2FA нет, рекомендуется заранее переключить второй фактор через `PATCH /v1/max/2fa-account` или эквивалентный telegram-эндпоинт.",
+        "description": "Отвязывает MAX-аккаунт от аккаунта Statuser. Уведомления в этот канал больше отправляться не будут; правила уведомлений перестанут его учитывать. Если отвязываемый аккаунт был выбран как канал 2FA, его роль второго фактора снимается автоматически — но если других каналов 2FA нет, рекомендуется заранее переключить второй фактор в панели управления Statuser.",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2318,37 +2318,6 @@
           },
           "502": {
             "description": "Сообщение не доставлено"
-          }
-        },
-        "tags": [
-          "Аккаунт"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/max/2fa-account": {
-      "patch": {
-        "operationId": "MaxClientController_update2faAccount",
-        "summary": "Изменить используемый для 2fa MAX аккаунт",
-        "description": "Переназначает, в какой привязанный MAX-аккаунт уходят коды подтверждения второго фактора. Должен быть один из уже привязанных к аккаунту MAX-ов. Полезно, если основной мессенджер недоступен и нужно временно переключить 2FA на другой канал.",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateMaxDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": "Изменяет используемый для 2fa MAX аккаунт"
           }
         },
         "tags": [
@@ -10079,19 +10048,6 @@
           "disabled_reason"
         ],
         "title": "MaxResponseDto"
-      },
-      "UpdateMaxDto": {
-        "type": "object",
-        "properties": {
-          "max_id": {
-            "type": "string",
-            "description": "ID чата в Max"
-          }
-        },
-        "required": [
-          "max_id"
-        ],
-        "title": "UpdateMaxDto"
       },
       "NotificationEmailResponseDto": {
         "type": "object",

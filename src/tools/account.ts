@@ -14,7 +14,6 @@ type AccountUpdateBody = RequestBody<'/v1/account', 'patch'>;
 type HolidayModeSetBody = RequestBody<'/v1/holiday-mode', 'post'>;
 type TelegramSetTopicBody = RequestBody<'/v1/telegram/set-topic', 'patch'>;
 type MaxUnlinkBody = RequestBody<'/v1/max/unlink', 'delete'>;
-type MaxSet2faBody = RequestBody<'/v1/max/2fa-account', 'patch'>;
 
 type AccountResponse = OkResponseBody<'/v1/account', 'get'>;
 type AccountUpdateResponse = OkResponseBody<'/v1/account', 'patch'>;
@@ -401,25 +400,6 @@ export function registerAccountTools(
         body,
       });
       return { unlinked: true, max_id };
-    },
-  });
-
-  registerTool(server, ctx, {
-    name: 'max_set_2fa_account',
-    title: 'Change the MAX account used for 2FA',
-    description:
-      'Switches which linked MAX account receives second-factor confirmation codes. Must be one of the accounts already linked to the Statuser account.',
-    write: true,
-    inputSchema: {
-      max_id: z.string(),
-    },
-    handler: async ({ max_id }, { client }) => {
-      const body: MaxSet2faBody = { max_id };
-      return client.call({
-        method: 'PATCH',
-        path: '/v1/max/2fa-account',
-        body,
-      });
     },
   });
 }

@@ -692,22 +692,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/max/2fa-account": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["MaxClientController_update2faAccount"];
-        trace?: never;
-    };
     "/v1/notification-emails": {
         parameters: {
             query?: never;
@@ -2014,9 +1998,6 @@ export interface components {
             created_at: string;
             is_2fa_account: boolean;
             disabled_reason: components["schemas"]["MessengerDeliveryBlockReason"] | (null);
-        };
-        UpdateMaxDto: {
-            max_id: string;
         };
         NotificationEmailResponseDto: {
             id: number;
@@ -4104,27 +4085,6 @@ export interface operations {
                 content?: never;
             };
             502: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    MaxClientController_update2faAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMaxDto"];
-            };
-        };
-        responses: {
-            204: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -312,7 +312,7 @@ Tools also carry MCP `readOnlyHint` and `destructiveHint` annotations so support
 Your MCP client automatically receives full parameter schemas on connection. Overview by toolset (`✏️` modifies data, `⚠️` irreversible):
 
 <details>
-<summary><b>account</b> — 16 tools</summary>
+<summary><b>account</b> — 15 tools</summary>
 
 | Tool                   | Description                                                            | Write |
 | ---------------------- | ---------------------------------------------------------------------- | :---: |
@@ -331,7 +331,6 @@ Your MCP client automatically receives full parameter schemas on connection. Ove
 | `max_linked_list`      | Linked MAX messenger accounts and group chats                          |       |
 | `max_get_link`         | Generate bind links for MAX private or group chats                     |       |
 | `max_unlink`           | Unlink a MAX account                                                   |  ✏️   |
-| `max_set_2fa_account`  | Change the MAX account receiving 2FA codes                             |  ✏️   |
 
 </details>
 
